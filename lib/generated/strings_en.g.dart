@@ -425,6 +425,42 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Reviews'
 	String get reviews => 'Reviews';
+
+	/// en: 'Doctor Availability'
+	String get comment__11 => 'Doctor Availability';
+
+	/// en: 'Doctor Availability'
+	String get doctorAvailability => 'Doctor Availability';
+
+	/// en: 'Working Days'
+	String get workingDays => 'Working Days';
+
+	/// en: 'days enabled'
+	String get daysEnabled => 'days enabled';
+
+	/// en: 'Working Hours'
+	String get workingHours => 'Working Hours';
+
+	/// en: 'Start Time'
+	String get startTime => 'Start Time';
+
+	/// en: 'End Time'
+	String get endTime => 'End Time';
+
+	/// en: 'Slot Duration'
+	String get slotDuration => 'Slot Duration';
+
+	/// en: 'Minutes'
+	String get minutes => 'Minutes';
+
+	/// en: 'Save Availability'
+	String get saveAvailability => 'Save Availability';
+
+	/// en: 'Invalid Number'
+	String get invalidNumber => 'Invalid Number';
+
+	/// en: 'e.g. 50$'
+	String get feeHint => 'e.g. 50\$';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -563,6 +599,18 @@ extension on Translations {
 			'consultationFee' => 'Consultation Fee',
 			'manageAvailability' => 'Manage Availability',
 			'reviews' => 'Reviews',
+			'comment__11' => 'Doctor Availability',
+			'doctorAvailability' => 'Doctor Availability',
+			'workingDays' => 'Working Days',
+			'daysEnabled' => 'days enabled',
+			'workingHours' => 'Working Hours',
+			'startTime' => 'Start Time',
+			'endTime' => 'End Time',
+			'slotDuration' => 'Slot Duration',
+			'minutes' => 'Minutes',
+			'saveAvailability' => 'Save Availability',
+			'invalidNumber' => 'Invalid Number',
+			'feeHint' => 'e.g. 50\$',
 			_ => null,
 		};
 	}

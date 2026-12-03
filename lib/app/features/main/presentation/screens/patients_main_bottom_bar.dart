@@ -7,20 +7,15 @@ import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class MainBottomBar extends StatefulWidget {
+class PatientsMainBottomBar extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<MainBottomBar> createState() => _MainBottomBarState();
+  State<PatientsMainBottomBar> createState() => _PatientsMainBottomBarState();
 }
 
-class _MainBottomBarState extends State<MainBottomBar> {
-  final List<Widget> pages = [
-    HomePage(),
-    FavDoctorsPage(),
-    SafeArea(child: SizedBox()),
-    SettingsPage(),
-  ];
+class _PatientsMainBottomBarState extends State<PatientsMainBottomBar> {
+  final List<Widget> pages = [HomePage(), FavDoctorsPage(), SettingsPage()];
   int currentIndex = 0;
 
   void onTap(int value) => setState(() => currentIndex = value);
@@ -45,7 +40,6 @@ class _MainBottomBarState extends State<MainBottomBar> {
             items: [
               bottomBarItem(icon: FontAwesomeIcons.solidHouse.data),
               bottomBarItem(icon: FontAwesomeIcons.solidHeart.data),
-              bottomBarItem(icon: FontAwesomeIcons.bookOpen.data),
               bottomBarItem(icon: FontAwesomeIcons.userGear.data),
             ],
           ),

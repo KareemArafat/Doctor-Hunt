@@ -1,12 +1,12 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/widgets/admin_home_app_bar.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/widgets/empty_doctors_list.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/main/presentation/widgets/admin_app_bar.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/empty_doctors_list.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
+import 'package:doctor_hunt/app/shared/widgets/doctors_search_bar.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
-import 'package:doctor_hunt/app/shared/models/doctors_search_bar.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +32,7 @@ class AdminDoctorsPage extends StatelessWidget {
       builder: (context, state) {
         return Column(
           children: [
-            AdminHomeAppBar(title: t.doctors),
+            AdminAppBar(title: t.doctors),
             SizedBox(height: 20),
             Row(
               children: [
@@ -84,10 +84,9 @@ class AdminDoctorsPage extends StatelessWidget {
                             itemCount: state.doctorsList.length,
                             separatorBuilder: (context, index) =>
                                 SizedBox(height: 10),
-                            itemBuilder: (context, index) =>
-                                DoctorsListCard(
-                                  doctorModel: state.doctorsList[index],
-                                ),
+                            itemBuilder: (context, index) => DoctorsListCard(
+                              doctorModel: state.doctorsList[index],
+                            ),
                           )
                   : state is AllDoctorsFailure
                   ? CustomErrorWidget(message: state.errorMessage)

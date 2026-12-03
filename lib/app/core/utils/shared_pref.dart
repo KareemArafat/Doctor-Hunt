@@ -42,4 +42,19 @@ abstract class SharedPref {
     await prefs.remove('user');
     await prefs.remove('isAdmin');
   }
+
+  static Future<void> setGeminiApiKey(String apiKey) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('gemini_api_key', apiKey.trim());
+  }
+
+  static Future<String> getGeminiApiKey() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString('gemini_api_key') ?? '';
+  }
+
+  static Future<void> clearGeminiApiKey() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('gemini_api_key');
+  }
 }

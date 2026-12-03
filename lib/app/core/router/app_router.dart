@@ -1,3 +1,6 @@
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/availability_cubit/availability_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/create_doctor_cubit/create_doctor_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_doctor_availability_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/login_cubit/login_cubit.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/choose_role_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
@@ -8,17 +11,18 @@ import 'package:doctor_hunt/app/features/home/presentation/screens/specialty_doc
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/privacy_policy_page.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/screens/admin_main_bottom_bar.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/screens/create_doctor_page.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/screens/doctor_details_page.dart';
+import 'package:doctor_hunt/app/features/main/presentation/screens/admin_main_bottom_bar.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_doctor_page.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/doctor_availability_page.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/doctor_details_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/edit_profile_page.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/screens/edit_doctor_page.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/edit_doctor_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/choose_role_cubit/choose_role_cubit.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/login_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/signup_page.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/see_all_popular_doctors_page.dart';
-import 'package:doctor_hunt/app/features/main/presentation/screens/main_bottom_bar.dart';
+import 'package:doctor_hunt/app/features/main/presentation/screens/patients_main_bottom_bar.dart';
 import 'package:doctor_hunt/app/features/main/presentation/screens/onboarding_page.dart';
 import 'package:doctor_hunt/app/features/main/presentation/screens/splash_screen.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
@@ -125,7 +129,7 @@ class AdminHomeRoute extends GoRouteData with $AdminHomeRoute {
 }
 
 @TypedGoRoute<EditProfileRoute>(path: '/editAProfile')
-class EditProfileRoute extends GoRouteData with $EditAdminProfileRoute {
+class EditProfileRoute extends GoRouteData with $EditProfileRoute {
   const EditProfileRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -142,6 +146,31 @@ class CreateDoctorRoute extends GoRouteData with $CreateDoctorRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return CreateDoctorPage();
+  }
+}
+
+@TypedGoRoute<CreateDoctorAvailabilityRoute>(path: '/createDoctorAvailability')
+class CreateDoctorAvailabilityRoute extends GoRouteData
+    with $CreateDoctorAvailabilityRoute {
+  const CreateDoctorAvailabilityRoute({
+    required this.name,
+    required this.specialty,
+    required this.consultationFee,
+  });
+  final String name;
+  final String specialty;
+  final int consultationFee;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => CreateDoctorCubit(),
+      child: CreateDoctorAvailabilityPage(
+        name: name,
+        specialty: specialty,
+        consultationFee: consultationFee,
+      ),
+    );
   }
 }
 
@@ -167,7 +196,7 @@ class DoctorDetailsRoute extends GoRouteData with $DoctorDetailsRoute {
 }
 
 @TypedGoRoute<UserMainRoute>(path: '/userMain')
-class UserMainRoute extends GoRouteData with $HomeRoute {
+class UserMainRoute extends GoRouteData with $UserMainRoute {
   const UserMainRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -181,7 +210,7 @@ class UserMainRoute extends GoRouteData with $HomeRoute {
         ),
         BlocProvider(create: (context) => FavCubit()..getAllFav()),
       ],
-      child: const MainBottomBar(),
+      child: const PatientsMainBottomBar(),
     );
   }
 }
@@ -222,6 +251,21 @@ class SpecialtyDoctorsRoute extends GoRouteData with $SpecialtyDoctorsRoute {
           DoctorsBySpecialtyCubit()
             ..getDoctorsBySpecialty(specialty: specialty),
       child: SpecialtyDoctorsPage(specialty: specialty),
+    );
+  }
+}
+
+@TypedGoRoute<DoctorAvailabilityRoute>(path: '/doctorAvailability')
+class DoctorAvailabilityRoute extends GoRouteData
+    with $DoctorAvailabilityRoute {
+  const DoctorAvailabilityRoute({required this.$extra});
+  final DoctorModel $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => AvailabilityCubit(),
+      child: DoctorAvailabilityPage(doctorModel: $extra),
     );
   }
 }

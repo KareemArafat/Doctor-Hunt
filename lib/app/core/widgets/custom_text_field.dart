@@ -1,6 +1,7 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomTextField extends StatefulWidget {
   const new({
@@ -13,6 +14,8 @@ class CustomTextField extends StatefulWidget {
     this.prefixIcon,
     this.isPassword = false,
     this.isReadOnly = false,
+    this.keyboardType,
+    this.inputFormatters,
   });
   final TextEditingController? controller;
   final String? text;
@@ -22,6 +25,8 @@ class CustomTextField extends StatefulWidget {
   final Widget? prefixIcon;
   final bool isPassword;
   final bool isReadOnly;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -50,6 +55,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
       readOnly: widget.isReadOnly,
       initialValue: widget.text,
       controller: widget.controller,
+      keyboardType: widget.keyboardType,
+      inputFormatters: widget.inputFormatters,
       obscureText: isPassword,
       style: context.light16,
       cursorColor: AppColors.black,

@@ -6,7 +6,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/controllers/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/change_password_bottom_sheet.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';

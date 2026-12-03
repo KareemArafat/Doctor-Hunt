@@ -1,8 +1,9 @@
 import 'package:doctor_hunt/app/core/router/app_router.dart';
+import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/utils/cubit_observer.dart';
 import 'package:doctor_hunt/app/core/utils/get_it.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/controllers/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
+import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/firebase_options.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,11 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           scaffoldBackgroundColor: Colors.white,
           textTheme: GoogleFonts.rubikTextTheme(),
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: AppColors.primary,
+            selectionColor: AppColors.white.withValues(alpha: 0.3),
+            selectionHandleColor: AppColors.primary,
+          ),
         ),
       ),
     );

@@ -27,4 +27,11 @@ abstract class Validators {
     }
     return null;
   }
+
+  static String? validateInteger(String? value) {
+    if (value == null || value.trim().isEmpty) return t.thisFieldIsRequired;
+    final number = int.tryParse(value.trim());
+    if (number == null || number < 1) return t.invalidNumber;
+    return null;
+  }
 }

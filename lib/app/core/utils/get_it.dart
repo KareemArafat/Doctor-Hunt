@@ -1,6 +1,6 @@
-import 'package:doctor_hunt/app/features/admin/data/repo/admin_repo.dart';
-import 'package:doctor_hunt/app/features/admin/data/repo/admin_repo_imp.dart';
-import 'package:doctor_hunt/app/features/admin/data/services/firebase_admin_service.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/data/repo/admin_repo.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/data/repo/admin_repo_imp.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/data/services/firebase_admin_service.dart';
 import 'package:doctor_hunt/app/features/auth/data/repo/auth_repo.dart';
 import 'package:doctor_hunt/app/features/auth/data/repo/auth_repo_imp.dart';
 import 'package:doctor_hunt/app/features/auth/data/service/firebase_auth_service.dart';

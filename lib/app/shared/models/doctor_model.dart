@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:doctor_hunt/app/shared/models/doctor_availability_model.dart';
 
 class DoctorModel {
   final String? id;
@@ -10,6 +11,8 @@ class DoctorModel {
   final bool isActive;
   final bool isPopular;
   final DateTime createdAt;
+  final int consultationFee;
+  final DoctorAvailabilityModel availability;
 
   DoctorModel({
     this.id,
@@ -20,7 +23,9 @@ class DoctorModel {
     this.reviews = 0,
     this.isActive = true,
     this.isPopular = false,
+    this.consultationFee = 0,
     DateTime? createdAt,
+    required this.availability,
   }) : createdAt = createdAt ?? DateTime.now();
 
   factory DoctorModel.fromFirebase({
@@ -36,7 +41,11 @@ class DoctorModel {
       reviews: data['reviews'],
       isActive: data['isActive'],
       isPopular: data['isPopular'],
+      consultationFee: data['consultationFee'],
       createdAt: data['createdAt'].toDate(),
+      availability: DoctorAvailabilityModel.fromJson(
+        Map<String, dynamic>.from(data['availability']),
+      ),
     );
   }
 
@@ -49,7 +58,9 @@ class DoctorModel {
       'rating': rating,
       'reviews': reviews,
       'isActive': isActive,
+      'consultationFee': consultationFee,
       'createdAt': Timestamp.fromDate(createdAt),
+      'availability': availability.toJson(),
     };
   }
 
@@ -62,7 +73,9 @@ class DoctorModel {
     int? reviews,
     bool? isActive,
     bool? isPopular,
+    int? consultationFee,
     DateTime? createdAt,
+    DoctorAvailabilityModel? availability,
   }) {
     return DoctorModel(
       id: id ?? this.id,
@@ -73,7 +86,9 @@ class DoctorModel {
       reviews: reviews ?? this.reviews,
       isActive: isActive ?? this.isActive,
       isPopular: isPopular ?? this.isPopular,
+      consultationFee: consultationFee ?? this.consultationFee,
       createdAt: createdAt ?? this.createdAt,
+      availability: availability ?? this.availability,
     );
   }
 }

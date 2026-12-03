@@ -3,6 +3,7 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/app/shared/models/doctor_availability_model.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctor_status.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
@@ -14,9 +15,22 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class DoctorDetailsPage extends StatelessWidget {
-  const new({super.key, required this.doctorModel});
+class DoctorDetailsPage extends StatefulWidget {
+  const DoctorDetailsPage({super.key, required this.doctorModel});
   final DoctorModel doctorModel;
+
+  @override
+  State<DoctorDetailsPage> createState() => _DoctorDetailsPageState();
+}
+
+class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
+  late DoctorModel doctorModel;
+
+  @override
+  void initState() {
+    super.initState();
+    doctorModel = widget.doctorModel;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,9 +139,17 @@ class DoctorDetailsPage extends StatelessWidget {
           ),
           SizedBox(height: 10),
           CustomButton(
-            onPressed: () => EditDoctorRoute($extra: doctorModel).push(context),
+            onPressed: () async {
+              final updatedAvailability =
+                  await DoctorAvailabilityRoute($extra: doctorModel)
+                      .push<DoctorAvailabilityModel>(context);
+              if (updatedAvailability != null) {
+                doctorModel = doctorModel.copyWith(
+                  availability: updatedAvailability,
+                );
+              }
+            },
             backgroundColor: AppColors.white,
-
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

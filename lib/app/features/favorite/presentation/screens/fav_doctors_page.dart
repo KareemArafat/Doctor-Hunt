@@ -1,7 +1,7 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/widgets/empty_doctors_list.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/empty_doctors_list.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/widgets/fav_doctors_card.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';

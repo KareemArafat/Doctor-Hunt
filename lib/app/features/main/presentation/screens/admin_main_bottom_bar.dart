@@ -2,8 +2,8 @@ import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/controllers/user_model_cubit/user_model_cubit.dart';
-import 'package:doctor_hunt/app/features/admin/presentation/screens/admin_doctors_page.dart';
+import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/admin_doctors_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/settings_page.dart';
 import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
@@ -21,11 +21,7 @@ class AdminMainBottomBar extends StatefulWidget {
 
 class _AdminMainBottomBarState extends State<AdminMainBottomBar> {
   int currentIndex = 0;
-  final List<Widget> pages = const [
-    AdminDoctorsPage(),
-    SettingsPage(),
-    AdminDoctorsPage(),
-  ];
+  final List<Widget> pages = const [AdminDoctorsPage(), SettingsPage()];
 
   @override
   void initState() {
@@ -69,7 +65,7 @@ class _AdminMainBottomBarState extends State<AdminMainBottomBar> {
             selectedFontSize: 0,
             items: [
               bottomBarItem(icon: FontAwesomeIcons.stethoscope.data),
-              bottomBarItem(icon: FontAwesomeIcons.bookOpen.data),
+              //   bottomBarItem(icon: FontAwesomeIcons.bookOpen.data),
               bottomBarItem(icon: FontAwesomeIcons.gear.data),
             ],
           ),

@@ -126,5 +126,17 @@
     "rating": "Rating",
     "consultationFee": "Consultation Fee",
     "manageAvailability": "Manage Availability",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "comment__11": "Doctor Availability",
+    "doctorAvailability": "Doctor Availability",
+    "workingDays": "Working Days",
+    "daysEnabled": "days enabled",
+    "workingHours": "Working Hours",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "slotDuration": "Slot Duration",
+    "minutes": "Minutes",
+    "saveAvailability": "Save Availability",
+    "invalidNumber": "Invalid Number",
+    "feeHint": "e.g. 50$"
 }
