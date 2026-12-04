@@ -119,13 +119,13 @@ class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
                     color: AppColors.primary,
                   ),
                   title: t.consultationFee,
-                  description: '',
+                  description: '${doctorModel.consultationFee}\$ ',
                   trailing: SizedBox(),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 50),
+          Spacer(),
           CustomButton(
             onPressed: () => EditDoctorRoute($extra: doctorModel).push(context),
             child: Row(
@@ -140,9 +140,9 @@ class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
           SizedBox(height: 10),
           CustomButton(
             onPressed: () async {
-              final updatedAvailability =
-                  await DoctorAvailabilityRoute($extra: doctorModel)
-                      .push<DoctorAvailabilityModel>(context);
+              final updatedAvailability = await DoctorAvailabilityRoute(
+                $extra: doctorModel,
+              ).push<DoctorAvailabilityModel>(context);
               if (updatedAvailability != null) {
                 doctorModel = doctorModel.copyWith(
                   availability: updatedAvailability,
@@ -159,6 +159,7 @@ class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
               ],
             ),
           ),
+          const SizedBox(height: 30),
         ],
       ),
     );

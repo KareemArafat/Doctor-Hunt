@@ -1,4 +1,5 @@
 import 'package:doctor_hunt/app/core/extensions/custom_snack_bar.dart';
+import 'package:doctor_hunt/app/core/extensions/date_time_exensions.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
@@ -18,15 +19,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class DoctorAvailabilityPage extends StatefulWidget {
-  const DoctorAvailabilityPage({super.key, required this.doctorModel});
+class ManageAvailabilityPage extends StatefulWidget {
+  const ManageAvailabilityPage({super.key, required this.doctorModel});
   final DoctorModel doctorModel;
 
   @override
-  State<DoctorAvailabilityPage> createState() => _DoctorAvailabilityPageState();
+  State<ManageAvailabilityPage> createState() => _ManageAvailabilityPageState();
 }
 
-class _DoctorAvailabilityPageState extends State<DoctorAvailabilityPage> {
+class _ManageAvailabilityPageState extends State<ManageAvailabilityPage> {
   late List<String> _workingDays;
   late TimeOfDay _startTime;
   late TimeOfDay _endTime;
@@ -37,22 +38,9 @@ class _DoctorAvailabilityPageState extends State<DoctorAvailabilityPage> {
     super.initState();
     final availability = widget.doctorModel.availability;
     _workingDays = List<String>.from(availability.workingDays);
-    _startTime = _parseTime(availability.startTime);
-    _endTime = _parseTime(availability.endTime);
+    _startTime = availability.startTime.toTimeOfDay();
+    _endTime = availability.endTime.toTimeOfDay();
     _slotDuration = availability.slotDuration;
-  }
-
-  TimeOfDay _parseTime(String time) {
-    final parts = time.split(':');
-    return TimeOfDay(
-      hour: int.tryParse(parts[0]) ?? 9,
-      minute: int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0,
-    );
-  }
-
-  String _formatTime(TimeOfDay time) {
-    return '${time.hour.toString().padLeft(2, '0')}:'
-        '${time.minute.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -128,8 +116,8 @@ class _DoctorAvailabilityPageState extends State<DoctorAvailabilityPage> {
                                 doctorId: widget.doctorModel.id!,
                                 availability: DoctorAvailabilityModel(
                                   workingDays: _workingDays,
-                                  startTime: _formatTime(_startTime),
-                                  endTime: _formatTime(_endTime),
+                                  startTime: _startTime.to24HourString(),
+                                  endTime: _endTime.to24HourString(),
                                   slotDuration: _slotDuration,
                                 ),
                               );

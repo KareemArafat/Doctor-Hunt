@@ -1,4 +1,5 @@
 import 'package:doctor_hunt/app/core/extensions/custom_snack_bar.dart';
+import 'package:doctor_hunt/app/core/extensions/date_time_exensions.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
@@ -15,8 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class CreateDoctorAvailabilityPage extends StatefulWidget {
-  const CreateDoctorAvailabilityPage({
+class CreateAvailabilityPage extends StatefulWidget {
+  const CreateAvailabilityPage({
     super.key,
     required this.name,
     required this.specialty,
@@ -28,21 +29,14 @@ class CreateDoctorAvailabilityPage extends StatefulWidget {
   final int consultationFee;
 
   @override
-  State<CreateDoctorAvailabilityPage> createState() =>
-      _CreateDoctorAvailabilityPageState();
+  State<CreateAvailabilityPage> createState() => _CreateAvailabilityPageState();
 }
 
-class _CreateDoctorAvailabilityPageState
-    extends State<CreateDoctorAvailabilityPage> {
+class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
   List<String> _workingDays = [];
   TimeOfDay _startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 17, minute: 0);
   int _slotDuration = 30;
-
-  String _formatTime(TimeOfDay time) {
-    return '${time.hour.toString().padLeft(2, '0')}:'
-        '${time.minute.toString().padLeft(2, '0')}';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,21 +75,23 @@ class _CreateDoctorAvailabilityPageState
               },
               builder: (context, state) {
                 return CustomButton(
-                  onPressed: () {
-                    context.read<CreateDoctorCubit>().createDoctor(
-                      doctorModel: DoctorModel(
-                        name: widget.name,
-                        specialty: widget.specialty,
-                        consultationFee: widget.consultationFee,
-                        availability: DoctorAvailabilityModel(
-                          workingDays: _workingDays,
-                          startTime: _formatTime(_startTime),
-                          endTime: _formatTime(_endTime),
-                          slotDuration: _slotDuration,
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: state is CreateDoctorLoading
+                      ? () {}
+                      : () {
+                          context.read<CreateDoctorCubit>().createDoctor(
+                            doctorModel: DoctorModel(
+                              name: widget.name,
+                              specialty: widget.specialty,
+                              consultationFee: widget.consultationFee,
+                              availability: DoctorAvailabilityModel(
+                                workingDays: _workingDays,
+                                startTime: _startTime.to24HourString(),
+                                endTime: _endTime.to24HourString(),
+                                slotDuration: _slotDuration,
+                              ),
+                            ),
+                          );
+                        },
                   child: state is CreateDoctorLoading
                       ? const CustomLoadingWidget(size: -2)
                       : Text(t.createDoctor, style: context.semiBold16White),

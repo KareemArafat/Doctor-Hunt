@@ -47,10 +47,7 @@ class LogoutConfirm extends StatelessWidget {
                 child: Text(t.cancel, style: context.medium16Primary),
               ),
               CustomTextButton(
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                  await context.read<SignoutCubit>().signout();
-                },
+                onPressed: () => context.read<SignoutCubit>().signout(),
                 child: Text(t.yes, style: context.medium16Primary),
               ),
             ],

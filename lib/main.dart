@@ -41,7 +41,7 @@ class MyApp extends StatelessWidget {
           textTheme: GoogleFonts.rubikTextTheme(),
           textSelectionTheme: TextSelectionThemeData(
             cursorColor: AppColors.primary,
-            selectionColor: AppColors.white.withValues(alpha: 0.3),
+            selectionColor: AppColors.itemsBackground,
             selectionHandleColor: AppColors.primary,
           ),
         ),

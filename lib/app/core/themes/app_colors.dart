@@ -16,7 +16,7 @@ abstract class AppColors {
   static const disableItemsBackground = Color(0XFFE6ECEA);
 
   static const errorItems = Color(0XFFD12121);
-  static const errorItemsBackground = Color(0XFFFFECEC);
+  static final errorItemsBackground = errorItems.withValues(alpha: 0.2);
 
   static const cardBorder = Color(0XFFF1F5F9);
 

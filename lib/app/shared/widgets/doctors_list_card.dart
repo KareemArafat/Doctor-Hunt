@@ -36,21 +36,21 @@ class DoctorsListCard extends StatelessWidget {
                     DoctorStatus(isActive: doctorModel.isActive),
                   ],
                 ),
-                Text(doctorModel.specialty, style: context.light14Secondary),
-               Row(
+                Text(doctorModel.specialty, style: context.light12Secondary),
+                Row(
                   children: [
                     ...List.generate(
                       5,
                       (index) => Icon(
                         Icons.star_rate_rounded,
-                        size: 18,
+                        size: 16,
                         color: doctorModel.rating > index
                             ? AppColors.rateStar
                             : AppColors.secondary,
                       ),
                     ),
                     Spacer(),
-                    Text ('${doctorModel.rating}', style: context.semiBold14),
+                    Text('${doctorModel.rating}', style: context.semiBold14),
                     SizedBox(width: 6),
                     Text(
                       '(${doctorModel.reviews})',

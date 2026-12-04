@@ -1,6 +1,7 @@
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/availability_cubit/availability_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/create_doctor_cubit/create_doctor_cubit.dart';
-import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_doctor_availability_page.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_availability_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/login_cubit/login_cubit.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/choose_role_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
@@ -13,7 +14,7 @@ import 'package:doctor_hunt/app/features/settings/presentation/screens/privacy_p
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/features/main/presentation/screens/admin_main_bottom_bar.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_doctor_page.dart';
-import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/doctor_availability_page.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/manage_availability_page.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/doctor_details_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/edit_profile_page.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/edit_doctor_page.dart';
@@ -165,7 +166,7 @@ class CreateDoctorAvailabilityRoute extends GoRouteData
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
       create: (context) => CreateDoctorCubit(),
-      child: CreateDoctorAvailabilityPage(
+      child: CreateAvailabilityPage(
         name: name,
         specialty: specialty,
         consultationFee: consultationFee,
@@ -181,7 +182,10 @@ class EditDoctorRoute extends GoRouteData with $EditDoctorRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return EditDoctorPage(doctorModel: $extra);
+    return BlocProvider(
+      create: (context) => EditDoctorCubit(),
+      child: EditDoctorPage(doctorModel: $extra),
+    );
   }
 }
 
@@ -265,7 +269,7 @@ class DoctorAvailabilityRoute extends GoRouteData
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
       create: (context) => AvailabilityCubit(),
-      child: DoctorAvailabilityPage(doctorModel: $extra),
+      child: ManageAvailabilityPage(doctorModel: $extra),
     );
   }
 }

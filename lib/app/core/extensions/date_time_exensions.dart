@@ -1,4 +1,23 @@
-﻿// import 'package:hrzz/generated/translations.g.dart';
+import 'package:flutter/material.dart';
+
+extension TimeOfDayFormatting on TimeOfDay {
+  String to24HourString() {
+    return '${hour.toString().padLeft(2, '0')}:'
+        '${minute.toString().padLeft(2, '0')}';
+  }
+}
+
+extension StringTimeParsing on String {
+  TimeOfDay toTimeOfDay() {
+    final parts = split(':');
+    return TimeOfDay(
+      hour: int.tryParse(parts[0]) ?? 9,
+      minute: int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0,
+    );
+  }
+}
+
+// import 'package:hrzz/generated/translations.g.dart';
 // import 'package:intl/intl.dart' show DateFormat;
 
 // extension DateTimeFormat on DateTime {

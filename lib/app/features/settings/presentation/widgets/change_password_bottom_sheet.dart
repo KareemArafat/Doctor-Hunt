@@ -40,11 +40,17 @@ class _ChangePasswordBottomSheetState extends State<ChangePasswordBottomSheet> {
       child: Form(
         key: formKey,
         child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 20,
+            bottom: 20 + MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               Text(t.changePassword, style: context.medium24),
               SizedBox(height: 24),
               Text(t.currentPassword, style: context.medium12),
@@ -134,6 +140,7 @@ class _ChangePasswordBottomSheetState extends State<ChangePasswordBottomSheet> {
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }

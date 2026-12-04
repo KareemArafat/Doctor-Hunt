@@ -17,19 +17,17 @@ class AdminDoctorsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String totalDoctors = '--';
-    String activeDoctors = '--';
+    return BlocBuilder<AllDoctorsCubit, AllDoctorsState>(
+      builder: (context, state) {
+        String totalDoctors = '--';
+        String activeDoctors = '--';
 
-    return BlocConsumer<AllDoctorsCubit, AllDoctorsState>(
-      listener: (context, state) {
         if (state is AllDoctorsSuccess) {
           final totalList = state.doctorsList;
-          final activeList = totalList.where((e) => e.isActive);
+          final activeCount = totalList.where((e) => e.isActive).length;
           totalDoctors = '${totalList.length}';
-          activeDoctors = '${activeList.length}';
+          activeDoctors = '$activeCount';
         }
-      },
-      builder: (context, state) {
         return Column(
           children: [
             AdminAppBar(title: t.doctors),
