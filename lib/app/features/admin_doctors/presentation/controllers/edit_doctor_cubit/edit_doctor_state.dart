@@ -10,7 +10,7 @@ final class EditDoctorSuccess extends EditDoctorState {}
 
 final class EditDoctorFailure extends EditDoctorState {
   final String errorMessage;
-  new({required this.errorMessage});
+  EditDoctorFailure({required this.errorMessage});
 }
 
 final class DeleteDoctorLoading extends EditDoctorState {}
@@ -19,5 +19,5 @@ final class DeleteDoctorSuccess extends EditDoctorState {}
 
 final class DeleteDoctorFailure extends EditDoctorState {
   final String errorMessage;
-  new({required this.errorMessage});
+  DeleteDoctorFailure({required this.errorMessage});
 }

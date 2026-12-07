@@ -8,10 +8,10 @@ final class AllDoctorsLoading extends AllDoctorsState {}
 
 final class AllDoctorsSuccess extends AllDoctorsState {
   final List<DoctorModel> doctorsList;
-  new({required this.doctorsList});
+  AllDoctorsSuccess({required this.doctorsList});
 }
 
 final class AllDoctorsFailure extends AllDoctorsState {
   final String errorMessage;
-  new({required this.errorMessage});
+  AllDoctorsFailure({required this.errorMessage});
 }

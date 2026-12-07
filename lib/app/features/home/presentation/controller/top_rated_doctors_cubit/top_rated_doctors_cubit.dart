@@ -11,6 +11,7 @@ class TopRatedDoctorsCubit extends Cubit<TopRatedDoctorsState> {
   final HomeRepo _homeRepo = getIt<HomeRepo>();
 
   Future<void> getTopRatedDoctors() async {
+    if (state is TopRatedDoctorsLoading) return;
     emit(TopRatedDoctorsLoading());
 
     final result = await _homeRepo.getTopRatedDoctors();

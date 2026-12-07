@@ -13,6 +13,7 @@ class PatientAppointmentsCubit extends Cubit<PatientAppointmentsState> {
   final Set<String> _loadingIds = {};
 
   Future<void> getPatientAppointments({required String patientId}) async {
+    if (state is PatientAppointmentsLoading) return;
     emit(PatientAppointmentsLoading());
     final result = await _appointmentsRepo.getPatientAppointments(
       patientId: patientId,

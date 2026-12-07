@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class CreateDoctorPage extends StatefulWidget {
-  const new({super.key});
+  const CreateDoctorPage({super.key});
 
   @override
   State<CreateDoctorPage> createState() => _CreateDoctorPageState();
@@ -107,7 +107,7 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
                   const SizedBox(height: 8),
                   CustomTextField(
                     controller: feeController,
-                    hintText: "t.feeHint",
+                    hintText: t.feeHint,
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: false,
                       signed: false,

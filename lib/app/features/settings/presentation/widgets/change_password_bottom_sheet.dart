@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChangePasswordBottomSheet extends StatefulWidget {
-  const new({super.key});
+  const ChangePasswordBottomSheet({super.key});
 
   @override
   State<ChangePasswordBottomSheet> createState() =>

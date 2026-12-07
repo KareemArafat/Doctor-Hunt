@@ -2,7 +2,7 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomScaffold extends StatelessWidget {
-  const new({
+  const CustomScaffold({
     super.key,
     required this.body,
     this.bottomNavigationBar,

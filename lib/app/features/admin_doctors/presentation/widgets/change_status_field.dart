@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ChangeStatusField extends StatefulWidget {
-  const new({super.key, required this.statusController});
+  const ChangeStatusField({super.key, required this.statusController});
   final TextEditingController statusController;
 
   @override

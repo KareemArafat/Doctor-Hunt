@@ -4,7 +4,7 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class DoctorStatus extends StatelessWidget {
-  const new({super.key, required this.isActive});
+  const DoctorStatus({super.key, required this.isActive});
   final bool isActive;
 
   @override

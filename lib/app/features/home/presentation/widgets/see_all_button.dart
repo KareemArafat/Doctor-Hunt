@@ -4,7 +4,7 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class SeeAllButton extends StatelessWidget {
-  const new({super.key, required this.onTap});
+  const SeeAllButton({super.key, required this.onTap});
   final Function()? onTap;
 
   @override

@@ -83,7 +83,7 @@ class SettingsPage extends StatelessWidget {
             children: [
               Icon(Icons.logout, color: AppColors.errorItems, size: 16),
               const SizedBox(width: 4),
-              Text(t.Logout, style: context.semiBold14ErrorItems),
+              Text(t.logout, style: context.semiBold14ErrorItems),
             ],
           ),
         ),

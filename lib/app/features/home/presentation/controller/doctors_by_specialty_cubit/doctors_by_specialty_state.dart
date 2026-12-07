@@ -8,10 +8,10 @@ final class DoctorsBySpecialtyLoading extends DoctorsBySpecialtyState {}
 
 final class DoctorsBySpecialtySuccess extends DoctorsBySpecialtyState {
   final List<DoctorModel> doctorsList;
-  new({required this.doctorsList});
+  DoctorsBySpecialtySuccess({required this.doctorsList});
 }
 
 final class DoctorsBySpecialtyFailure extends DoctorsBySpecialtyState {
   final String message;
-  new({required this.message});
+  DoctorsBySpecialtyFailure({required this.message});
 }

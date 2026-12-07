@@ -7,7 +7,7 @@ import 'package:doctor_hunt/app/features/settings/data/service/firebase_settings
 
 class SettingsRepoImp extends SettingsRepo {
   final FirebaseSettingsService firebaseSettingsService;
-  new({required this.firebaseSettingsService});
+  SettingsRepoImp({required this.firebaseSettingsService});
 
   @override
   Future<Either<Errors, void>> editProfile({

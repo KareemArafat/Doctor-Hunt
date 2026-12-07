@@ -10,6 +10,7 @@ class EditDoctorCubit extends Cubit<EditDoctorState> {
   final AdminRepo adminRepo = getIt<AdminRepo>();
 
   Future<void> editDoctor({required DoctorModel doctorModel}) async {
+    if (state is EditDoctorLoading) return;
     emit(EditDoctorLoading());
     final result = await adminRepo.editDoctor(doctorModel: doctorModel);
     result.fold(
@@ -19,6 +20,7 @@ class EditDoctorCubit extends Cubit<EditDoctorState> {
   }
 
   Future<void> deleteDoctor({required String id}) async {
+    if (state is DeleteDoctorLoading) return;
     emit(DeleteDoctorLoading());
     final result = await adminRepo.deleteDoctor(id: id);
     result.fold(

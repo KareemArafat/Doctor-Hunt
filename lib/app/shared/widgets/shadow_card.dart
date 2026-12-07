@@ -2,7 +2,7 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class ShadowCard extends StatelessWidget {
-  const new({
+  const ShadowCard({
     super.key,
     required this.child,
     this.horizontalPadding = 0,

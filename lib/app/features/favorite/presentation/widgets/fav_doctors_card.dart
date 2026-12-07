@@ -7,7 +7,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class FavDoctorsCard extends StatelessWidget {
-  const new({super.key, required this.doctorModel});
+  const FavDoctorsCard({super.key, required this.doctorModel});
 
   final DoctorModel doctorModel;
 

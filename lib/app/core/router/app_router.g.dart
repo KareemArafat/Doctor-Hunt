@@ -28,6 +28,7 @@ List<RouteBase> get $appRoutes => [
   $specialtyDoctorsRoute,
   $doctorAvailabilityRoute,
   $privacyPolicyRoute,
+  $searchRoute,
 ];
 
 RouteBase get $splashRoute => GoRouteData.$route(
@@ -647,6 +648,32 @@ mixin $PrivacyPolicyRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/privacyPolicy');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $searchRoute => GoRouteData.$route(
+  path: '/search',
+  hasOverriddenOnExit: false,
+  factory: $SearchRoute._fromState,
+);
+
+mixin $SearchRoute on GoRouteData {
+  static SearchRoute _fromState(GoRouterState state) => const SearchRoute();
+
+  @override
+  String get location => GoRouteData.$location('/search');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -3,7 +3,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomListTile extends StatelessWidget {
-  const new({
+  const CustomListTile({
     super.key,
     required this.prefix,
     required this.title,

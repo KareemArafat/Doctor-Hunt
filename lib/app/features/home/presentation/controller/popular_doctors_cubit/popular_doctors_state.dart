@@ -8,10 +8,10 @@ final class PopularDoctorsLoading extends PopularDoctorsState {}
 
 final class PopularDoctorsSuccess extends PopularDoctorsState {
   final List<DoctorModel> doctorsList;
-  new({required this.doctorsList});
+  PopularDoctorsSuccess({required this.doctorsList});
 }
 
 final class PopularDoctorsFailure extends PopularDoctorsState {
   final String message;
-  new({required this.message});
+  PopularDoctorsFailure({required this.message});
 }

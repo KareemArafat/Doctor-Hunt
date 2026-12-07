@@ -60,8 +60,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Easy Appointments'
 	String get onboarding3Title => 'Easy Appointments';
 
-	/// en: 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of it over 2000 years old.'
-	String get onboardingDescription => 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of it over 2000 years old.';
+	/// en: 'Find trusted doctors near you, check their working hours, and book your appointment in a few taps.'
+	String get onboardingDescription => 'Find trusted doctors near you, check their working hours, and book your appointment in a few taps.';
 
 	/// en: 'Next'
 	String get next => 'Next';
@@ -102,8 +102,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Welcome back'
 	String get loginTittle => 'Welcome back';
 
-	/// en: 'You can search course, apply course and find scholarship for abroad studies'
-	String get signDescription => 'You can search course, apply course and find scholarship for abroad studies';
+	/// en: 'Sign in to find doctors, book appointments, and keep track of your visits.'
+	String get signDescription => 'Sign in to find doctors, book appointments, and keep track of your visits.';
 
 	/// en: 'Google'
 	String get google => 'Google';
@@ -259,10 +259,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	String get appInformation => 'App Information';
 
 	/// en: 'Build version '
-	String get buildVersion  => 'Build version ';
+	String get buildVersion => 'Build version';
 
 	/// en: 'Logout'
-	String get Logout => 'Logout';
+	String get logout => 'Logout';
 
 	/// en: 'Log out?'
 	String get logoutConfirmationTitle => 'Log out?';
@@ -546,8 +546,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Please select a time slot'
 	String get pleaseSelectTimeSlot => 'Please select a time slot';
 
-	/// en: 'e.g. 50$'
-	String get feeHint => 'e.g. 50\$';
+	/// en: 'e.g. $20'
+	String get feeHint => 'e.g. \$20';
 
 	/// en: 'Edit'
 	String get edit => 'Edit';
@@ -570,7 +570,7 @@ extension on Translations {
 			'onboarding1Title' => 'Find Trusted Doctors',
 			'onboarding2Title' => 'Choose Best Doctors',
 			'onboarding3Title' => 'Easy Appointments',
-			'onboardingDescription' => 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of it over 2000 years old.',
+			'onboardingDescription' => 'Find trusted doctors near you, check their working hours, and book your appointment in a few taps.',
 			'next' => 'Next',
 			'skip' => 'Skip',
 			'getStarted' => 'Get Started',
@@ -584,7 +584,7 @@ extension on Translations {
 			'comment__4' => 'Authentication',
 			'signupTittle' => 'Join us to start searching',
 			'loginTittle' => 'Welcome back',
-			'signDescription' => 'You can search course, apply course and find scholarship for abroad studies',
+			'signDescription' => 'Sign in to find doctors, book appointments, and keep track of your visits.',
 			'google' => 'Google',
 			'name' => 'Name',
 			'email' => 'Email',
@@ -636,8 +636,8 @@ extension on Translations {
 			'changePassword' => 'Change Password',
 			'changePasswordDescription' => 'Update master security credentials',
 			'appInformation' => 'App Information',
-			'buildVersion ' => 'Build version ',
-			'Logout' => 'Logout',
+			'buildVersion' => 'Build version',
+			'logout' => 'Logout',
 			'logoutConfirmationTitle' => 'Log out?',
 			'logoutConfirmationMessage' => 'Are you sure you want to log out?',
 			'cancel' => 'Cancel',
@@ -732,7 +732,7 @@ extension on Translations {
 			'confirmAppointment' => 'Confirm Appointment',
 			'appointmentBookedSuccessfully' => 'Appointment booked successfully!',
 			'pleaseSelectTimeSlot' => 'Please select a time slot',
-			'feeHint' => 'e.g. 50\$',
+			'feeHint' => 'e.g. \$20',
 			'edit' => 'Edit',
 			'viewDoctorDetails' => 'View Doctor Details',
 			_ => null,

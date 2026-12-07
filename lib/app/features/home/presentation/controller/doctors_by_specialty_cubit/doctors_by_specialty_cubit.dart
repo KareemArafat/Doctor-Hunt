@@ -10,6 +10,7 @@ class DoctorsBySpecialtyCubit extends Cubit<DoctorsBySpecialtyState> {
   final HomeRepo _homeRepo = getIt<HomeRepo>();
 
   Future<void> getDoctorsBySpecialty({required String specialty}) async {
+    if (state is DoctorsBySpecialtyLoading) return;
     emit(DoctorsBySpecialtyLoading());
 
     final result = await _homeRepo.getDoctorsBySpecialty(specialty: specialty);

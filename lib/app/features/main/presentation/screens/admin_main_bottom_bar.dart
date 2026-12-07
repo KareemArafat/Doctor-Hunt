@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class AdminMainBottomBar extends StatefulWidget {
-  const new({super.key});
+  const AdminMainBottomBar({super.key});
 
   @override
   State<AdminMainBottomBar> createState() => _AdminMainBottomBarState();

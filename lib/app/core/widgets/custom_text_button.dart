@@ -2,7 +2,7 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextButton extends StatelessWidget {
-  const new({
+  const CustomTextButton({
     super.key,
     required this.onPressed,
     required this.child,

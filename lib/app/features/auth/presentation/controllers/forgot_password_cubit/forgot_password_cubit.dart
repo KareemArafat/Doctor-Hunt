@@ -9,6 +9,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   final AuthRepo authRepo = getIt<AuthRepo>();
 
   Future<void> forgetPassword({required String email}) async {
+    if (state is ForgotPasswordLoading) return;
     emit(ForgotPasswordLoading());
     final result = await authRepo.forgotPassword(email: email);
     result.fold(

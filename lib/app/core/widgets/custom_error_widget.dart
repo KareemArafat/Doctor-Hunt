@@ -3,7 +3,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomErrorWidget extends StatelessWidget {
-  const new({super.key, required this.message});
+  const CustomErrorWidget({super.key, required this.message});
   final String message;
 
   @override

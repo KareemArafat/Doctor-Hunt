@@ -25,6 +25,15 @@ class FirebaseHomeService {
         .toList();
   }
 
+  Future<List<DoctorModel>> getAllActiveDoctors() async {
+    final result = await doctorsCollection
+        .where('isActive', isEqualTo: true)
+        .get();
+    return result.docs
+        .map((e) => DoctorModel.fromFirebase(data: e.data(), id: e.id))
+        .toList();
+  }
+
   Future<List<DoctorModel>> getTopRatedDoctors() async {
     final result = await doctorsCollection
         .orderBy('rating', descending: true)

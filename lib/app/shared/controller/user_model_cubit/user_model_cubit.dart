@@ -9,6 +9,7 @@ class UserModelCubit extends Cubit<UserModelState> {
   UserModel userModel = UserModel(id: '', name: '', email: '', isAdmin: false);
 
   Future<void> getUserModel() async {
+    if (state is UserModelLoading) return;
     emit(UserModelLoading());
     userModel = await SharedPref.getUserModel();
     emit(UserModelSuccess());

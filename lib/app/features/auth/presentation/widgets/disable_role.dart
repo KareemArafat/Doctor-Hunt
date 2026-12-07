@@ -3,7 +3,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class DisableRole extends StatelessWidget {
-  const new({
+  const DisableRole({
     super.key,
     required this.title,
     required this.description,

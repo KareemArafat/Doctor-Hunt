@@ -6,7 +6,7 @@ import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 
 class HomeRepoImp extends HomeRepo {
   final FirebaseHomeService firebaseHomeService;
-  new({required this.firebaseHomeService});
+  HomeRepoImp({required this.firebaseHomeService});
 
   @override
   Future<Either<Errors, List<DoctorModel>>> getDoctorsBySpecialty({
@@ -26,6 +26,16 @@ class HomeRepoImp extends HomeRepo {
   Future<Either<Errors, List<DoctorModel>>> getPopularDoctors() async {
     try {
       final result = await firebaseHomeService.getPopularDoctors();
+      return right(result);
+    } catch (e) {
+      return left(Errors.fromException(e));
+    }
+  }
+
+  @override
+  Future<Either<Errors, List<DoctorModel>>> getAllActiveDoctors() async {
+    try {
+      final result = await firebaseHomeService.getAllActiveDoctors();
       return right(result);
     } catch (e) {
       return left(Errors.fromException(e));

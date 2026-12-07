@@ -8,7 +8,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class TopRatedDoctorsCard extends StatelessWidget {
-  const new({super.key, required this.doctorModel});
+  const TopRatedDoctorsCard({super.key, required this.doctorModel});
   final DoctorModel doctorModel;
 
   @override

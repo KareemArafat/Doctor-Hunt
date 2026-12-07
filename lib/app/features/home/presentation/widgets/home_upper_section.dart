@@ -1,3 +1,4 @@
+import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_search_bar.dart';
@@ -8,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeUpperSection extends StatelessWidget {
-  const new({super.key});
+  const HomeUpperSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +62,10 @@ class HomeUpperSection extends StatelessWidget {
               SizedBox(height: 30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: DoctorsSearchBar(),
+                child: DoctorsSearchBar(
+                  readOnly: true,
+                  onTap: () => const SearchRoute().push(context),
+                ),
               ),
             ],
           ),

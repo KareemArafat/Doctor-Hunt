@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AdminAppBar extends StatelessWidget {
-  const new({super.key, required this.title});
+  const AdminAppBar({super.key, required this.title});
   final String title;
 
   @override

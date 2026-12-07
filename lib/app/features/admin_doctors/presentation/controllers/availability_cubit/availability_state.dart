@@ -8,10 +8,10 @@ final class AvailabilityLoading extends AvailabilityState {}
 
 final class AvailabilitySuccess extends AvailabilityState {
   final DoctorAvailabilityModel doctorAvailabilityModel;
-  new({required this.doctorAvailabilityModel});
+  AvailabilitySuccess({required this.doctorAvailabilityModel});
 }
 
 final class AvailabilityFailure extends AvailabilityState {
   final String errorMessage;
-  new({required this.errorMessage});
+  AvailabilityFailure({required this.errorMessage});
 }

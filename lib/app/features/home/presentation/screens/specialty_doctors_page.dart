@@ -3,15 +3,15 @@ import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
-import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SpecialtyDoctorsPage extends StatelessWidget {
-  const new({super.key, required this.specialty});
+  const SpecialtyDoctorsPage({super.key, required this.specialty});
   final String specialty;
 
   @override
@@ -36,12 +36,9 @@ class SpecialtyDoctorsPage extends StatelessWidget {
                                 doctorModel: doctorsList[index],
                               ),
                             )
-                          : Center(
-                              child: Text(
-                                t.noDoctorsAvailableForThisSpecialty,
-                                style: context.medium16,
-                                textAlign: TextAlign.center,
-                              ),
+                          : EmptyStateWidget(
+                              icon: Icons.medical_services_outlined,
+                              title: t.noDoctorsAvailableForThisSpecialty,
                             );
                     } else if (state is DoctorsBySpecialtyFailure) {
                       return Center(

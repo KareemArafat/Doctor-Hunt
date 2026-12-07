@@ -7,9 +7,11 @@ import 'package:doctor_hunt/app/features/auth/presentation/controllers/login_cub
 import 'package:doctor_hunt/app/features/auth/presentation/screens/choose_role_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controller/search_cubit/search_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/patient_doctor_details_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/see_all_top_rated_doctors_page.dart';
+import 'package:doctor_hunt/app/features/home/presentation/screens/search_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/select_date_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/specialty_doctors_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
@@ -313,5 +315,17 @@ class PrivacyPolicyRoute extends GoRouteData with $PrivacyPolicyRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return PrivacyPolicyPage();
+  }
+}
+
+@TypedGoRoute<SearchRoute>(path: '/search')
+class SearchRoute extends GoRouteData with $SearchRoute {
+  const SearchRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => SearchCubit(),
+      child: const SearchPage(),
+    );
   }
 }

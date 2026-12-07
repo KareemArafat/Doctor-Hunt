@@ -10,5 +10,5 @@ final class SignupSuccess extends SignupState {}
 
 final class SignupFailure extends SignupState {
   final String errorMessage;
-  new({required this.errorMessage});
+  SignupFailure({required this.errorMessage});
 }

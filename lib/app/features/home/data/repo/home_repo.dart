@@ -10,4 +10,6 @@ abstract class HomeRepo {
   Future<Either<Errors, List<DoctorModel>>> getPopularDoctors();
 
   Future<Either<Errors, List<DoctorModel>>> getTopRatedDoctors();
+
+  Future<Either<Errors, List<DoctorModel>>> getAllActiveDoctors();
 }

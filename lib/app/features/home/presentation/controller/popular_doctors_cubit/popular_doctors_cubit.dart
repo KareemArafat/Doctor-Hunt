@@ -10,6 +10,7 @@ class PopularDoctorsCubit extends Cubit<PopularDoctorsState> {
   final HomeRepo _homeRepo = getIt<HomeRepo>();
 
   Future<void> getPopularDoctors() async {
+    if (state is PopularDoctorsLoading) return;
     emit(PopularDoctorsLoading());
 
     final result = await _homeRepo.getPopularDoctors();

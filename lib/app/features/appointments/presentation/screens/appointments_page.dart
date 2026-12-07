@@ -3,6 +3,7 @@ import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
+import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/appointments/data/models/appointment_model.dart';
 import 'package:doctor_hunt/app/features/appointments/presentation/controllers/patient_appointments_cubit/patient_appointments_cubit.dart';
@@ -107,11 +108,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                   .toList();
 
                               if (filtered.isEmpty) {
-                                return Center(
-                                  child: Text(
-                                    t.noAppointmentsFound,
-                                    style: context.regular14Secondary,
-                                  ),
+                                return EmptyStateWidget(
+                                  icon: Icons.event_busy_outlined,
+                                  title: t.noAppointmentsFound,
                                 );
                               }
 

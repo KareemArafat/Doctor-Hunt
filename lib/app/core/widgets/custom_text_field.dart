@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class CustomTextField extends StatefulWidget {
-  const new({
+  const CustomTextField({
     super.key,
     this.controller,
     this.text,

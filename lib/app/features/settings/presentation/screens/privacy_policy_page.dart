@@ -6,7 +6,7 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
-  const new({super.key});
+  const PrivacyPolicyPage({super.key});
 
   @override
   Widget build(BuildContext context) {

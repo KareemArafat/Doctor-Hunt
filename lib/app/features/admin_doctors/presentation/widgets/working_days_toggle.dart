@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class WorkingDaysToggle extends StatelessWidget {
-  const new({
+  const WorkingDaysToggle({
     super.key,
     required this.day,
     required this.enabled,

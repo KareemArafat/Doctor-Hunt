@@ -12,7 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ForgotPasswordBottomSheet extends StatefulWidget {
-  const new({super.key});
+  const ForgotPasswordBottomSheet({super.key});
 
   @override
   State<ForgotPasswordBottomSheet> createState() =>

@@ -23,7 +23,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class EditDoctorPage extends StatefulWidget {
-  const new({super.key, required this.doctorModel});
+  const EditDoctorPage({super.key, required this.doctorModel});
   final DoctorModel doctorModel;
 
   @override
@@ -127,7 +127,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
               SizedBox(height: 8),
               CustomTextField(
                 controller: feeController,
-                hintText: "t.feeHint",
+                hintText: t.feeHint,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: false,
                   signed: false,

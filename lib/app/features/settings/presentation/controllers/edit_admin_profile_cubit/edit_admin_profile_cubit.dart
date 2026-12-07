@@ -10,6 +10,7 @@ class EditProfileCubit extends Cubit<EditProfileState> {
   final SettingsRepo _settingsRepo = getIt<SettingsRepo>();
 
   Future<void> editProfile({required UserModel userModel}) async {
+    if (state is EditProfileLoading) return;
     emit(EditProfileLoading());
     final result = await _settingsRepo.editProfile(userModel: userModel);
     result.fold(

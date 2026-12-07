@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const new({super.key, required this.title, this.trailing});
+  const CustomAppBar({super.key, required this.title, this.trailing});
   final String title;
   final Widget? trailing;
 

@@ -6,7 +6,17 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class DoctorsSearchBar extends StatelessWidget {
-  const new({super.key});
+  const DoctorsSearchBar({
+    super.key,
+    this.onChanged,
+    this.onTap,
+    this.readOnly = false,
+    this.autofocus = false,
+  });
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onTap;
+  final bool readOnly;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +24,10 @@ class DoctorsSearchBar extends StatelessWidget {
       height: 40,
       child: TextField(
         cursorColor: AppColors.black,
+        onChanged: onChanged,
+        onTap: onTap,
+        readOnly: readOnly,
+        autofocus: autofocus,
         style: context.regular12,
         decoration: InputDecoration(
           hintText: t.searchDoctors,

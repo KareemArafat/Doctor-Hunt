@@ -7,7 +7,7 @@ import 'package:doctor_hunt/app/features/admin_doctors/data/services/firebase_ad
 
 class AdminRepoImp extends AdminRepo {
   final FirebaseAdminService firebaseAdminService;
-  new({required this.firebaseAdminService});
+  AdminRepoImp({required this.firebaseAdminService});
 
   @override
   Future<Either<Errors, List<DoctorModel>>> getAllDoctors() async {

@@ -14,5 +14,5 @@ final class EditProfileSuccess extends EditProfileState {
 
 final class EditProfileFailure extends EditProfileState {
   final String message;
-  new({required this.message});
+  EditProfileFailure({required this.message});
 }

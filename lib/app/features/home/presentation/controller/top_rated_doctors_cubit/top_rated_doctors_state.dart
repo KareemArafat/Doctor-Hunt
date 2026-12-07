@@ -8,10 +8,10 @@ final class TopRatedDoctorsLoading extends TopRatedDoctorsState {}
 
 final class TopRatedDoctorsSuccess extends TopRatedDoctorsState {
   final List<DoctorModel> doctorsList;
-  new({required this.doctorsList});
+  TopRatedDoctorsSuccess({required this.doctorsList});
 }
 
 final class TopRatedDoctorsFailure extends TopRatedDoctorsState {
   final String message;
-  new({required this.message});
+  TopRatedDoctorsFailure({required this.message});
 }

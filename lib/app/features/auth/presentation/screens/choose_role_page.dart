@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChooseRolePage extends StatelessWidget {
-  const new({super.key});
+  const ChooseRolePage({super.key});
 
   @override
   Widget build(BuildContext context) {

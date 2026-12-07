@@ -10,5 +10,5 @@ final class SignoutSuccess extends SignoutState {}
 
 final class SignoutFailure extends SignoutState {
   final String message;
-  new({required this.message});
+  SignoutFailure({required this.message});
 }

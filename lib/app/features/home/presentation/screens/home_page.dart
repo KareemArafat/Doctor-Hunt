@@ -2,6 +2,7 @@ import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
+import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/home_upper_section.dart';
@@ -16,7 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatelessWidget {
-  const new({super.key});
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -106,12 +107,10 @@ class HomePage extends StatelessWidget {
                             doctorModel: doctorsList[index],
                           ),
                         )
-                      : Center(
-                          child: Text(
-                            t.noPopularDoctors,
-                            style: context.medium16,
-                            textAlign: TextAlign.center,
-                          ),
+                      : EmptyStateWidget(
+                          dense: true,
+                          icon: Icons.local_fire_department_outlined,
+                          title: t.noPopularDoctors,
                         );
                 } else if (state is PopularDoctorsFailure) {
                   return Center(
@@ -157,12 +156,10 @@ class HomePage extends StatelessWidget {
                             doctorModel: doctorsList[index],
                           ),
                         )
-                      : Center(
-                          child: Text(
-                            t.noTopRatedDoctors,
-                            style: context.medium16,
-                            textAlign: TextAlign.center,
-                          ),
+                      : EmptyStateWidget(
+                          dense: true,
+                          icon: Icons.star_border,
+                          title: t.noTopRatedDoctors,
                         );
                 } else if (state is TopRatedDoctorsFailure) {
                   return Center(

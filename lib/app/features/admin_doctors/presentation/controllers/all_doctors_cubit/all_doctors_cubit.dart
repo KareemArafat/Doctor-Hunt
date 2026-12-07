@@ -10,6 +10,7 @@ class AllDoctorsCubit extends Cubit<AllDoctorsState> {
   final AdminRepo adminRepo = getIt<AdminRepo>();
 
   Future<void> getAllDoctors() async {
+    if (state is AllDoctorsLoading) return;
     emit(AllDoctorsLoading());
     final result = await adminRepo.getAllDoctors();
     result.fold(

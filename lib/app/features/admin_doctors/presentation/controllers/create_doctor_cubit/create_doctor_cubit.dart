@@ -10,6 +10,7 @@ class CreateDoctorCubit extends Cubit<CreateDoctorState> {
   final AdminRepo adminRepo = getIt<AdminRepo>();
 
   Future<void> createDoctor({required DoctorModel doctorModel}) async {
+    if (state is CreateDoctorLoading) return;
     emit(CreateDoctorLoading());
     final result = await adminRepo.createDoctor(doctorModel: doctorModel);
     result.fold(

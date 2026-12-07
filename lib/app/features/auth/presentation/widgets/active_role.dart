@@ -3,7 +3,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class ActiveRole extends StatelessWidget {
-  const new({
+  const ActiveRole({
     super.key,
     required this.title,
     required this.description,

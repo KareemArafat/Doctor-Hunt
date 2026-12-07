@@ -3,15 +3,15 @@ import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
-import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SeeAllPopularDoctorsPage extends StatelessWidget {
-  const new({super.key});
+  const SeeAllPopularDoctorsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,12 +33,9 @@ class SeeAllPopularDoctorsPage extends StatelessWidget {
                           itemBuilder: (context, index) =>
                               DoctorsListCard(doctorModel: doctorsList[index]),
                         )
-                      : Center(
-                          child: Text(
-                            t.noPopularDoctors,
-                            style: context.medium16,
-                            textAlign: TextAlign.center,
-                          ),
+                      : EmptyStateWidget(
+                          icon: Icons.local_fire_department_outlined,
+                          title: t.noPopularDoctors,
                         );
                 } else if (state is PopularDoctorsFailure) {
                   return Center(

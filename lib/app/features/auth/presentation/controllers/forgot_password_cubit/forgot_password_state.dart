@@ -10,5 +10,5 @@ final class ForgotPasswordSuccess extends ForgotPasswordState {}
 
 final class ForgotPasswordFailure extends ForgotPasswordState {
   final String message;
-  new({required this.message});
+  ForgotPasswordFailure({required this.message});
 }

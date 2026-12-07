@@ -8,7 +8,7 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingPage extends StatelessWidget {
-  const new({
+  const OnboardingPage({
     super.key,
     required this.image,
     required this.title,

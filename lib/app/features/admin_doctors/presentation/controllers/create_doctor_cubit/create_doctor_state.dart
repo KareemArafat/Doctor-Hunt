@@ -8,10 +8,10 @@ final class CreateDoctorLoading extends CreateDoctorState {}
 
 final class CreateDoctorSuccess extends CreateDoctorState {
   final DoctorModel doctorModel;
-  new({required this.doctorModel});
+  CreateDoctorSuccess({required this.doctorModel});
 }
 
 final class CreateDoctorFailure extends CreateDoctorState {
   final String errorMessage;
-  new({required this.errorMessage});
+  CreateDoctorFailure({required this.errorMessage});
 }

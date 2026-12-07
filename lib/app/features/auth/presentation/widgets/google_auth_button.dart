@@ -5,7 +5,7 @@ import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class GoogleAuthButton extends StatelessWidget {
-  const new({super.key, required this.onTap});
+  const GoogleAuthButton({super.key, required this.onTap});
   final Function()? onTap;
 
   @override

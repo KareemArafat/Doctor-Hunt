@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatefulWidget {
-  const new({super.key, required this.isAdmin});
+  const LoginPage({super.key, required this.isAdmin});
   final bool isAdmin;
 
   @override

@@ -9,6 +9,7 @@ class LoginCubit extends Cubit<LoginState> {
   final AuthRepo authRepo = getIt<AuthRepo>();
 
   Future<void> login({required String email, required String password}) async {
+    if (state is LoginLoading) return;
     emit(LoginLoading());
     final result = await authRepo.login(email: email, password: password);
     result.fold((l) => emit(LoginFailure(errorMessage: l.errorMessage)), (
@@ -21,6 +22,7 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   Future<void> loginWithGoogle() async {
+    if (state is LoginLoading) return;
     emit(LoginLoading());
     final result = await authRepo.signWithGoogle();
     result.fold((l) => emit(LoginFailure(errorMessage: l.errorMessage)), (

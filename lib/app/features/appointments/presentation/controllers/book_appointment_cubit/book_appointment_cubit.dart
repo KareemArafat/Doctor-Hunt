@@ -12,6 +12,7 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   Map<String, List<String>> bookedSlotsByDate = {};
 
   Future<void> loadBookedSlots({required String doctorId}) async {
+    if (state is BookedSlotsLoading) return;
     emit(BookedSlotsLoading());
     final result = await _appointmentsRepo.getBookedSlotsByDoctor(
       doctorId: doctorId,
@@ -26,6 +27,7 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   }
 
   Future<void> bookAppointment({required AppointmentModel appointment}) async {
+    if (state is BookAppointmentLoading) return;
     emit(BookAppointmentLoading());
     final result = await _appointmentsRepo.bookAppointment(
       appointment: appointment,
@@ -45,6 +47,7 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
     required String date,
     required String time,
   }) async {
+    if (state is BookAppointmentLoading) return;
     emit(BookAppointmentLoading());
     final result = await _appointmentsRepo.updateAppointmentDate(
       appointmentId: appointmentId,

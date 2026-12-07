@@ -12,6 +12,7 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
     required String currentPassword,
     required String newPassword,
   }) async {
+    if (state is ChangePasswordLoading) return;
     emit(ChangePasswordLoading());
     final result = await _settingsRepo.changePassword(
       currentPassword: currentPassword,

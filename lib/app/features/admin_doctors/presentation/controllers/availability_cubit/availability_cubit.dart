@@ -14,6 +14,7 @@ class AvailabilityCubit extends Cubit<AvailabilityState> {
     required String doctorId,
     required DoctorAvailabilityModel availability,
   }) async {
+    if (state is AvailabilityLoading) return;
     emit(AvailabilityLoading());
 
     final result = await _adminRepo.editDoctorAvailability(

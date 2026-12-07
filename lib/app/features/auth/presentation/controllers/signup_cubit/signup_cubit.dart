@@ -13,6 +13,7 @@ class SignupCubit extends Cubit<SignupState> {
     required String email,
     required String password,
   }) async {
+    if (state is SignupLoading) return;
     emit(SignupLoading());
 
     final result = await authRepo.signup(
@@ -28,6 +29,7 @@ class SignupCubit extends Cubit<SignupState> {
   }
 
   Future<void> loginWithGoogle() async {
+    if (state is SignupLoading) return;
     emit(SignupLoading());
     final result = await authRepo.signWithGoogle();
     result.fold(
