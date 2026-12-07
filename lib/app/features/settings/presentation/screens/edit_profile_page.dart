@@ -10,6 +10,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
 import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/change_password_bottom_sheet.dart';
+import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
@@ -29,18 +30,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final GlobalKey<FormState> formKey = GlobalKey();
   late UserModel userModel;
   late TextEditingController nameController;
+  late ValueNotifier<String?> photoNotifier;
 
   @override
   void initState() {
     super.initState();
     userModel = context.read<UserModelCubit>().userModel;
     nameController = TextEditingController(text: userModel.name);
+    photoNotifier = ValueNotifier(userModel.photo);
   }
 
   @override
   void dispose() {
     nameController.dispose();
+    photoNotifier.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectPhoto() async {
+    final path = await pickImage(context: context);
+    if (path != null) {
+      photoNotifier.value = path;
+    }
   }
 
   @override
@@ -53,14 +64,24 @@ class _EditProfilePageState extends State<EditProfilePage> {
           children: [
             CustomAppBar(title: t.editProfile),
             SizedBox(height: 50),
-            PhotoView(
-              name: userModel.name,
-              icon: AppImages.assetsIconsCamera,
-              radius: 112,
+            ValueListenableBuilder<String?>(
+              valueListenable: photoNotifier,
+              builder: (context, photo, _) {
+                return PhotoView(
+                  name: userModel.name,
+                  photo: photo,
+                  icon: AppImages.assetsIconsCamera,
+                  radius: 112,
+                  onTap: _selectPhoto,
+                );
+              },
             ),
             SizedBox(height: 10),
             Center(
-              child: Text(t.tapPhotoToChange, style: context.medium12Primary),
+              child: GestureDetector(
+                onTap: _selectPhoto,
+                child: Text(t.tapPhotoToChange, style: context.medium12Primary),
+              ),
             ),
             SizedBox(height: 30),
             Text(t.fullName, style: context.medium12),
@@ -115,6 +136,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           if (formKey.currentState!.validate()) {
                             final updatedUser = userModel.copyWith(
                               name: nameController.text.trim(),
+                              photo: photoNotifier.value,
                             );
                             context.read<EditProfileCubit>().editProfile(
                               userModel: updatedUser,

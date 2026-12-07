@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,9 +31,11 @@ abstract class SharedPref {
 
   static Future<UserModel> getUserModel() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final Map<String, dynamic> userMap = jsonDecode(
-      prefs.getString('user') ?? '',
-    );
+    final raw = prefs.getString('user');
+    if (raw == null || raw.isEmpty) {
+      return UserModel(id: '', name: '', email: '', isAdmin: false);
+    }
+    final Map<String, dynamic> userMap = jsonDecode(raw);
     return UserModel.fromJson(userMap);
   }
 

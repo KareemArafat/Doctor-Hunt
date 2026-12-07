@@ -11,6 +11,7 @@ import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/change_status_field.dart';
+import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/specialty_drop_menu.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
@@ -35,6 +36,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   late TextEditingController feeController;
   late TextEditingController statusController;
   late ValueNotifier<String> specialtyNotifier;
+  late ValueNotifier<String?> photoNotifier;
 
   @override
   void initState() {
@@ -47,6 +49,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
       text: widget.doctorModel.isActive ? t.active : t.inactive,
     );
     specialtyNotifier = ValueNotifier(widget.doctorModel.specialty);
+    photoNotifier = ValueNotifier(widget.doctorModel.photo);
   }
 
   @override
@@ -55,7 +58,15 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
     feeController.dispose();
     statusController.dispose();
     specialtyNotifier.dispose();
+    photoNotifier.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectPhoto() async {
+    final path = await pickImage(context: context);
+    if (path != null) {
+      photoNotifier.value = path;
+    }
   }
 
   @override
@@ -69,14 +80,24 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
             children: [
               CustomAppBar(title: t.editDoctor),
               SizedBox(height: 50),
-              PhotoView(
-                name: widget.doctorModel.name,
-                icon: AppImages.assetsIconsCamera,
-                radius: 112,
+              ValueListenableBuilder<String?>(
+                valueListenable: photoNotifier,
+                builder: (context, photo, _) {
+                  return PhotoView(
+                    name: widget.doctorModel.name,
+                    photo: photo,
+                    icon: AppImages.assetsIconsCamera,
+                    radius: 112,
+                    onTap: _selectPhoto,
+                  );
+                },
               ),
               SizedBox(height: 10),
               Center(
-                child: Text(t.tapPhotoToChange, style: context.medium12Primary),
+                child: GestureDetector(
+                  onTap: _selectPhoto,
+                  child: Text(t.tapPhotoToChange, style: context.medium12Primary),
+                ),
               ),
               SizedBox(height: 30),
               Text(t.doctorName, style: context.medium12),
@@ -157,6 +178,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                                   context.read<EditDoctorCubit>().editDoctor(
                                     doctorModel: widget.doctorModel.copyWith(
                                       name: nameController.text.trim(),
+                                      photo: photoNotifier.value,
                                       specialty: specialtyNotifier.value,
                                       consultationFee: int.parse(
                                         feeController.text.trim(),

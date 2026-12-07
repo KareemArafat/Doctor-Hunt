@@ -159,10 +159,12 @@ class CreateDoctorAvailabilityRoute extends GoRouteData
     required this.name,
     required this.specialty,
     required this.consultationFee,
+    this.photo,
   });
   final String name;
   final String specialty;
   final int consultationFee;
+  final String? photo;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -172,6 +174,7 @@ class CreateDoctorAvailabilityRoute extends GoRouteData
         name: name,
         specialty: specialty,
         consultationFee: consultationFee,
+        photo: photo,
       ),
     );
   }

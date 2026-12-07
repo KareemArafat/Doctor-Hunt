@@ -1,9 +1,11 @@
+import 'dart:io';
+
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class PhotoView extends StatelessWidget {
-  const new({
+  const PhotoView({
     super.key,
     required this.name,
     required this.radius,
@@ -23,6 +25,17 @@ class PhotoView extends StatelessWidget {
   final bool isAvatar;
   final Color backGroundColor;
 
+  Widget _buildPhoto() {
+    final path = photo!;
+    if (path.startsWith('http')) {
+      return Image.network(path, fit: BoxFit.cover);
+    }
+    if (path.startsWith('assets/')) {
+      return Image.asset(path, fit: BoxFit.cover);
+    }
+    return Image.file(File(path), fit: BoxFit.cover);
+  }
+
   @override
   Widget build(BuildContext context) {
     String getFirstLitter() {
@@ -39,6 +52,7 @@ class PhotoView extends StatelessWidget {
             Container(
               height: radius,
               width: radius,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: backGroundColor,
                 border: icon != null
@@ -46,8 +60,8 @@ class PhotoView extends StatelessWidget {
                     : null,
                 shape: isAvatar ? BoxShape.circle : BoxShape.rectangle,
               ),
-              child: photo != null
-                  ? Image.asset(photo!)
+              child: photo != null && photo!.isNotEmpty
+                  ? _buildPhoto()
                   : Center(
                       child: Text(
                         getFirstLitter(),

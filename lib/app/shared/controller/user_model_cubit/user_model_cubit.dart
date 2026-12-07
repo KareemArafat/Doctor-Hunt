@@ -6,11 +6,16 @@ part 'user_model_state.dart';
 class UserModelCubit extends Cubit<UserModelState> {
   UserModelCubit() : super(UserModelInitial());
 
-  UserModel userModel = UserModel(id: '', name: '', email: '', isAdmin: true);
+  UserModel userModel = UserModel(id: '', name: '', email: '', isAdmin: false);
 
   Future<void> getUserModel() async {
     emit(UserModelLoading());
     userModel = await SharedPref.getUserModel();
     emit(UserModelSuccess());
+  }
+
+  void clearUserModel() {
+    userModel = UserModel(id: '', name: '', email: '', isAdmin: false);
+    emit(UserModelInitial());
   }
 }

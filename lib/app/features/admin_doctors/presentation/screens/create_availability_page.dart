@@ -22,11 +22,13 @@ class CreateAvailabilityPage extends StatefulWidget {
     required this.name,
     required this.specialty,
     required this.consultationFee,
+    this.photo,
   });
 
   final String name;
   final String specialty;
   final int consultationFee;
+  final String? photo;
 
   @override
   State<CreateAvailabilityPage> createState() => _CreateAvailabilityPageState();
@@ -82,6 +84,7 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                             doctorModel: DoctorModel(
                               name: widget.name,
                               specialty: widget.specialty,
+                              photo: widget.photo,
                               consultationFee: widget.consultationFee,
                               availability: DoctorAvailabilityModel(
                                 workingDays: _workingDays,

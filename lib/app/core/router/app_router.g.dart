@@ -329,6 +329,7 @@ mixin $CreateDoctorAvailabilityRoute on GoRouteData {
         consultationFee: int.parse(
           state.uri.queryParameters['consultation-fee']!,
         ),
+        photo: state.uri.queryParameters['photo'],
       );
 
   CreateDoctorAvailabilityRoute get _self =>
@@ -341,6 +342,7 @@ mixin $CreateDoctorAvailabilityRoute on GoRouteData {
       'name': _self.name,
       'specialty': _self.specialty,
       'consultation-fee': _self.consultationFee.toString(),
+      if (_self.photo != null) 'photo': _self.photo,
     },
   );
 

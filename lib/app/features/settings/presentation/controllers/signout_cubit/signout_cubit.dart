@@ -12,8 +12,8 @@ class SignoutCubit extends Cubit<SignoutState> {
   Future<void> signout() async {
     emit(SignoutLoading());
     final result = await _authRepo.signOut();
-    result.fold((l) => emit(SignoutFailure(message: l.errorMessage)), (r) {
-      SharedPref.signOutClear();
+    result.fold((l) => emit(SignoutFailure(message: l.errorMessage)), (r) async {
+      await SharedPref.signOutClear();
       emit(SignoutSuccess());
     });
   }

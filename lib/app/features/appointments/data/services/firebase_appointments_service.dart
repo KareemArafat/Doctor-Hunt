@@ -66,7 +66,6 @@ class FirebaseAppointmentsService {
         .where('patientId', isEqualTo: patientId)
         .get();
 
-    final now = DateTime.now();
     final batch = FirebaseFirestore.instance.batch();
     bool hasExpired = false;
     final appointments = <AppointmentModel>[];
@@ -74,8 +73,7 @@ class FirebaseAppointmentsService {
     for (final doc in snapshot.docs) {
       var model = AppointmentModel.fromFirebase(data: doc.data(), id: doc.id);
       if (model.status == AppointmentStatus.upcoming &&
-          _isPastAppointment(model) &&
-          now.isAfter(DateTime(2000))) {
+          _isPastAppointment(model)) {
         batch.update(doc.reference, {
           'status': AppointmentStatus.completed.name,
         });

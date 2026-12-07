@@ -5,6 +5,8 @@ import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/specialty_drop_menu.dart';
+import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
+import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
@@ -23,13 +25,22 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
   final nameController = TextEditingController();
   final feeController = TextEditingController();
   final specialtyNotifier = ValueNotifier<String?>(null);
+  final photoNotifier = ValueNotifier<String?>(null);
 
   @override
   void dispose() {
     nameController.dispose();
     feeController.dispose();
     specialtyNotifier.dispose();
+    photoNotifier.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectPhoto() async {
+    final path = await pickImage(context: context);
+    if (path != null) {
+      photoNotifier.value = path;
+    }
   }
 
   @override
@@ -46,16 +57,38 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
                 children: [
                   CustomAppBar(title: t.createDoctor),
                   const SizedBox(height: 50),
-                  Center(
-                    child: Image.asset(
-                      AppImages.assetsIconsAddPhoto,
-                      height: 100,
-                      width: 100,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Center(
-                    child: Text(t.addPhoto, style: context.medium12Primary),
+                  ValueListenableBuilder<String?>(
+                    valueListenable: photoNotifier,
+                    builder: (context, photo, _) {
+                      return GestureDetector(
+                        onTap: _selectPhoto,
+                        child: Column(
+                          children: [
+                            Center(
+                              child: photo != null
+                                  ? PhotoView(
+                                      name: nameController.text,
+                                      photo: photo,
+                                      icon: AppImages.assetsIconsCamera,
+                                      radius: 100,
+                                    )
+                                  : Image.asset(
+                                      AppImages.assetsIconsAddPhoto,
+                                      height: 100,
+                                      width: 100,
+                                    ),
+                            ),
+                            const SizedBox(height: 10),
+                            Center(
+                              child: Text(
+                                t.addPhoto,
+                                style: context.medium12Primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 30),
                   Text(t.doctorName, style: context.medium12),
@@ -91,6 +124,7 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
                           name: nameController.text.trim(),
                           specialty: specialtyNotifier.value!,
                           consultationFee: int.parse(feeController.text.trim()),
+                          photo: photoNotifier.value,
                         ).push(context);
                       }
                     },
