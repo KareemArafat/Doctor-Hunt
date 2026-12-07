@@ -18,7 +18,7 @@ class HomeRepoImp extends HomeRepo {
       );
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -28,7 +28,7 @@ class HomeRepoImp extends HomeRepo {
       final result = await firebaseHomeService.getPopularDoctors();
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -38,7 +38,7 @@ class HomeRepoImp extends HomeRepo {
       final result = await firebaseHomeService.getTopRatedDoctors();
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 }

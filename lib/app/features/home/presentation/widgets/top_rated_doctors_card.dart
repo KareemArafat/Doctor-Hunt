@@ -1,3 +1,4 @@
+import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/widgets/favorite_button.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
@@ -13,6 +14,7 @@ class TopRatedDoctorsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ShadowCard(
+      onTap: () => PatientDoctorDetailsRoute($extra: doctorModel).push(context),
       horizontalPadding: 10,
       verticalPadding: 10,
       width: 100,

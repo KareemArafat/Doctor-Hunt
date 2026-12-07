@@ -17,7 +17,7 @@ class FavRepoImp extends FavRepo {
       await firebaseFavService.addFav(doctorId: doctorId);
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -27,7 +27,7 @@ class FavRepoImp extends FavRepo {
       await firebaseFavService.removeFav(doctorId: doctorId);
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -37,7 +37,7 @@ class FavRepoImp extends FavRepo {
       final result = await firebaseFavService.checkFav(doctorId: doctorId);
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -52,7 +52,7 @@ class FavRepoImp extends FavRepo {
           sink.add(right(data));
         },
         handleError: (error, stackTrace, sink) {
-          sink.add(left(Errors(errorMessage: error.toString())));
+          sink.add(left(Errors.fromException(error)));
         },
       ),
     );

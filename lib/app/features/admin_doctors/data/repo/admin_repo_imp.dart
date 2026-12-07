@@ -15,7 +15,7 @@ class AdminRepoImp extends AdminRepo {
       final result = await firebaseAdminService.getAllDoctors();
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -29,7 +29,7 @@ class AdminRepoImp extends AdminRepo {
       );
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -41,7 +41,7 @@ class AdminRepoImp extends AdminRepo {
       await firebaseAdminService.editDoctor(doctorModel: doctorModel);
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -51,7 +51,7 @@ class AdminRepoImp extends AdminRepo {
       await firebaseAdminService.deleteDoctor(id: id);
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -67,7 +67,7 @@ class AdminRepoImp extends AdminRepo {
       );
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 }

@@ -18,7 +18,7 @@ class SettingsRepoImp extends SettingsRepo {
       await SharedPref.setUserModel(userModel);
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -34,7 +34,7 @@ class SettingsRepoImp extends SettingsRepo {
       );
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 }

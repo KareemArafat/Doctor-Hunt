@@ -1,5 +1,6 @@
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/availability_cubit/availability_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/create_doctor_cubit/create_doctor_cubit.dart';
+import 'package:doctor_hunt/app/features/appointments/presentation/controllers/book_appointment_cubit/book_appointment_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_availability_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/login_cubit/login_cubit.dart';
@@ -7,7 +8,9 @@ import 'package:doctor_hunt/app/features/auth/presentation/screens/choose_role_p
 import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/controller/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/screens/patient_doctor_details_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/see_all_top_rated_doctors_page.dart';
+import 'package:doctor_hunt/app/features/home/presentation/screens/select_date_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/specialty_doctors_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/privacy_policy_page.dart';
@@ -21,7 +24,6 @@ import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/edit
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/choose_role_cubit/choose_role_cubit.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/login_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/signup_page.dart';
-import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/see_all_popular_doctors_page.dart';
 import 'package:doctor_hunt/app/features/main/presentation/screens/patients_main_bottom_bar.dart';
 import 'package:doctor_hunt/app/features/main/presentation/screens/onboarding_page.dart';
@@ -199,6 +201,35 @@ class DoctorDetailsRoute extends GoRouteData with $DoctorDetailsRoute {
   }
 }
 
+@TypedGoRoute<PatientDoctorDetailsRoute>(path: '/patientDoctorDetails')
+class PatientDoctorDetailsRoute extends GoRouteData
+    with $PatientDoctorDetailsRoute {
+  const PatientDoctorDetailsRoute({required this.$extra});
+  final DoctorModel $extra;
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return PatientDoctorDetailsPage(doctorModel: $extra);
+  }
+}
+
+@TypedGoRoute<SelectDateRoute>(path: '/selectDate')
+class SelectDateRoute extends GoRouteData with $SelectDateRoute {
+  const SelectDateRoute({required this.$extra});
+  final SelectDateArgs $extra;
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) =>
+          BookAppointmentCubit()
+            ..loadBookedSlots(doctorId: $extra.doctorModel.id ?? ''),
+      child: SelectDatePage(
+        doctorModel: $extra.doctorModel,
+        existingAppointment: $extra.existingAppointment,
+      ),
+    );
+  }
+}
+
 @TypedGoRoute<UserMainRoute>(path: '/userMain')
 class UserMainRoute extends GoRouteData with $UserMainRoute {
   const UserMainRoute();
@@ -212,7 +243,6 @@ class UserMainRoute extends GoRouteData with $UserMainRoute {
         BlocProvider(
           create: (context) => TopRatedDoctorsCubit()..getTopRatedDoctors(),
         ),
-        BlocProvider(create: (context) => FavCubit()..getAllFav()),
       ],
       child: const PatientsMainBottomBar(),
     );

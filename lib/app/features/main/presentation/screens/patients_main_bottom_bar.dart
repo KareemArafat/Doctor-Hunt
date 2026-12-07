@@ -1,10 +1,13 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/app/features/appointments/presentation/screens/appointments_page.dart';
+import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/screens/fav_doctors_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/home_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/settings_page.dart';
 import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class PatientsMainBottomBar extends StatefulWidget {
@@ -15,8 +18,19 @@ class PatientsMainBottomBar extends StatefulWidget {
 }
 
 class _PatientsMainBottomBarState extends State<PatientsMainBottomBar> {
-  final List<Widget> pages = [HomePage(), FavDoctorsPage(), SettingsPage()];
+  final List<Widget> pages = [
+    HomePage(),
+    FavDoctorsPage(),
+    AppointmentsPage(),
+    SettingsPage(),
+  ];
   int currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<FavCubit>().getAllFav();
+  }
 
   void onTap(int value) => setState(() => currentIndex = value);
 
@@ -40,6 +54,7 @@ class _PatientsMainBottomBarState extends State<PatientsMainBottomBar> {
             items: [
               bottomBarItem(icon: FontAwesomeIcons.solidHouse.data),
               bottomBarItem(icon: FontAwesomeIcons.solidHeart.data),
+              bottomBarItem(icon: FontAwesomeIcons.bookOpen.data),
               bottomBarItem(icon: FontAwesomeIcons.userGear.data),
             ],
           ),

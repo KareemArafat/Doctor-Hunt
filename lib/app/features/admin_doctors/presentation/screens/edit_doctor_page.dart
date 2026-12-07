@@ -67,155 +67,156 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-            CustomAppBar(title: t.editDoctor),
-            SizedBox(height: 50),
-            PhotoView(
-              name: widget.doctorModel.name,
-              icon: AppImages.assetsIconsCamera,
-              radius: 112,
-            ),
-            SizedBox(height: 10),
-            Center(
-              child: Text(t.tapPhotoToChange, style: context.medium12Primary),
-            ),
-            SizedBox(height: 30),
-            Text(t.doctorName, style: context.medium12),
-            SizedBox(height: 8),
-            CustomTextField(
-              controller: nameController,
-              validator: Validators.validateName,
-              prefixIcon: Icon(
-                FontAwesomeIcons.userDoctor.data,
-                color: AppColors.primary,
-                size: 20,
+              CustomAppBar(title: t.editDoctor),
+              SizedBox(height: 50),
+              PhotoView(
+                name: widget.doctorModel.name,
+                icon: AppImages.assetsIconsCamera,
+                radius: 112,
               ),
-            ),
-            SizedBox(height: 20),
-            Text(t.medicalSpecialty, style: context.medium12),
-            SizedBox(height: 8),
-            SpecialtyDropMenu(
-              valueListenable: specialtyNotifier,
-              prefixIcon: Icon(
-                FontAwesomeIcons.stethoscope.data,
-                color: AppColors.primary,
-                size: 20,
+              SizedBox(height: 10),
+              Center(
+                child: Text(t.tapPhotoToChange, style: context.medium12Primary),
               ),
-            ),
-            SizedBox(height: 20),
-            Text(t.consultationFee, style: context.medium12),
-            SizedBox(height: 8),
-            CustomTextField(
-              controller: feeController,
-              hintText: t.feeHint,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: false,
-                signed: false,
+              SizedBox(height: 30),
+              Text(t.doctorName, style: context.medium12),
+              SizedBox(height: 8),
+              CustomTextField(
+                controller: nameController,
+                validator: Validators.validateName,
+                prefixIcon: Icon(
+                  FontAwesomeIcons.userDoctor.data,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
               ),
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              validator: Validators.validateInteger,
-              prefixIcon: Icon(
-                FontAwesomeIcons.dollarSign.data,
-                color: AppColors.primary,
-                size: 18,
+              SizedBox(height: 20),
+              Text(t.medicalSpecialty, style: context.medium12),
+              SizedBox(height: 8),
+              SpecialtyDropMenu(
+                valueListenable: specialtyNotifier,
+                prefixIcon: Icon(
+                  FontAwesomeIcons.stethoscope.data,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
               ),
-            ),
-            SizedBox(height: 20),
-            Text(t.doctorStatus, style: context.medium12),
-            SizedBox(height: 8),
-            ChangeStatusField(statusController: statusController),
-            SizedBox(height: 50),
-            BlocConsumer<EditDoctorCubit, EditDoctorState>(
-              listener: (context, state) async {
-                if (state is EditDoctorSuccess) {
-                  AdminHomeRoute().go(context);
-                  context.showCustomSnackBar(
-                    message: t.doctorEditedSuccessfully,
-                    status: SnackBarStatus.success,
-                  );
-                  await context.read<AllDoctorsCubit>().getAllDoctors();
-                } else if (state is DeleteDoctorSuccess) {
-                  AdminHomeRoute().go(context);
-                  context.showCustomSnackBar(
-                    message: t.doctorDeletedSuccessfully,
-                    status: SnackBarStatus.success,
-                  );
-                  await context.read<AllDoctorsCubit>().getAllDoctors();
-                } else if (state is EditDoctorFailure) {
-                  context.showCustomSnackBar(message: state.errorMessage);
-                } else if (state is DeleteDoctorFailure) {
-                  context.showCustomSnackBar(message: state.errorMessage);
-                }
-              },
-              builder: (context, state) {
-                return Column(
-                  children: [
-                    CustomButton(
-                      onPressed: state is EditDoctorLoading
-                          ? () {}
-                          : () {
-                              if (formKey.currentState!.validate()) {
-                                context.read<EditDoctorCubit>().editDoctor(
-                                  doctorModel: widget.doctorModel.copyWith(
-                                    name: nameController.text.trim(),
-                                    specialty: specialtyNotifier.value,
-                                    consultationFee: int.parse(
-                                      feeController.text.trim(),
+              SizedBox(height: 20),
+              Text(t.consultationFee, style: context.medium12),
+              SizedBox(height: 8),
+              CustomTextField(
+                controller: feeController,
+                hintText: "t.feeHint",
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: false,
+                  signed: false,
+                ),
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                validator: Validators.validateInteger,
+                prefixIcon: Icon(
+                  FontAwesomeIcons.dollarSign.data,
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+              ),
+              SizedBox(height: 20),
+              Text(t.doctorStatus, style: context.medium12),
+              SizedBox(height: 8),
+              ChangeStatusField(statusController: statusController),
+              SizedBox(height: 50),
+              BlocConsumer<EditDoctorCubit, EditDoctorState>(
+                listener: (context, state) async {
+                  if (state is EditDoctorSuccess) {
+                    AdminHomeRoute().go(context);
+                    context.showCustomSnackBar(
+                      message: t.doctorEditedSuccessfully,
+                      status: SnackBarStatus.success,
+                    );
+                    await context.read<AllDoctorsCubit>().getAllDoctors();
+                  } else if (state is DeleteDoctorSuccess) {
+                    AdminHomeRoute().go(context);
+                    context.showCustomSnackBar(
+                      message: t.doctorDeletedSuccessfully,
+                      status: SnackBarStatus.success,
+                    );
+                    await context.read<AllDoctorsCubit>().getAllDoctors();
+                  } else if (state is EditDoctorFailure) {
+                    context.showCustomSnackBar(message: state.errorMessage);
+                  } else if (state is DeleteDoctorFailure) {
+                    context.showCustomSnackBar(message: state.errorMessage);
+                  }
+                },
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      CustomButton(
+                        onPressed: state is EditDoctorLoading
+                            ? () {}
+                            : () {
+                                if (formKey.currentState!.validate()) {
+                                  context.read<EditDoctorCubit>().editDoctor(
+                                    doctorModel: widget.doctorModel.copyWith(
+                                      name: nameController.text.trim(),
+                                      specialty: specialtyNotifier.value,
+                                      consultationFee: int.parse(
+                                        feeController.text.trim(),
+                                      ),
+                                      isActive:
+                                          statusController.text == t.active,
                                     ),
-                                    isActive: statusController.text == t.active,
-                                  ),
-                                );
-                              }
-                            },
-                      child: state is EditDoctorLoading
-                          ? CustomLoadingWidget(size: -2)
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.check, size: 20),
-                                SizedBox(width: 8),
-                                Text(
-                                  t.saveChanges,
-                                  style: context.semiBold14White,
-                                ),
-                              ],
-                            ),
-                    ),
-                    SizedBox(height: 10),
-                    Center(
-                      child: CustomButton(
-                        backgroundColor: AppColors.errorItemsBackground,
-                        withShadow: false,
-                        onPressed: () => context
-                            .read<EditDoctorCubit>()
-                            .deleteDoctor(id: widget.doctorModel.id!),
-                        child: state is DeleteDoctorLoading
+                                  );
+                                }
+                              },
+                        child: state is EditDoctorLoading
                             ? CustomLoadingWidget(size: -2)
                             : Row(
-                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(
-                                    Icons.delete,
-                                    size: 18,
-                                    color: AppColors.errorItems,
-                                  ),
+                                  Icon(Icons.check, size: 20),
                                   SizedBox(width: 8),
                                   Text(
-                                    t.deleteDoctor,
-                                    style: context.semiBold12ErrorItems,
+                                    t.saveChanges,
+                                    style: context.semiBold14White,
                                   ),
                                 ],
                               ),
                       ),
-                    ),
-                  ],
-                );
-              },
-            ),
-            const SizedBox(height: 30),
-          ],
+                      SizedBox(height: 10),
+                      Center(
+                        child: CustomButton(
+                          backgroundColor: AppColors.errorItemsBackground,
+                          withShadow: false,
+                          onPressed: () => context
+                              .read<EditDoctorCubit>()
+                              .deleteDoctor(id: widget.doctorModel.id!),
+                          child: state is DeleteDoctorLoading
+                              ? CustomLoadingWidget(size: -2)
+                              : Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.delete,
+                                      size: 18,
+                                      color: AppColors.errorItems,
+                                    ),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      t.deleteDoctor,
+                                      style: context.semiBold12ErrorItems,
+                                    ),
+                                  ],
+                                ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 30),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
   }
 }

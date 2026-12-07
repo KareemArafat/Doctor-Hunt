@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 extension TimeOfDayFormatting on TimeOfDay {
   String to24HourString() {
@@ -14,6 +15,14 @@ extension StringTimeParsing on String {
       hour: int.tryParse(parts[0]) ?? 9,
       minute: int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0,
     );
+  }
+}
+
+extension StringDateTimeExtensions on String {
+  String toDisplayDate({String? locale}) {
+    final parsed = DateTime.tryParse(this);
+    if (parsed == null) return this;
+    return DateFormat('dd MMM yyyy', locale).format(parsed);
   }
 }
 

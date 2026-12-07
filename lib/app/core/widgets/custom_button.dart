@@ -10,14 +10,18 @@ class CustomButton extends StatelessWidget {
     this.radius = 10,
     this.backgroundColor = AppColors.primary,
     this.withShadow = true,
+    this.withBorder = false,
+    this.borderColor = AppColors.primary,
   });
 
-  final Function() onPressed;
+  final VoidCallback? onPressed;
   final Widget child;
   final Size size;
   final double radius;
   final Color backgroundColor;
   final bool withShadow;
+  final bool withBorder;
+  final Color borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +50,14 @@ class CustomButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.zero,
           minimumSize: size,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           foregroundColor: AppColors.white,
           backgroundColor: backgroundColor,
           shadowColor: AppColors.transparent,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radius),
+            side: withBorder ? BorderSide(color: borderColor) : BorderSide.none,
           ),
         ),
         child: child,

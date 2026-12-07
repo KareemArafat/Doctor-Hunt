@@ -1,3 +1,4 @@
+import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
@@ -12,6 +13,7 @@ class PopularDoctorsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ShadowCard(
+      onTap: () => PatientDoctorDetailsRoute($extra: doctorModel).push(context),
       width: 180,
       child: Column(
         children: [

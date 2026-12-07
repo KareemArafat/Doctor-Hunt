@@ -459,8 +459,101 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Invalid Number'
 	String get invalidNumber => 'Invalid Number';
 
+	/// en: 'Appointments'
+	String get comment__12 => 'Appointments';
+
+	/// en: 'Appointments'
+	String get appointments => 'Appointments';
+
+	/// en: 'Upcoming'
+	String get upcoming => 'Upcoming';
+
+	/// en: 'Completed'
+	String get completed => 'Completed';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Appointment date'
+	String get appointmentDate => 'Appointment date';
+
+	/// en: 'Appointment time'
+	String get appointmentTime => 'Appointment time';
+
+	/// en: 'View Details'
+	String get viewDetails => 'View Details';
+
+	/// en: 'Cancel Appointment'
+	String get cancelAppointment => 'Cancel Appointment';
+
+	/// en: 'Rate Doctor'
+	String get rateDoctor => 'Rate Doctor';
+
+	/// en: 'Tap to rate your visit'
+	String get tapToRateYourVisit => 'Tap to rate your visit';
+
+	/// en: 'No appointments found'
+	String get noAppointmentsFound => 'No appointments found';
+
+	/// en: 'Patient Doctor Details'
+	String get comment__13 => 'Patient Doctor Details';
+
+	/// en: 'Schedule & Availability'
+	String get scheduleAndAvailability => 'Schedule & Availability';
+
+	/// en: 'Weekly working days & shared hours'
+	String get weeklyWorkingDaysAndHours => 'Weekly working days & shared hours';
+
+	/// en: 'From'
+	String get from => 'From';
+
+	/// en: 'To'
+	String get to => 'To';
+
+	/// en: 'Book Now'
+	String get bookNow => 'Book Now';
+
+	/// en: 'Select Date'
+	String get comment__14 => 'Select Date';
+
+	/// en: 'Select Date'
+	String get selectDate => 'Select Date';
+
+	/// en: 'Choose Date'
+	String get chooseDate => 'Choose Date';
+
+	/// en: 'No slots'
+	String get noSlots => 'No slots';
+
+	/// en: 'slots'
+	String get slots => 'slots';
+
+	/// en: 'Morning'
+	String get morning => 'Morning';
+
+	/// en: 'Afternoon'
+	String get afternoon => 'Afternoon';
+
+	/// en: 'available'
+	String get available => 'available';
+
+	/// en: 'Confirm Appointment'
+	String get confirmAppointment => 'Confirm Appointment';
+
+	/// en: 'Appointment booked successfully!'
+	String get appointmentBookedSuccessfully => 'Appointment booked successfully!';
+
+	/// en: 'Please select a time slot'
+	String get pleaseSelectTimeSlot => 'Please select a time slot';
+
 	/// en: 'e.g. 50$'
 	String get feeHint => 'e.g. 50\$';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'View Doctor Details'
+	String get viewDoctorDetails => 'View Doctor Details';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -610,7 +703,38 @@ extension on Translations {
 			'minutes' => 'Minutes',
 			'saveAvailability' => 'Save Availability',
 			'invalidNumber' => 'Invalid Number',
+			'comment__12' => 'Appointments',
+			'appointments' => 'Appointments',
+			'upcoming' => 'Upcoming',
+			'completed' => 'Completed',
+			'cancelled' => 'Cancelled',
+			'appointmentDate' => 'Appointment date',
+			'appointmentTime' => 'Appointment time',
+			'viewDetails' => 'View Details',
+			'cancelAppointment' => 'Cancel Appointment',
+			'rateDoctor' => 'Rate Doctor',
+			'tapToRateYourVisit' => 'Tap to rate your visit',
+			'noAppointmentsFound' => 'No appointments found',
+			'comment__13' => 'Patient Doctor Details',
+			'scheduleAndAvailability' => 'Schedule & Availability',
+			'weeklyWorkingDaysAndHours' => 'Weekly working days & shared hours',
+			'from' => 'From',
+			'to' => 'To',
+			'bookNow' => 'Book Now',
+			'comment__14' => 'Select Date',
+			'selectDate' => 'Select Date',
+			'chooseDate' => 'Choose Date',
+			'noSlots' => 'No slots',
+			'slots' => 'slots',
+			'morning' => 'Morning',
+			'afternoon' => 'Afternoon',
+			'available' => 'available',
+			'confirmAppointment' => 'Confirm Appointment',
+			'appointmentBookedSuccessfully' => 'Appointment booked successfully!',
+			'pleaseSelectTimeSlot' => 'Please select a time slot',
 			'feeHint' => 'e.g. 50\$',
+			'edit' => 'Edit',
+			'viewDoctorDetails' => 'View Doctor Details',
 			_ => null,
 		};
 	}

@@ -20,6 +20,8 @@ List<RouteBase> get $appRoutes => [
   $createDoctorAvailabilityRoute,
   $editDoctorRoute,
   $doctorDetailsRoute,
+  $patientDoctorDetailsRoute,
+  $selectDateRoute,
   $userMainRoute,
   $seeAllPopularDoctorsRoute,
   $seeAllTopRatedDoctorsRoute,
@@ -401,6 +403,68 @@ mixin $DoctorDetailsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/doctorDetails');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $patientDoctorDetailsRoute => GoRouteData.$route(
+  path: '/patientDoctorDetails',
+  hasOverriddenOnExit: false,
+  factory: $PatientDoctorDetailsRoute._fromState,
+);
+
+mixin $PatientDoctorDetailsRoute on GoRouteData {
+  static PatientDoctorDetailsRoute _fromState(GoRouterState state) =>
+      PatientDoctorDetailsRoute($extra: state.extra as DoctorModel);
+
+  PatientDoctorDetailsRoute get _self => this as PatientDoctorDetailsRoute;
+
+  @override
+  String get location => GoRouteData.$location('/patientDoctorDetails');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $selectDateRoute => GoRouteData.$route(
+  path: '/selectDate',
+  hasOverriddenOnExit: false,
+  factory: $SelectDateRoute._fromState,
+);
+
+mixin $SelectDateRoute on GoRouteData {
+  static SelectDateRoute _fromState(GoRouterState state) =>
+      SelectDateRoute($extra: state.extra as SelectDateArgs);
+
+  SelectDateRoute get _self => this as SelectDateRoute;
+
+  @override
+  String get location => GoRouteData.$location('/selectDate');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);

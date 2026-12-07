@@ -4,10 +4,9 @@ import 'package:doctor_hunt/app/core/utils/shared_pref.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
 import 'package:doctor_hunt/app/features/auth/data/repo/auth_repo.dart';
 import 'package:doctor_hunt/app/features/auth/data/service/firebase_auth_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRepoImp extends AuthRepo {
-  new({required this.firebaseAuthService});
+  AuthRepoImp({required this.firebaseAuthService});
   final FirebaseAuthService firebaseAuthService;
 
   @override
@@ -23,10 +22,8 @@ class AuthRepoImp extends AuthRepo {
         password: password,
       );
       return right(null);
-    } on FirebaseAuthException catch (e) {
-      return left(Errors(errorMessage: e.code));
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -42,11 +39,11 @@ class AuthRepoImp extends AuthRepo {
       );
       final type = await SharedPref.getIsAdmin();
       if (type != result.isAdmin) {
-        return left(Errors(errorMessage: 'Error type'));
+        return left(const Errors(errorMessage: 'Error type'));
       }
       return right(result);
-    } on FirebaseAuthException catch (e) {
-      return left(Errors(errorMessage: e.code));
+    } catch (e) {
+      return left(Errors.fromException(e));
     }
   }
 
@@ -56,7 +53,7 @@ class AuthRepoImp extends AuthRepo {
       final result = await firebaseAuthService.signWithGoogle();
       return right(result);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -65,10 +62,8 @@ class AuthRepoImp extends AuthRepo {
     try {
       await firebaseAuthService.resetPassword(email: email);
       return right(null);
-    } on FirebaseAuthException catch (e) {
-      return left(Errors(errorMessage: e.code));
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 
@@ -78,7 +73,7 @@ class AuthRepoImp extends AuthRepo {
       await firebaseAuthService.signOut();
       return right(null);
     } catch (e) {
-      return left(Errors(errorMessage: e.toString()));
+      return left(Errors.fromException(e));
     }
   }
 }

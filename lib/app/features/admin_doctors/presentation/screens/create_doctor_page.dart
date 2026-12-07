@@ -74,7 +74,7 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
                   const SizedBox(height: 8),
                   CustomTextField(
                     controller: feeController,
-                    hintText: t.feeHint,
+                    hintText: "t.feeHint",
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: false,
                       signed: false,
@@ -96,7 +96,7 @@ class _CreateDoctorPageState extends State<CreateDoctorPage> {
                     },
                     child: Text(t.next, style: context.semiBold16White),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
                 ],
               ),
             ),
