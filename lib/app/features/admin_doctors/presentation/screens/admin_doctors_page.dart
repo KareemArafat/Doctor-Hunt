@@ -23,6 +23,33 @@ class AdminDoctorsPage extends StatefulWidget {
 
 class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
   String _query = '';
+  final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
+    final allDoctorsCubit = context.read<AllDoctorsCubit>();
+    if (allDoctorsCubit.state is! AllDoctorsSuccess) {
+      allDoctorsCubit.getAllDoctors();
+    }
+  }
+
+  void _onSearchFocusChanged() {
+    if (_searchFocusNode.hasFocus) return;
+    if (_searchController.text.isEmpty && _query.isEmpty) return;
+    _searchController.clear();
+    setState(() => _query = '');
+  }
+
+  @override
+  void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
+    _searchFocusNode.dispose();
+    _searchController.dispose();
+    super.dispose();
+  }
 
   List<DoctorModel> _visibleDoctors(List<DoctorModel> doctorsList) {
     final normalizedQuery = _query.trim().toLowerCase();
@@ -103,6 +130,8 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
             ),
             SizedBox(height: 8),
             DoctorsSearchBar(
+              controller: _searchController,
+              focusNode: _searchFocusNode,
               onChanged: (value) => setState(() => _query = value),
             ),
             SizedBox(height: 8),

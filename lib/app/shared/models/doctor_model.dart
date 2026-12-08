@@ -32,19 +32,22 @@ class DoctorModel {
     required Map<String, dynamic> data,
     required String id,
   }) {
+    final availability = data['availability'];
     return DoctorModel(
       id: id,
-      photo: data['photo'],
-      name: data['name'],
-      specialty: data['specialty'],
-      rating: data['rating'],
-      reviews: data['reviews'],
-      isActive: data['isActive'],
-      isPopular: data['isPopular'],
-      consultationFee: data['consultationFee'],
-      createdAt: data['createdAt'].toDate(),
+      photo: data['photo'] as String?,
+      name: data['name'] as String? ?? '',
+      specialty: data['specialty'] as String? ?? '',
+      rating: (data['rating'] as num?)?.toDouble() ?? 0,
+      reviews: (data['reviews'] as num?)?.toInt() ?? 0,
+      isActive: data['isActive'] as bool? ?? true,
+      isPopular: data['isPopular'] as bool? ?? false,
+      consultationFee: (data['consultationFee'] as num?)?.toInt() ?? 0,
+      createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       availability: DoctorAvailabilityModel.fromJson(
-        Map<String, dynamic>.from(data['availability']),
+        availability is Map
+            ? Map<String, dynamic>.from(availability)
+            : <String, dynamic>{},
       ),
     );
   }

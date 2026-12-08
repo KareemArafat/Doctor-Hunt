@@ -1,3 +1,4 @@
+import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
@@ -29,8 +30,12 @@ class SeeAllPopularDoctorsPage extends StatelessWidget {
                           itemCount: doctorsList.length,
                           separatorBuilder: (context, index) =>
                               const SizedBox(height: 10),
-                          itemBuilder: (context, index) =>
-                              DoctorsListCard(doctorModel: doctorsList[index]),
+                          itemBuilder: (context, index) => DoctorsListCard(
+                            doctorModel: doctorsList[index],
+                            onTap: () => PatientDoctorDetailsRoute(
+                              $extra: doctorsList[index],
+                            ).push(context),
+                          ),
                         )
                       : EmptyStateWidget(
                           icon: Icons.local_fire_department_outlined,

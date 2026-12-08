@@ -19,9 +19,9 @@ abstract class SharedPref {
     await prefs.setBool('isAdmin', isAdmin);
   }
 
-  static Future<bool> getIsAdmin() async {
+  static Future<bool?> getIsAdmin() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('isAdmin') ?? false;
+    return prefs.getBool('isAdmin');
   }
 
   static Future<void> setUserModel(UserModel user) async {

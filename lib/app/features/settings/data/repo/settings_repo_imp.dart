@@ -14,8 +14,10 @@ class SettingsRepoImp extends SettingsRepo {
     required UserModel userModel,
   }) async {
     try {
-      await firebaseSettingsService.editProfile(userModel: userModel);
-      await SharedPref.setUserModel(userModel);
+      final updatedUser = await firebaseSettingsService.editProfile(
+        userModel: userModel,
+      );
+      await SharedPref.setUserModel(updatedUser);
       return right(null);
     } catch (e) {
       return left(Errors.fromException(e));

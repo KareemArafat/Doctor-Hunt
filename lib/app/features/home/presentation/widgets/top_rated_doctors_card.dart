@@ -34,7 +34,7 @@ class TopRatedDoctorsCard extends StatelessWidget {
               Text('${doctorModel.rating}', style: context.semiBold10),
             ],
           ),
-          PhotoView(name: doctorModel.name, radius: 55),
+          PhotoView(name: doctorModel.name, photo: doctorModel.photo, radius: 55),
           Text(
             doctorModel.name,
             style: context.semiBold10,

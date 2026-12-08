@@ -13,6 +13,9 @@ import 'package:doctor_hunt/app/features/favorite/data/service/firebase_fav_serv
 import 'package:doctor_hunt/app/features/home/data/repo/home_repo.dart';
 import 'package:doctor_hunt/app/features/home/data/repo/home_repo_imp.dart';
 import 'package:doctor_hunt/app/features/home/data/service/firebase_home_service.dart';
+import 'package:doctor_hunt/app/features/review/data/repo/review_repo.dart';
+import 'package:doctor_hunt/app/features/review/data/repo/review_repo_imp.dart';
+import 'package:doctor_hunt/app/features/review/data/service/firebase_review_service.dart';
 import 'package:doctor_hunt/app/features/settings/data/repo/settings_repo.dart';
 import 'package:doctor_hunt/app/features/settings/data/repo/settings_repo_imp.dart';
 import 'package:doctor_hunt/app/features/settings/data/service/firebase_settings_service.dart';
@@ -27,6 +30,7 @@ void setupGetIt() {
   getIt.registerLazySingleton(() => FirebaseSettingsService());
   getIt.registerLazySingleton(() => FirebaseFavService());
   getIt.registerLazySingleton(() => FirebaseAppointmentsService());
+  getIt.registerLazySingleton(() => FirebaseReviewService());
 
   getIt.registerLazySingleton<AuthRepo>(
     () => AuthRepoImp(firebaseAuthService: getIt()),
@@ -45,5 +49,8 @@ void setupGetIt() {
   );
   getIt.registerLazySingleton<AppointmentsRepo>(
     () => AppointmentsRepoImp(firebaseAppointmentsService: getIt()),
+  );
+  getIt.registerLazySingleton<ReviewRepo>(
+    () => ReviewRepoImp(firebaseReviewService: getIt()),
   );
 }

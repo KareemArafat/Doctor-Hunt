@@ -7,11 +7,13 @@ abstract class AuthRepo {
     required String name,
     required String email,
     required String password,
+    required bool isAdmin,
   });
 
   Future<Either<Errors, UserModel>> login({
     required String email,
     required String password,
+    required bool isAdmin,
   });
 
   Future<Either<Errors, UserModel>> signWithGoogle();

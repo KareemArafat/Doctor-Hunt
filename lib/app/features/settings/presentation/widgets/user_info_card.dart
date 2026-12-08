@@ -11,8 +11,11 @@ class UserInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.select(
-      (UserModelCubit cubit) =>
-          (name: cubit.userModel.name, email: cubit.userModel.email),
+      (UserModelCubit cubit) => (
+        name: cubit.userModel.name,
+        email: cubit.userModel.email,
+        photo: cubit.userModel.photo,
+      ),
     );
 
     return ShadowCard(
@@ -20,7 +23,7 @@ class UserInfoCard extends StatelessWidget {
       verticalPadding: 16,
       child: Row(
         children: [
-          PhotoView(name: user.name, radius: 50),
+          PhotoView(name: user.name, photo: user.photo, radius: 50),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

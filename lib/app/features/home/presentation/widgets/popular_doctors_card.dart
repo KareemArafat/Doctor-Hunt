@@ -17,7 +17,12 @@ class PopularDoctorsCard extends StatelessWidget {
       width: 180,
       child: Column(
         children: [
-          PhotoView(name: doctorModel.name, radius: 180, isAvatar: false),
+          PhotoView(
+            name: doctorModel.name,
+            photo: doctorModel.photo,
+            radius: 180,
+            isAvatar: false,
+          ),
           Spacer(flex: 2),
           Text(
             doctorModel.name,

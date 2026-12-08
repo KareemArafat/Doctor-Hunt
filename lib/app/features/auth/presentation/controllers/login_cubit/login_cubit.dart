@@ -8,10 +8,18 @@ class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitial());
   final AuthRepo authRepo = getIt<AuthRepo>();
 
-  Future<void> login({required String email, required String password}) async {
+  Future<void> login({
+    required String email,
+    required String password,
+    required bool isAdmin,
+  }) async {
     if (state is LoginLoading) return;
     emit(LoginLoading());
-    final result = await authRepo.login(email: email, password: password);
+    final result = await authRepo.login(
+      email: email,
+      password: password,
+      isAdmin: isAdmin,
+    );
     result.fold((l) => emit(LoginFailure(errorMessage: l.errorMessage)), (
       r,
     ) async {

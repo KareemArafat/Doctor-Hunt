@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:doctor_hunt/app/shared/functions/upload_image.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_availability_model.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 
@@ -14,14 +15,26 @@ class FirebaseAdminService {
   }
 
   Future<DoctorModel> createDoctor({required DoctorModel doctorModel}) async {
-    final docRef = await _doctorsCollection.add(doctorModel.toFirebase());
-    return doctorModel.copyWith(id: docRef.id);
+    final model = await _withUploadedPhoto(doctorModel);
+    final docRef = await _doctorsCollection.add(model.toFirebase());
+    return model.copyWith(id: docRef.id);
   }
 
   Future<void> editDoctor({required DoctorModel doctorModel}) async {
-    await _doctorsCollection
-        .doc(doctorModel.id)
-        .update(doctorModel.toFirebase());
+    final model = await _withUploadedPhoto(doctorModel);
+    await _doctorsCollection.doc(model.id).update(model.toFirebase());
+  }
+
+  Future<DoctorModel> _withUploadedPhoto(DoctorModel doctorModel) async {
+    final photo = doctorModel.photo;
+    if (photo == null ||
+        photo.isEmpty ||
+        photo.startsWith('http') ||
+        photo.startsWith('data:')) {
+      return doctorModel;
+    }
+    final stored = await storeImage(path: photo);
+    return doctorModel.copyWith(photo: stored);
   }
 
   Future<void> deleteDoctor({required String id}) async {

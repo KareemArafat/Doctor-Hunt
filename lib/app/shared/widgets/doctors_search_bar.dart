@@ -12,17 +12,23 @@ class DoctorsSearchBar extends StatelessWidget {
     this.onTap,
     this.readOnly = false,
     this.autofocus = false,
+    this.controller,
+    this.focusNode,
   });
   final ValueChanged<String>? onChanged;
   final VoidCallback? onTap;
   final bool readOnly;
   final bool autofocus;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
     return ShadowCard(
       height: 40,
       child: TextField(
+        controller: controller,
+        focusNode: focusNode,
         cursorColor: AppColors.black,
         onChanged: onChanged,
         onTap: onTap,

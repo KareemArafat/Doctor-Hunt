@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => UserModelCubit()),
-        BlocProvider(create: (context) => AllDoctorsCubit()..getAllDoctors()),
+        BlocProvider(create: (context) => AllDoctorsCubit()),
         BlocProvider(create: (context) => FavCubit()),
       ],
       child: MaterialApp.router(

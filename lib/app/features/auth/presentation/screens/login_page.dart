@@ -93,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                       context.read<LoginCubit>().login(
                         email: emailController.text,
                         password: passwordController.text,
+                        isAdmin: widget.isAdmin,
                       );
                     }
                   },

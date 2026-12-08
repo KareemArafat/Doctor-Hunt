@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:doctor_hunt/app/core/utils/errors.dart';
 import 'package:doctor_hunt/app/features/appointments/data/models/appointment_model.dart';
 import 'package:intl/intl.dart';
 
@@ -18,7 +19,7 @@ class FirebaseAppointmentsService {
         .get();
 
     if (existing.docs.isNotEmpty) {
-      throw Exception('This time slot is already booked.');
+      throw const UserMessageException('This time slot is already booked.');
     }
 
     final docRef = await _appointmentsCollection.add(appointment.toFirebase());
@@ -33,12 +34,13 @@ class FirebaseAppointmentsService {
         .where('status', isEqualTo: AppointmentStatus.upcoming.name)
         .get();
 
+    final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
     final Map<String, List<String>> bookedByDate = {};
     for (final doc in snapshot.docs) {
       final data = doc.data();
       final date = data['date'] as String? ?? '';
       final time = data['time'] as String? ?? '';
-      if (date.isNotEmpty && time.isNotEmpty) {
+      if (date.isNotEmpty && time.isNotEmpty && date.compareTo(today) >= 0) {
         bookedByDate.putIfAbsent(date, () => []).add(time);
       }
     }
@@ -66,28 +68,14 @@ class FirebaseAppointmentsService {
         .where('patientId', isEqualTo: patientId)
         .get();
 
-    final batch = FirebaseFirestore.instance.batch();
-    bool hasExpired = false;
-    final appointments = <AppointmentModel>[];
-
-    for (final doc in snapshot.docs) {
-      var model = AppointmentModel.fromFirebase(data: doc.data(), id: doc.id);
+    return snapshot.docs.map((doc) {
+      final model = AppointmentModel.fromFirebase(data: doc.data(), id: doc.id);
       if (model.status == AppointmentStatus.upcoming &&
           _isPastAppointment(model)) {
-        batch.update(doc.reference, {
-          'status': AppointmentStatus.completed.name,
-        });
-        model = model.copyWith(status: AppointmentStatus.completed);
-        hasExpired = true;
+        return model.copyWith(status: AppointmentStatus.completed);
       }
-      appointments.add(model);
-    }
-
-    if (hasExpired) {
-      await batch.commit();
-    }
-
-    return appointments;
+      return model;
+    }).toList();
   }
 
   Future<void> cancelAppointment({required String appointmentId}) async {
@@ -111,7 +99,7 @@ class FirebaseAppointmentsService {
 
     final hasConflict = existing.docs.any((doc) => doc.id != appointmentId);
     if (hasConflict) {
-      throw Exception('This time slot is already booked.');
+      throw const UserMessageException('This time slot is already booked.');
     }
 
     await _appointmentsCollection.doc(appointmentId).update({

@@ -47,6 +47,8 @@ class _SelectDatePageState extends State<SelectDatePage> {
   String? _selectedSlot;
   late final List<String> _allSlotLabels;
 
+  bool _appliedBookedSlots = false;
+
   @override
   void initState() {
     super.initState();
@@ -95,6 +97,19 @@ class _SelectDatePageState extends State<SelectDatePage> {
         .date;
   }
 
+  List<String> _slotLabelsForDate(DateTime date) {
+    final now = DateTime.now();
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+    if (!isToday) return _allSlotLabels;
+
+    final nowMinutes = now.hour * 60 + now.minute;
+    return _allSlotLabels.where((label) {
+      final time = DateFormat('hh:mm a').parse(label);
+      return time.hour * 60 + time.minute > nowMinutes;
+    }).toList();
+  }
+
   List<DateOption> _buildDateOptions(Map<String, List<String>> bookedByDate) {
     final now = DateTime.now();
     final workingDays = widget.doctorModel.availability.workingDays;
@@ -106,10 +121,14 @@ class _SelectDatePageState extends State<SelectDatePage> {
       if (!isWorking) {
         return DateOption(date: date, availableSlots: 0);
       }
-      final bookedCount = (bookedByDate[_dateKey(date)] ?? const []).length;
-      final remaining = (_allSlotLabels.length - bookedCount).clamp(
+      final availableLabels = _slotLabelsForDate(date);
+      final booked = bookedByDate[_dateKey(date)] ?? const <String>[];
+      final bookedCount = availableLabels
+          .where((label) => booked.contains(label))
+          .length;
+      final remaining = (availableLabels.length - bookedCount).clamp(
         0,
-        _allSlotLabels.length,
+        availableLabels.length,
       );
       return DateOption(date: date, availableSlots: remaining);
     });
@@ -123,7 +142,7 @@ class _SelectDatePageState extends State<SelectDatePage> {
     final morning = <TimeSlotItem>[];
     final afternoon = <TimeSlotItem>[];
 
-    for (final label in _allSlotLabels) {
+    for (final label in _slotLabelsForDate(date)) {
       final isBooked = booked.contains(label);
       final item = TimeSlotItem(label: label, isBooked: isBooked);
       if (label.endsWith('AM')) {
@@ -141,7 +160,10 @@ class _SelectDatePageState extends State<SelectDatePage> {
       body: BlocConsumer<BookAppointmentCubit, BookAppointmentState>(
         listener: (context, state) {
           if (state is BookedSlotsLoaded) {
-            if (widget.existingAppointment == null) {
+            if (widget.existingAppointment == null &&
+                !_appliedBookedSlots &&
+                _selectedSlot == null) {
+              _appliedBookedSlots = true;
               final nextAvailable = _findInitialDate(state.bookedSlotsByDate);
               setState(() {
                 _selectedDate = nextAvailable;

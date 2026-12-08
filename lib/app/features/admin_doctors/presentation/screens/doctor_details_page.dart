@@ -42,6 +42,7 @@ class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
           SizedBox(height: 50),
           PhotoView(
             name: doctorModel.name,
+            photo: doctorModel.photo,
             icon: AppImages.assetsIconsCheck,
             radius: 112,
           ),
@@ -143,11 +144,12 @@ class _DoctorDetailsPageState extends State<DoctorDetailsPage> {
               final updatedAvailability = await DoctorAvailabilityRoute(
                 $extra: doctorModel,
               ).push<DoctorAvailabilityModel>(context);
-              if (updatedAvailability != null) {
+              if (!mounted || updatedAvailability == null) return;
+              setState(() {
                 doctorModel = doctorModel.copyWith(
                   availability: updatedAvailability,
                 );
-              }
+              });
             },
             backgroundColor: AppColors.white,
             child: Row(

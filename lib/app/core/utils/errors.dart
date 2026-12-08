@@ -2,8 +2,17 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+
+class UserMessageException implements Exception {
+  const UserMessageException(this.message);
+  final String message;
+
+  @override
+  String toString() => message;
+}
 
 class Errors {
   final String errorMessage;
@@ -15,6 +24,9 @@ class Errors {
 
     if (error is FirebaseAuthException) {
       return Errors.fromFirebaseAuth(error);
+    }
+    if (error is GoogleSignInException) {
+      return Errors.fromGoogleSignIn(error);
     }
     if (error is FirebaseException) {
       return Errors.fromFirebase(error);
@@ -35,13 +47,32 @@ class Errors {
     if (error is FormatException) {
       return const Errors(errorMessage: 'Invalid data format received.');
     }
+    if (error is UserMessageException) {
+      return Errors(errorMessage: error.message);
+    }
 
-    final cleanMessage = error.toString().replaceFirst('Exception: ', '');
-    return Errors(
-      errorMessage: cleanMessage.isNotEmpty
-          ? cleanMessage
-          : 'An unexpected error occurred. Please try again.',
+    return const Errors(
+      errorMessage: 'Something went wrong. Please try again.',
     );
+  }
+
+  factory Errors.fromGoogleSignIn(GoogleSignInException e) {
+    final message = switch (e.code) {
+      GoogleSignInExceptionCode.canceled =>
+        'Google sign-in was cancelled or the account needs to sign in again.',
+      GoogleSignInExceptionCode.interrupted =>
+        'Google sign-in was interrupted. Please try again.',
+      GoogleSignInExceptionCode.clientConfigurationError =>
+        'Google sign-in is not configured correctly for this build.',
+      GoogleSignInExceptionCode.providerConfigurationError =>
+        'Google sign-in provider is not configured correctly.',
+      GoogleSignInExceptionCode.uiUnavailable =>
+        'Google sign-in is not available on this device right now.',
+      GoogleSignInExceptionCode.userMismatch =>
+        'This Google account does not match the signed in user.',
+      _ => e.description ?? 'Google sign-in failed. Please try again.',
+    };
+    return Errors(errorMessage: message);
   }
 
   factory Errors.fromFirebaseAuth(FirebaseAuthException e) {

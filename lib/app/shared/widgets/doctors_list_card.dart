@@ -8,18 +8,22 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class DoctorsListCard extends StatelessWidget {
-  const DoctorsListCard({super.key, required this.doctorModel});
+  const DoctorsListCard({super.key, required this.doctorModel, this.onTap});
   final DoctorModel doctorModel;
+
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return ShadowCard(
-      onTap: () => DoctorDetailsRoute($extra: doctorModel).push(context),
+      onTap:
+          onTap ??
+          () => DoctorDetailsRoute($extra: doctorModel).push(context),
       horizontalPadding: 12,
       verticalPadding: 12,
       child: Row(
         children: [
-          PhotoView(name: doctorModel.name, radius: 80),
+          PhotoView(name: doctorModel.name, photo: doctorModel.photo, radius: 80),
           SizedBox(width: 16),
           Expanded(
             child: Column(

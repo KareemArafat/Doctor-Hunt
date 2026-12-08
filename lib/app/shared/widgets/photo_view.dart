@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
@@ -25,15 +26,37 @@ class PhotoView extends StatelessWidget {
   final bool isAvatar;
   final Color backGroundColor;
 
-  Widget _buildPhoto() {
+  Widget _buildPhoto(Widget initials) {
     final path = photo!;
+
+    Widget onError(BuildContext context, Object error, StackTrace? stack) {
+      return initials;
+    }
+
+    if (path.startsWith('data:')) {
+      try {
+        return Image.memory(
+          base64Decode(path.split(',').last),
+          fit: BoxFit.cover,
+          errorBuilder: onError,
+        );
+      } catch (_) {
+        return initials;
+      }
+    }
     if (path.startsWith('http')) {
-      return Image.network(path, fit: BoxFit.cover);
+      return Image.network(path, fit: BoxFit.cover, errorBuilder: onError);
     }
     if (path.startsWith('assets/')) {
-      return Image.asset(path, fit: BoxFit.cover);
+      return Image.asset(path, fit: BoxFit.cover, errorBuilder: onError);
     }
-    return Image.file(File(path), fit: BoxFit.cover);
+    return Image.file(File(path), fit: BoxFit.cover, errorBuilder: onError);
+  }
+
+  Widget _clipPhoto(Widget child) {
+    final sized = SizedBox.expand(child: child);
+    if (!isAvatar) return sized;
+    return ClipOval(child: sized);
   }
 
   @override
@@ -61,7 +84,16 @@ class PhotoView extends StatelessWidget {
                 shape: isAvatar ? BoxShape.circle : BoxShape.rectangle,
               ),
               child: photo != null && photo!.isNotEmpty
-                  ? _buildPhoto()
+                  ? _clipPhoto(
+                      _buildPhoto(
+                        Center(
+                          child: Text(
+                            getFirstLitter(),
+                            style: textStyle ?? context.bold20White,
+                          ),
+                        ),
+                      ),
+                    )
                   : Center(
                       child: Text(
                         getFirstLitter(),

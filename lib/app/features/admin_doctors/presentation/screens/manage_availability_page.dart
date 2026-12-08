@@ -56,7 +56,11 @@ class _ManageAvailabilityPageState extends State<ManageAvailabilityPage> {
               verticalPadding: 16,
               child: Row(
                 children: [
-                  PhotoView(name: widget.doctorModel.name, radius: 50),
+                  PhotoView(
+                    name: widget.doctorModel.name,
+                    photo: widget.doctorModel.photo,
+                    radius: 50,
+                  ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -95,12 +99,14 @@ class _ManageAvailabilityPageState extends State<ManageAvailabilityPage> {
               listener: (context, state) async {
                 if (state is AvailabilitySuccess) {
                   final allDoctorsCubit = context.read<AllDoctorsCubit>();
-                  context.pop(state.doctorAvailabilityModel);
+                  final availability = state.doctorAvailabilityModel;
                   context.showCustomSnackBar(
                     message: t.saveAvailability,
                     status: SnackBarStatus.success,
                   );
                   await allDoctorsCubit.getAllDoctors();
+                  if (!mounted) return;
+                  context.pop(availability);
                 } else if (state is AvailabilityFailure) {
                   context.showCustomSnackBar(message: state.errorMessage);
                 }
@@ -110,6 +116,19 @@ class _ManageAvailabilityPageState extends State<ManageAvailabilityPage> {
                   onPressed: state is AvailabilityLoading
                       ? () {}
                       : () {
+                          if (_workingDays.isEmpty) {
+                            context.showCustomSnackBar(
+                              message: t.pleaseSelectWorkingDay,
+                            );
+                            return;
+                          }
+                          if (_endTime.hour * 60 + _endTime.minute <=
+                              _startTime.hour * 60 + _startTime.minute) {
+                            context.showCustomSnackBar(
+                              message: t.invalidTimeRange,
+                            );
+                            return;
+                          }
                           context
                               .read<AvailabilityCubit>()
                               .editAvailabilityDoctor(

@@ -8,6 +8,7 @@ class FirebaseAuthService {
     required String name,
     required String email,
     required String password,
+    required bool isAdmin,
   }) async {
     final userCredential = await FirebaseAuth.instance
         .createUserWithEmailAndPassword(email: email, password: password);
@@ -15,7 +16,7 @@ class FirebaseAuthService {
     await FirebaseFirestore.instance
         .collection('users')
         .doc(userCredential.user!.uid)
-        .set({'isAdmin': false});
+        .set({'isAdmin': isAdmin});
   }
 
   Future<UserModel> login({
@@ -31,7 +32,7 @@ class FirebaseAuthService {
 
     return UserModel.fromFirebase(
       userCredential: userCredential,
-      firestoreData: firestoreData.data()!,
+      firestoreData: firestoreData.data(),
     );
   }
 
@@ -45,17 +46,19 @@ class FirebaseAuthService {
       credential,
     );
 
-    final userDoc = FirebaseFirestore.instance
-        .collection('users')
-        .doc(userCredential.user!.uid);
-    final snapshot = await userDoc.get();
-    var firestoreData = snapshot.data();
-
-    // First time this Google account is used: create the profile document so
-    // the role check and the profile page have something to read.
-    if (firestoreData == null) {
-      firestoreData = {'isAdmin': false};
-      await userDoc.set(firestoreData);
+    var firestoreData = <String, dynamic>{'isAdmin': false};
+    try {
+      final userDoc = FirebaseFirestore.instance
+          .collection('users')
+          .doc(userCredential.user!.uid);
+      final snapshot = await userDoc.get();
+      final data = snapshot.data();
+      if (data == null) {
+        await userDoc.set(firestoreData);
+      } else {
+        firestoreData = data;
+      }
+    } catch (_) {
     }
 
     return UserModel.fromFirebase(

@@ -74,7 +74,9 @@ Future<String?> pickImage({required BuildContext context}) async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
       source: source,
-      imageQuality: 80,
+      maxWidth: 600,
+      maxHeight: 600,
+      imageQuality: 70,
     );
     return pickedFile?.path;
   } catch (_) {

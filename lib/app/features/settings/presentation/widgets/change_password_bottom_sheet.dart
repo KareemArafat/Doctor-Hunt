@@ -88,11 +88,11 @@ class _ChangePasswordBottomSheetState extends State<ChangePasswordBottomSheet> {
               BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
                 listener: (context, state) {
                   if (state is ChangePasswordSuccess) {
-                    Navigator.of(context).pop(true);
                     context.showCustomSnackBar(
                       message: t.passwordChangedSuccessfully,
                       status: SnackBarStatus.success,
                     );
+                    Navigator.of(context).pop(true);
                   } else if (state is ChangePasswordFailure) {
                     context.showCustomSnackBar(message: state.message);
                   }

@@ -64,13 +64,14 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
               listener: (context, state) async {
                 if (state is CreateDoctorSuccess) {
                   final allDoctorsCubit = context.read<AllDoctorsCubit>();
-                  context.pop();
-                  context.pop();
                   context.showCustomSnackBar(
                     message: t.doctorAddedSuccessfully,
                     status: SnackBarStatus.success,
                   );
                   await allDoctorsCubit.getAllDoctors();
+                  if (!mounted) return;
+                  context.pop();
+                  context.pop();
                 } else if (state is CreateDoctorFailure) {
                   context.showCustomSnackBar(message: state.errorMessage);
                 }
@@ -80,6 +81,19 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                   onPressed: state is CreateDoctorLoading
                       ? () {}
                       : () {
+                          if (_workingDays.isEmpty) {
+                            context.showCustomSnackBar(
+                              message: t.pleaseSelectWorkingDay,
+                            );
+                            return;
+                          }
+                          if (_endTime.hour * 60 + _endTime.minute <=
+                              _startTime.hour * 60 + _startTime.minute) {
+                            context.showCustomSnackBar(
+                              message: t.invalidTimeRange,
+                            );
+                            return;
+                          }
                           context.read<CreateDoctorCubit>().createDoctor(
                             doctorModel: DoctorModel(
                               name: widget.name,

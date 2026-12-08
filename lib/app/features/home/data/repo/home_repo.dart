@@ -12,4 +12,8 @@ abstract class HomeRepo {
   Future<Either<Errors, List<DoctorModel>>> getTopRatedDoctors();
 
   Future<Either<Errors, List<DoctorModel>>> getAllActiveDoctors();
+
+  Future<Either<Errors, DoctorModel?>> getDoctorById({
+    required String doctorId,
+  });
 }

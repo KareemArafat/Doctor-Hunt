@@ -10,6 +10,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
 import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/change_password_bottom_sheet.dart';
+import 'package:doctor_hunt/app/shared/functions/account_type.dart';
 import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
@@ -31,6 +32,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late UserModel userModel;
   late TextEditingController nameController;
   late ValueNotifier<String?> photoNotifier;
+  bool signedInWithGoogle = false;
 
   @override
   void initState() {
@@ -38,6 +40,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     userModel = context.read<UserModelCubit>().userModel;
     nameController = TextEditingController(text: userModel.name);
     photoNotifier = ValueNotifier(userModel.photo);
+    signedInWithGoogle = usesGoogleSignIn();
   }
 
   @override
@@ -100,22 +103,24 @@ class _EditProfilePageState extends State<EditProfilePage> {
               text: userModel.email,
               prefixIcon: Icon(Icons.email, color: AppColors.primary),
             ),
-            SizedBox(height: 20),
-            Text(t.password, style: context.medium12),
-            SizedBox(height: 8),
-            CustomTextField(
-              isReadOnly: true,
-              text: '∗∗∗∗∗∗∗∗∗',
-              prefixIcon: Icon(Icons.password, color: AppColors.primary),
-              suffixIcon: CustomTextButton(
-                onPressed: () async => showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (context) => const ChangePasswordBottomSheet(),
+            if (!signedInWithGoogle) ...[
+              SizedBox(height: 20),
+              Text(t.password, style: context.medium12),
+              SizedBox(height: 8),
+              CustomTextField(
+                isReadOnly: true,
+                text: '∗∗∗∗∗∗∗∗∗',
+                prefixIcon: Icon(Icons.password, color: AppColors.primary),
+                suffixIcon: CustomTextButton(
+                  onPressed: () async => showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (context) => const ChangePasswordBottomSheet(),
+                  ),
+                  child: Text(t.change, style: context.regular12Primary),
                 ),
-                child: Text(t.change, style: context.regular12Primary),
               ),
-            ),
+            ],
             Spacer(),
             BlocConsumer<EditProfileCubit, EditProfileState>(
               listener: (context, state) {

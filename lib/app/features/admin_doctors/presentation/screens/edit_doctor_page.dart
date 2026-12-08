@@ -6,6 +6,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/app/core/widgets/custom_text_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
@@ -34,7 +35,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   final GlobalKey<FormState> formKey = GlobalKey();
   late TextEditingController nameController;
   late TextEditingController feeController;
-  late TextEditingController statusController;
+  late ValueNotifier<bool> statusNotifier;
   late ValueNotifier<String> specialtyNotifier;
   late ValueNotifier<String?> photoNotifier;
 
@@ -45,9 +46,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
     feeController = TextEditingController(
       text: widget.doctorModel.consultationFee.toString(),
     );
-    statusController = TextEditingController(
-      text: widget.doctorModel.isActive ? t.active : t.inactive,
-    );
+    statusNotifier = ValueNotifier<bool>(widget.doctorModel.isActive);
     specialtyNotifier = ValueNotifier(widget.doctorModel.specialty);
     photoNotifier = ValueNotifier(widget.doctorModel.photo);
   }
@@ -56,7 +55,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   void dispose() {
     nameController.dispose();
     feeController.dispose();
-    statusController.dispose();
+    statusNotifier.dispose();
     specialtyNotifier.dispose();
     photoNotifier.dispose();
     super.dispose();
@@ -67,6 +66,34 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
     if (path != null) {
       photoNotifier.value = path;
     }
+  }
+
+  Future<void> _confirmDelete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.white,
+        insetPadding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        title: Text(t.deleteDoctor, style: context.bold20),
+        content: Text(
+          t.deleteDoctorConfirmationMessage,
+          style: context.regular16Secondary,
+        ),
+        actions: [
+          CustomTextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(t.cancel, style: context.medium16Primary),
+          ),
+          CustomTextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(t.yes, style: context.medium16Primary),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    context.read<EditDoctorCubit>().deleteDoctor(id: widget.doctorModel.id!);
   }
 
   @override
@@ -143,24 +170,28 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
               SizedBox(height: 20),
               Text(t.doctorStatus, style: context.medium12),
               SizedBox(height: 8),
-              ChangeStatusField(statusController: statusController),
+              ChangeStatusField(statusNotifier: statusNotifier),
               SizedBox(height: 50),
               BlocConsumer<EditDoctorCubit, EditDoctorState>(
                 listener: (context, state) async {
                   if (state is EditDoctorSuccess) {
-                    AdminHomeRoute().go(context);
+                    final allDoctorsCubit = context.read<AllDoctorsCubit>();
                     context.showCustomSnackBar(
                       message: t.doctorEditedSuccessfully,
                       status: SnackBarStatus.success,
                     );
-                    await context.read<AllDoctorsCubit>().getAllDoctors();
+                    await allDoctorsCubit.getAllDoctors();
+                    if (!mounted) return;
+                    const AdminHomeRoute().go(context);
                   } else if (state is DeleteDoctorSuccess) {
-                    AdminHomeRoute().go(context);
+                    final allDoctorsCubit = context.read<AllDoctorsCubit>();
                     context.showCustomSnackBar(
                       message: t.doctorDeletedSuccessfully,
                       status: SnackBarStatus.success,
                     );
-                    await context.read<AllDoctorsCubit>().getAllDoctors();
+                    await allDoctorsCubit.getAllDoctors();
+                    if (!mounted) return;
+                    const AdminHomeRoute().go(context);
                   } else if (state is EditDoctorFailure) {
                     context.showCustomSnackBar(message: state.errorMessage);
                   } else if (state is DeleteDoctorFailure) {
@@ -183,8 +214,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                                       consultationFee: int.parse(
                                         feeController.text.trim(),
                                       ),
-                                      isActive:
-                                          statusController.text == t.active,
+                                      isActive: statusNotifier.value,
                                     ),
                                   );
                                 }
@@ -208,9 +238,9 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                         child: CustomButton(
                           backgroundColor: AppColors.errorItemsBackground,
                           withShadow: false,
-                          onPressed: () => context
-                              .read<EditDoctorCubit>()
-                              .deleteDoctor(id: widget.doctorModel.id!),
+                          onPressed: state is DeleteDoctorLoading
+                              ? () {}
+                              : _confirmDelete,
                           child: state is DeleteDoctorLoading
                               ? CustomLoadingWidget(size: -2)
                               : Row(

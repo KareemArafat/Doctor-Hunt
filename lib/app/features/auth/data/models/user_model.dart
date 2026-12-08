@@ -25,7 +25,7 @@ class UserModel {
           userCredential.user!.email?.split('@').first ??
           '',
       email: userCredential.user!.email ?? '',
-      photo: userCredential.user!.photoURL,
+      photo: firestoreData?['photo'] ?? userCredential.user!.photoURL,
       isAdmin: firestoreData?['isAdmin'] ?? false,
     );
   }

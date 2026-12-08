@@ -8,6 +8,7 @@ import 'package:doctor_hunt/app/features/home/presentation/widgets/popular_docto
 import 'package:doctor_hunt/app/features/home/presentation/widgets/see_all_button.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/specialty_card.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/top_rated_doctors_card.dart';
+import 'package:doctor_hunt/app/features/review/presentation/controllers/rating_revision.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
@@ -16,8 +17,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:doctor_hunt/app/core/widgets/app_error.dart';
 import 'package:doctor_hunt/app/core/widgets/app_loading.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    ratingRevision.addListener(_reloadRatings);
+  }
+
+  @override
+  void dispose() {
+    ratingRevision.removeListener(_reloadRatings);
+    super.dispose();
+  }
+
+  void _reloadRatings() {
+    if (!mounted) return;
+    context.read<PopularDoctorsCubit>().getPopularDoctors();
+    context.read<TopRatedDoctorsCubit>().getTopRatedDoctors();
+  }
 
   @override
   Widget build(BuildContext context) {

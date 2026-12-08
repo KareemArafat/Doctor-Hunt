@@ -43,6 +43,20 @@ class HomeRepoImp extends HomeRepo {
   }
 
   @override
+  Future<Either<Errors, DoctorModel?>> getDoctorById({
+    required String doctorId,
+  }) async {
+    try {
+      final result = await firebaseHomeService.getDoctorById(
+        doctorId: doctorId,
+      );
+      return right(result);
+    } catch (e) {
+      return left(Errors.fromException(e));
+    }
+  }
+
+  @override
   Future<Either<Errors, List<DoctorModel>>> getTopRatedDoctors() async {
     try {
       final result = await firebaseHomeService.getTopRatedDoctors();

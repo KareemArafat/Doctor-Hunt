@@ -13,6 +13,7 @@ class SignupCubit extends Cubit<SignupState> {
     required String name,
     required String email,
     required String password,
+    required bool isAdmin,
   }) async {
     if (state is SignupLoading) return;
     emit(SignupLoading());
@@ -21,6 +22,7 @@ class SignupCubit extends Cubit<SignupState> {
       name: name,
       email: email,
       password: password,
+      isAdmin: isAdmin,
     );
 
     result.fold(

@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
 import 'package:doctor_hunt/app/core/utils/errors.dart';
-import 'package:doctor_hunt/app/core/utils/shared_pref.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
 import 'package:doctor_hunt/app/features/auth/data/repo/auth_repo.dart';
 import 'package:doctor_hunt/app/features/auth/data/service/firebase_auth_service.dart';
@@ -17,12 +16,14 @@ class AuthRepoImp extends AuthRepo {
     required String name,
     required String email,
     required String password,
+    required bool isAdmin,
   }) async {
     try {
       await firebaseAuthService.signup(
         name: name,
         email: email,
         password: password,
+        isAdmin: isAdmin,
       );
       return right(null);
     } catch (e) {
@@ -34,14 +35,14 @@ class AuthRepoImp extends AuthRepo {
   Future<Either<Errors, UserModel>> login({
     required String email,
     required String password,
+    required bool isAdmin,
   }) async {
     try {
       final result = await firebaseAuthService.login(
         email: email,
         password: password,
       );
-      final type = await SharedPref.getIsAdmin();
-      if (type != result.isAdmin) {
+      if (isAdmin != result.isAdmin) {
         await firebaseAuthService.signOut();
         return left(const Errors(errorMessage: _roleMismatch));
       }
@@ -55,8 +56,7 @@ class AuthRepoImp extends AuthRepo {
   Future<Either<Errors, UserModel>> signWithGoogle() async {
     try {
       final result = await firebaseAuthService.signWithGoogle();
-      final type = await SharedPref.getIsAdmin();
-      if (type != result.isAdmin) {
+      if (result.isAdmin) {
         await firebaseAuthService.signOut();
         return left(const Errors(errorMessage: _roleMismatch));
       }

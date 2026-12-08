@@ -37,7 +37,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 part 'app_router.g.dart';
 
-final GoRouter appRouter = GoRouter(routes: $appRoutes);
+final GoRouter appRouter = GoRouter(
+  routes: $appRoutes,
+  errorBuilder: (context, state) => const SplashScreen(),
+);
 
 @TypedGoRoute<SplashRoute>(path: '/')
 class SplashRoute extends GoRouteData with $SplashRoute {
@@ -185,13 +188,15 @@ class CreateDoctorAvailabilityRoute extends GoRouteData
 @TypedGoRoute<EditDoctorRoute>(path: '/editDoctor')
 class EditDoctorRoute extends GoRouteData with $EditDoctorRoute {
   const EditDoctorRoute({required this.$extra});
-  final DoctorModel $extra;
+  final DoctorModel? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
+    final doctor = $extra;
+    if (doctor == null) return const _MissingModelPage();
     return BlocProvider(
       create: (context) => EditDoctorCubit(),
-      child: EditDoctorPage(doctorModel: $extra),
+      child: EditDoctorPage(doctorModel: doctor),
     );
   }
 }
@@ -199,10 +204,12 @@ class EditDoctorRoute extends GoRouteData with $EditDoctorRoute {
 @TypedGoRoute<DoctorDetailsRoute>(path: '/doctorDetails')
 class DoctorDetailsRoute extends GoRouteData with $DoctorDetailsRoute {
   const DoctorDetailsRoute({required this.$extra});
-  final DoctorModel $extra;
+  final DoctorModel? $extra;
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return DoctorDetailsPage(doctorModel: $extra);
+    final doctor = $extra;
+    if (doctor == null) return const _MissingModelPage();
+    return DoctorDetailsPage(doctorModel: doctor);
   }
 }
 
@@ -210,26 +217,29 @@ class DoctorDetailsRoute extends GoRouteData with $DoctorDetailsRoute {
 class PatientDoctorDetailsRoute extends GoRouteData
     with $PatientDoctorDetailsRoute {
   const PatientDoctorDetailsRoute({required this.$extra});
-  final DoctorModel $extra;
+  final DoctorModel? $extra;
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return PatientDoctorDetailsPage(doctorModel: $extra);
+    final doctor = $extra;
+    if (doctor == null) return const _MissingModelPage();
+    return PatientDoctorDetailsPage(doctorModel: doctor);
   }
 }
 
 @TypedGoRoute<SelectDateRoute>(path: '/selectDate')
 class SelectDateRoute extends GoRouteData with $SelectDateRoute {
   const SelectDateRoute({required this.$extra});
-  final SelectDateArgs $extra;
+  final SelectDateArgs? $extra;
   @override
   Widget build(BuildContext context, GoRouterState state) {
+    final args = $extra;
+    if (args == null) return const _MissingModelPage();
     return BlocProvider(
-      create: (context) =>
-          BookAppointmentCubit()
-            ..loadBookedSlots(doctorId: $extra.doctorModel.id ?? ''),
+      create: (context) => BookAppointmentCubit()
+        ..loadBookedSlots(doctorId: args.doctorModel.id ?? ''),
       child: SelectDatePage(
-        doctorModel: $extra.doctorModel,
-        existingAppointment: $extra.existingAppointment,
+        doctorModel: args.doctorModel,
+        existingAppointment: args.existingAppointment,
       ),
     );
   }
@@ -298,13 +308,15 @@ class SpecialtyDoctorsRoute extends GoRouteData with $SpecialtyDoctorsRoute {
 class DoctorAvailabilityRoute extends GoRouteData
     with $DoctorAvailabilityRoute {
   const DoctorAvailabilityRoute({required this.$extra});
-  final DoctorModel $extra;
+  final DoctorModel? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
+    final doctor = $extra;
+    if (doctor == null) return const _MissingModelPage();
     return BlocProvider(
       create: (context) => AvailabilityCubit(),
-      child: ManageAvailabilityPage(doctorModel: $extra),
+      child: ManageAvailabilityPage(doctorModel: doctor),
     );
   }
 }
@@ -328,4 +340,25 @@ class SearchRoute extends GoRouteData with $SearchRoute {
       child: const SearchPage(),
     );
   }
+}
+
+class _MissingModelPage extends StatefulWidget {
+  const _MissingModelPage();
+
+  @override
+  State<_MissingModelPage> createState() => _MissingModelPageState();
+}
+
+class _MissingModelPageState extends State<_MissingModelPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      const UserMainRoute().go(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

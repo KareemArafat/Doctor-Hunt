@@ -369,7 +369,7 @@ RouteBase get $editDoctorRoute => GoRouteData.$route(
 
 mixin $EditDoctorRoute on GoRouteData {
   static EditDoctorRoute _fromState(GoRouterState state) =>
-      EditDoctorRoute($extra: state.extra as DoctorModel);
+      EditDoctorRoute($extra: state.extra as DoctorModel?);
 
   EditDoctorRoute get _self => this as EditDoctorRoute;
 
@@ -400,7 +400,7 @@ RouteBase get $doctorDetailsRoute => GoRouteData.$route(
 
 mixin $DoctorDetailsRoute on GoRouteData {
   static DoctorDetailsRoute _fromState(GoRouterState state) =>
-      DoctorDetailsRoute($extra: state.extra as DoctorModel);
+      DoctorDetailsRoute($extra: state.extra as DoctorModel?);
 
   DoctorDetailsRoute get _self => this as DoctorDetailsRoute;
 
@@ -431,7 +431,7 @@ RouteBase get $patientDoctorDetailsRoute => GoRouteData.$route(
 
 mixin $PatientDoctorDetailsRoute on GoRouteData {
   static PatientDoctorDetailsRoute _fromState(GoRouterState state) =>
-      PatientDoctorDetailsRoute($extra: state.extra as DoctorModel);
+      PatientDoctorDetailsRoute($extra: state.extra as DoctorModel?);
 
   PatientDoctorDetailsRoute get _self => this as PatientDoctorDetailsRoute;
 
@@ -462,7 +462,7 @@ RouteBase get $selectDateRoute => GoRouteData.$route(
 
 mixin $SelectDateRoute on GoRouteData {
   static SelectDateRoute _fromState(GoRouterState state) =>
-      SelectDateRoute($extra: state.extra as SelectDateArgs);
+      SelectDateRoute($extra: state.extra as SelectDateArgs?);
 
   SelectDateRoute get _self => this as SelectDateRoute;
 
@@ -613,7 +613,7 @@ RouteBase get $doctorAvailabilityRoute => GoRouteData.$route(
 
 mixin $DoctorAvailabilityRoute on GoRouteData {
   static DoctorAvailabilityRoute _fromState(GoRouterState state) =>
-      DoctorAvailabilityRoute($extra: state.extra as DoctorModel);
+      DoctorAvailabilityRoute($extra: state.extra as DoctorModel?);
 
   DoctorAvailabilityRoute get _self => this as DoctorAvailabilityRoute;
 

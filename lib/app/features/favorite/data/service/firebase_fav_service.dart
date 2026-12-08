@@ -30,7 +30,15 @@ class FirebaseFavService {
   }
 
   Stream<List<DoctorModel>> getAllFav() {
-    return favCollection().snapshots().asyncMap((snapshot) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return Stream.value(<DoctorModel>[]);
+
+    return FirebaseFirestore.instance
+        .collection('users')
+        .doc(user.uid)
+        .collection('favorites')
+        .snapshots()
+        .asyncMap((snapshot) async {
       final doctorIds = snapshot.docs.map((doc) => doc.id).toList();
 
       if (doctorIds.isEmpty) return <DoctorModel>[];

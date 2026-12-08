@@ -492,6 +492,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Tap to rate your visit'
 	String get tapToRateYourVisit => 'Tap to rate your visit';
 
+	/// en: 'Thanks for rating!'
+	String get thanksForRating => 'Thanks for rating!';
+
+	/// en: 'Rate'
+	String get rate => 'Rate';
+
 	/// en: 'No appointments found'
 	String get noAppointmentsFound => 'No appointments found';
 
@@ -554,6 +560,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'View Doctor Details'
 	String get viewDoctorDetails => 'View Doctor Details';
+
+	/// en: 'Doctor details are unavailable right now. Please try again.'
+	String get doctorDetailsUnavailable => 'Doctor details are unavailable right now. Please try again.';
+
+	/// en: 'Are you sure you want to delete this doctor? This cannot be undone.'
+	String get deleteDoctorConfirmationMessage => 'Are you sure you want to delete this doctor? This cannot be undone.';
+
+	/// en: 'Please select at least one working day.'
+	String get pleaseSelectWorkingDay => 'Please select at least one working day.';
+
+	/// en: 'End time must be after start time.'
+	String get invalidTimeRange => 'End time must be after start time.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -714,6 +732,8 @@ extension on Translations {
 			'cancelAppointment' => 'Cancel Appointment',
 			'rateDoctor' => 'Rate Doctor',
 			'tapToRateYourVisit' => 'Tap to rate your visit',
+			'thanksForRating' => 'Thanks for rating!',
+			'rate' => 'Rate',
 			'noAppointmentsFound' => 'No appointments found',
 			'comment__13' => 'Patient Doctor Details',
 			'scheduleAndAvailability' => 'Schedule & Availability',
@@ -735,6 +755,10 @@ extension on Translations {
 			'feeHint' => 'e.g. \$20',
 			'edit' => 'Edit',
 			'viewDoctorDetails' => 'View Doctor Details',
+			'doctorDetailsUnavailable' => 'Doctor details are unavailable right now. Please try again.',
+			'deleteDoctorConfirmationMessage' => 'Are you sure you want to delete this doctor? This cannot be undone.',
+			'pleaseSelectWorkingDay' => 'Please select at least one working day.',
+			'invalidTimeRange' => 'End time must be after start time.',
 			_ => null,
 		};
 	}

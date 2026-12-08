@@ -22,6 +22,7 @@ class AdminAppBar extends StatelessWidget {
               onTap: () => EditProfileRoute().push(context),
               child: PhotoView(
                 name: userModel.name,
+                photo: userModel.photo,
                 radius: 30,
                 textStyle: context.bold12White,
               ),

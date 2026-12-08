@@ -133,6 +133,7 @@ class _SignupPageState extends State<SignupPage> {
                           name: nameController.text.trim(),
                           email: emailController.text.trim(),
                           password: passwordController.text,
+                          isAdmin: isAdmin ?? false,
                         );
                       }
                     },

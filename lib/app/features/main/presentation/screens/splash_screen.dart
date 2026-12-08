@@ -6,6 +6,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -24,14 +25,19 @@ class _SplashScreenState extends State<SplashScreen> {
     timer = Timer(const Duration(seconds: 3), () async {
       final onboardingValue = await SharedPref.getOnboarding();
       final isAdmin = await SharedPref.getIsAdmin();
+      final isSignedIn = FirebaseAuth.instance.currentUser != null;
       if (!mounted) return;
-      onboardingValue
-          ? const Onboarding1Route().go(context)
-          : isAdmin == true
+      if (onboardingValue) {
+        const Onboarding1Route().go(context);
+        return;
+      }
+      if (!isSignedIn || isAdmin == null) {
+        const ChooseRuleRoute().go(context);
+        return;
+      }
+      isAdmin
           ? const AdminHomeRoute().go(context)
-          : isAdmin == false
-          ? const UserMainRoute().go(context)
-          : const ChooseRuleRoute().go(context);
+          : const UserMainRoute().go(context);
     });
   }
 
