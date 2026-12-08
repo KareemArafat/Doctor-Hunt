@@ -17,13 +17,16 @@ class DoctorsListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ShadowCard(
       onTap:
-          onTap ??
-          () => DoctorDetailsRoute($extra: doctorModel).push(context),
+          onTap ?? () => DoctorDetailsRoute($extra: doctorModel).push(context),
       horizontalPadding: 12,
       verticalPadding: 12,
       child: Row(
         children: [
-          PhotoView(name: doctorModel.name, photo: doctorModel.photo, radius: 80),
+          PhotoView(
+            name: doctorModel.name,
+            photo: doctorModel.photo,
+            radius: 80,
+          ),
           SizedBox(width: 16),
           Expanded(
             child: Column(

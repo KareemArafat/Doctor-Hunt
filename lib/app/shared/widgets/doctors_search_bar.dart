@@ -1,9 +1,9 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
-import 'package:doctor_hunt/generated/app_images.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class DoctorsSearchBar extends StatelessWidget {
   const DoctorsSearchBar({
@@ -39,10 +39,9 @@ class DoctorsSearchBar extends StatelessWidget {
           hintText: t.searchDoctors,
           hintStyle: context.regular12Secondary,
           contentPadding: EdgeInsets.symmetric(horizontal: 12),
-          prefixIcon: Image.asset(
-            AppImages.assetsIconsSearch,
-            height: 16,
-            width: 16,
+          prefixIcon: Icon(
+            FontAwesomeIcons.magnifyingGlass.data,
+            size: 16,
             color: AppColors.secondary,
           ),
           filled: true,

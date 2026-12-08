@@ -26,8 +26,6 @@ class AppImages {
 
   static const String assetsIconsNeurology = "assets/icons/neurology.png";
 
-  static const String assetsIconsNotification = "assets/icons/notification.png";
-
   static const String assetsIconsOphthalmology = "assets/icons/ophthalmology.png";
 
   static const String assetsIconsOrthopedics = "assets/icons/orthopedics.png";
@@ -35,16 +33,6 @@ class AppImages {
   static const String assetsIconsPatient = "assets/icons/patient.png";
 
   static const String assetsIconsPediatrics = "assets/icons/pediatrics.png";
-
-  static const String assetsIconsProfile = "assets/icons/profile.png";
-
-  static const String assetsIconsSearch = "assets/icons/search.png";
-
-  static const String assetsIconsSettings = "assets/icons/settings.png";
-
-  static const String assetsIconsSpecialty = "assets/icons/specialty.png";
-
-  static const String assetsIconsStatus = "assets/icons/status.png";
 
   static const String assetsImagesOnboarding1 = "assets/images/onboarding1.png";
 

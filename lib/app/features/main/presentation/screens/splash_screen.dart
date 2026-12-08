@@ -53,7 +53,13 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Center(child: Image.asset(AppImages.assetsIconsLogo)),
+          Center(
+            child: Image.asset(
+              AppImages.assetsIconsLogo,
+              height: 80,
+              width: 80,
+            ),
+          ),
           const SizedBox(height: 10),
           Text(t.appName, style: context.bold24),
         ],
