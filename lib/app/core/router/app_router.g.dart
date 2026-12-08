@@ -12,23 +12,23 @@ List<RouteBase> get $appRoutes => [
   $onboarding2Route,
   $onboarding3Route,
   $chooseRuleRoute,
-  $signupRoute,
   $loginRoute,
+  $signupRoute,
   $adminHomeRoute,
-  $editProfileRoute,
   $createDoctorRoute,
   $createDoctorAvailabilityRoute,
   $editDoctorRoute,
   $doctorDetailsRoute,
-  $patientDoctorDetailsRoute,
-  $selectDateRoute,
+  $doctorAvailabilityRoute,
   $userMainRoute,
+  $searchRoute,
+  $specialtyDoctorsRoute,
   $seeAllPopularDoctorsRoute,
   $seeAllTopRatedDoctorsRoute,
-  $specialtyDoctorsRoute,
-  $doctorAvailabilityRoute,
+  $patientDoctorDetailsRoute,
+  $selectDateRoute,
+  $editProfileRoute,
   $privacyPolicyRoute,
-  $searchRoute,
 ];
 
 RouteBase get $splashRoute => GoRouteData.$route(
@@ -165,32 +165,6 @@ mixin $ChooseRuleRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $signupRoute => GoRouteData.$route(
-  path: '/signup',
-  hasOverriddenOnExit: false,
-  factory: $SignupRoute._fromState,
-);
-
-mixin $SignupRoute on GoRouteData {
-  static SignupRoute _fromState(GoRouterState state) => const SignupRoute();
-
-  @override
-  String get location => GoRouteData.$location('/signup');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
 RouteBase get $loginRoute => GoRouteData.$route(
   path: '/login',
   hasOverriddenOnExit: false,
@@ -235,18 +209,17 @@ bool _$boolConverter(String value) {
   }
 }
 
-RouteBase get $adminHomeRoute => GoRouteData.$route(
-  path: '/adminHome',
+RouteBase get $signupRoute => GoRouteData.$route(
+  path: '/signup',
   hasOverriddenOnExit: false,
-  factory: $AdminHomeRoute._fromState,
+  factory: $SignupRoute._fromState,
 );
 
-mixin $AdminHomeRoute on GoRouteData {
-  static AdminHomeRoute _fromState(GoRouterState state) =>
-      const AdminHomeRoute();
+mixin $SignupRoute on GoRouteData {
+  static SignupRoute _fromState(GoRouterState state) => const SignupRoute();
 
   @override
-  String get location => GoRouteData.$location('/adminHome');
+  String get location => GoRouteData.$location('/signup');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -262,18 +235,18 @@ mixin $AdminHomeRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $editProfileRoute => GoRouteData.$route(
-  path: '/editAProfile',
+RouteBase get $adminHomeRoute => GoRouteData.$route(
+  path: '/adminHome',
   hasOverriddenOnExit: false,
-  factory: $EditProfileRoute._fromState,
+  factory: $AdminHomeRoute._fromState,
 );
 
-mixin $EditProfileRoute on GoRouteData {
-  static EditProfileRoute _fromState(GoRouterState state) =>
-      const EditProfileRoute();
+mixin $AdminHomeRoute on GoRouteData {
+  static AdminHomeRoute _fromState(GoRouterState state) =>
+      const AdminHomeRoute();
 
   @override
-  String get location => GoRouteData.$location('/editAProfile');
+  String get location => GoRouteData.$location('/adminHome');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -369,7 +342,7 @@ RouteBase get $editDoctorRoute => GoRouteData.$route(
 
 mixin $EditDoctorRoute on GoRouteData {
   static EditDoctorRoute _fromState(GoRouterState state) =>
-      EditDoctorRoute($extra: state.extra as DoctorModel?);
+      EditDoctorRoute($extra: state.extra as DoctorModel);
 
   EditDoctorRoute get _self => this as EditDoctorRoute;
 
@@ -400,7 +373,7 @@ RouteBase get $doctorDetailsRoute => GoRouteData.$route(
 
 mixin $DoctorDetailsRoute on GoRouteData {
   static DoctorDetailsRoute _fromState(GoRouterState state) =>
-      DoctorDetailsRoute($extra: state.extra as DoctorModel?);
+      DoctorDetailsRoute($extra: state.extra as DoctorModel);
 
   DoctorDetailsRoute get _self => this as DoctorDetailsRoute;
 
@@ -423,51 +396,20 @@ mixin $DoctorDetailsRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-RouteBase get $patientDoctorDetailsRoute => GoRouteData.$route(
-  path: '/patientDoctorDetails',
+RouteBase get $doctorAvailabilityRoute => GoRouteData.$route(
+  path: '/doctorAvailability',
   hasOverriddenOnExit: false,
-  factory: $PatientDoctorDetailsRoute._fromState,
+  factory: $DoctorAvailabilityRoute._fromState,
 );
 
-mixin $PatientDoctorDetailsRoute on GoRouteData {
-  static PatientDoctorDetailsRoute _fromState(GoRouterState state) =>
-      PatientDoctorDetailsRoute($extra: state.extra as DoctorModel?);
+mixin $DoctorAvailabilityRoute on GoRouteData {
+  static DoctorAvailabilityRoute _fromState(GoRouterState state) =>
+      DoctorAvailabilityRoute($extra: state.extra as DoctorModel);
 
-  PatientDoctorDetailsRoute get _self => this as PatientDoctorDetailsRoute;
-
-  @override
-  String get location => GoRouteData.$location('/patientDoctorDetails');
+  DoctorAvailabilityRoute get _self => this as DoctorAvailabilityRoute;
 
   @override
-  void go(BuildContext context) => context.go(location, extra: _self.$extra);
-
-  @override
-  Future<T?> push<T>(BuildContext context) =>
-      context.push<T>(location, extra: _self.$extra);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location, extra: _self.$extra);
-
-  @override
-  void replace(BuildContext context) =>
-      context.replace(location, extra: _self.$extra);
-}
-
-RouteBase get $selectDateRoute => GoRouteData.$route(
-  path: '/selectDate',
-  hasOverriddenOnExit: false,
-  factory: $SelectDateRoute._fromState,
-);
-
-mixin $SelectDateRoute on GoRouteData {
-  static SelectDateRoute _fromState(GoRouterState state) =>
-      SelectDateRoute($extra: state.extra as SelectDateArgs?);
-
-  SelectDateRoute get _self => this as SelectDateRoute;
-
-  @override
-  String get location => GoRouteData.$location('/selectDate');
+  String get location => GoRouteData.$location('/doctorAvailability');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);
@@ -496,6 +438,64 @@ mixin $UserMainRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/userMain');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $searchRoute => GoRouteData.$route(
+  path: '/search',
+  hasOverriddenOnExit: false,
+  factory: $SearchRoute._fromState,
+);
+
+mixin $SearchRoute on GoRouteData {
+  static SearchRoute _fromState(GoRouterState state) => const SearchRoute();
+
+  @override
+  String get location => GoRouteData.$location('/search');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $specialtyDoctorsRoute => GoRouteData.$route(
+  path: '/specialtyDoctors',
+  hasOverriddenOnExit: false,
+  factory: $SpecialtyDoctorsRoute._fromState,
+);
+
+mixin $SpecialtyDoctorsRoute on GoRouteData {
+  static SpecialtyDoctorsRoute _fromState(GoRouterState state) =>
+      SpecialtyDoctorsRoute(specialty: state.uri.queryParameters['specialty']!);
+
+  SpecialtyDoctorsRoute get _self => this as SpecialtyDoctorsRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/specialtyDoctors',
+    queryParams: {'specialty': _self.specialty},
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -573,52 +573,20 @@ mixin $SeeAllTopRatedDoctorsRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-RouteBase get $specialtyDoctorsRoute => GoRouteData.$route(
-  path: '/specialtyDoctors',
+RouteBase get $patientDoctorDetailsRoute => GoRouteData.$route(
+  path: '/patientDoctorDetails',
   hasOverriddenOnExit: false,
-  factory: $SpecialtyDoctorsRoute._fromState,
+  factory: $PatientDoctorDetailsRoute._fromState,
 );
 
-mixin $SpecialtyDoctorsRoute on GoRouteData {
-  static SpecialtyDoctorsRoute _fromState(GoRouterState state) =>
-      SpecialtyDoctorsRoute(specialty: state.uri.queryParameters['specialty']!);
+mixin $PatientDoctorDetailsRoute on GoRouteData {
+  static PatientDoctorDetailsRoute _fromState(GoRouterState state) =>
+      PatientDoctorDetailsRoute($extra: state.extra as DoctorModel);
 
-  SpecialtyDoctorsRoute get _self => this as SpecialtyDoctorsRoute;
-
-  @override
-  String get location => GoRouteData.$location(
-    '/specialtyDoctors',
-    queryParams: {'specialty': _self.specialty},
-  );
+  PatientDoctorDetailsRoute get _self => this as PatientDoctorDetailsRoute;
 
   @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $doctorAvailabilityRoute => GoRouteData.$route(
-  path: '/doctorAvailability',
-  hasOverriddenOnExit: false,
-  factory: $DoctorAvailabilityRoute._fromState,
-);
-
-mixin $DoctorAvailabilityRoute on GoRouteData {
-  static DoctorAvailabilityRoute _fromState(GoRouterState state) =>
-      DoctorAvailabilityRoute($extra: state.extra as DoctorModel?);
-
-  DoctorAvailabilityRoute get _self => this as DoctorAvailabilityRoute;
-
-  @override
-  String get location => GoRouteData.$location('/doctorAvailability');
+  String get location => GoRouteData.$location('/patientDoctorDetails');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);
@@ -636,18 +604,49 @@ mixin $DoctorAvailabilityRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-RouteBase get $privacyPolicyRoute => GoRouteData.$route(
-  path: '/privacyPolicy',
+RouteBase get $selectDateRoute => GoRouteData.$route(
+  path: '/selectDate',
   hasOverriddenOnExit: false,
-  factory: $PrivacyPolicyRoute._fromState,
+  factory: $SelectDateRoute._fromState,
 );
 
-mixin $PrivacyPolicyRoute on GoRouteData {
-  static PrivacyPolicyRoute _fromState(GoRouterState state) =>
-      const PrivacyPolicyRoute();
+mixin $SelectDateRoute on GoRouteData {
+  static SelectDateRoute _fromState(GoRouterState state) =>
+      SelectDateRoute($extra: state.extra as SelectDateArgs);
+
+  SelectDateRoute get _self => this as SelectDateRoute;
 
   @override
-  String get location => GoRouteData.$location('/privacyPolicy');
+  String get location => GoRouteData.$location('/selectDate');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $editProfileRoute => GoRouteData.$route(
+  path: '/editAProfile',
+  hasOverriddenOnExit: false,
+  factory: $EditProfileRoute._fromState,
+);
+
+mixin $EditProfileRoute on GoRouteData {
+  static EditProfileRoute _fromState(GoRouterState state) =>
+      const EditProfileRoute();
+
+  @override
+  String get location => GoRouteData.$location('/editAProfile');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -663,17 +662,18 @@ mixin $PrivacyPolicyRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $searchRoute => GoRouteData.$route(
-  path: '/search',
+RouteBase get $privacyPolicyRoute => GoRouteData.$route(
+  path: '/privacyPolicy',
   hasOverriddenOnExit: false,
-  factory: $SearchRoute._fromState,
+  factory: $PrivacyPolicyRoute._fromState,
 );
 
-mixin $SearchRoute on GoRouteData {
-  static SearchRoute _fromState(GoRouterState state) => const SearchRoute();
+mixin $PrivacyPolicyRoute on GoRouteData {
+  static PrivacyPolicyRoute _fromState(GoRouterState state) =>
+      const PrivacyPolicyRoute();
 
   @override
-  String get location => GoRouteData.$location('/search');
+  String get location => GoRouteData.$location('/privacyPolicy');
 
   @override
   void go(BuildContext context) => context.go(location);

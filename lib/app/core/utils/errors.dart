@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class UserMessageException implements Exception {
   const UserMessageException(this.message);
@@ -15,45 +15,31 @@ class UserMessageException implements Exception {
 }
 
 class Errors {
-  final String errorMessage;
-
   const Errors({required this.errorMessage});
+  final String errorMessage;
 
   factory Errors.fromException(Object error) {
     debugPrint('Caught Error (${error.runtimeType}): $error');
 
-    if (error is FirebaseAuthException) {
-      return Errors.fromFirebaseAuth(error);
-    }
-    if (error is GoogleSignInException) {
-      return Errors.fromGoogleSignIn(error);
-    }
-    if (error is FirebaseException) {
-      return Errors.fromFirebase(error);
-    }
-    if (error is SocketException) {
-      return const Errors(
+    return switch (error) {
+      FirebaseAuthException() => Errors.fromFirebaseAuth(error),
+      GoogleSignInException() => Errors.fromGoogleSignIn(error),
+      FirebaseException() => Errors.fromFirebase(error),
+      SocketException() => const Errors(
         errorMessage: 'No internet connection. Please check your network.',
-      );
-    }
-    if (error is TimeoutException) {
-      return const Errors(
+      ),
+      TimeoutException() => const Errors(
         errorMessage: 'Connection timed out. Please try again.',
-      );
-    }
-    if (error is PlatformException) {
-      return Errors.fromPlatform(error);
-    }
-    if (error is FormatException) {
-      return const Errors(errorMessage: 'Invalid data format received.');
-    }
-    if (error is UserMessageException) {
-      return Errors(errorMessage: error.message);
-    }
-
-    return const Errors(
-      errorMessage: 'Something went wrong. Please try again.',
-    );
+      ),
+      PlatformException() => Errors.fromPlatform(error),
+      FormatException() => const Errors(
+        errorMessage: 'Invalid data format received.',
+      ),
+      UserMessageException() => Errors(errorMessage: error.message),
+      _ => const Errors(
+        errorMessage: 'Something went wrong. Please try again.',
+      ),
+    };
   }
 
   factory Errors.fromGoogleSignIn(GoogleSignInException e) {
@@ -77,17 +63,15 @@ class Errors {
 
   factory Errors.fromFirebaseAuth(FirebaseAuthException e) {
     final message = switch (e.code) {
-      // Email & Password
       'invalid-email' => 'The email address is invalid.',
       'user-disabled' => 'This user account has been disabled.',
       'user-not-found' => 'No account found with this email.',
       'wrong-password' => 'Incorrect password. Please try again.',
-      'invalid-credential' => 'Invalid email or password.',
+      'invalid-credential' ||
+      'INVALID_LOGIN_CREDENTIALS' => 'Invalid email or password.',
       'email-already-in-use' => 'An account already exists with this email.',
       'weak-password' => 'Password is too weak. Use at least 6 characters.',
       'operation-not-allowed' => 'This sign-in method is not enabled.',
-
-      // Re-authentication & Providers (Google, Apple, etc.)
       'requires-recent-login' =>
         'Please log in again before updating sensitive settings.',
       'account-exists-with-different-credential' =>
@@ -100,8 +84,6 @@ class Errors {
         'The provided credentials do not match the current user.',
       'popup-closed-by-user' ||
       'cancelled-popup-request' => 'Sign-in was cancelled.',
-
-      // Phone Auth / OTP
       'invalid-phone-number' => 'The phone number format is invalid.',
       'invalid-verification-code' =>
         'Invalid verification code. Please check and try again.',
@@ -111,30 +93,23 @@ class Errors {
         'Verification code expired. Please request a new one.',
       'quota-exceeded' =>
         'SMS quota exceeded for today. Please try again later.',
-
-      // Tokens & Action Links (Reset Password / Verify Email)
       'user-token-expired' ||
       'invalid-user-token' => 'Your session has expired. Please sign in again.',
       'expired-action-code' =>
         'This link has expired. Please request a new one.',
       'invalid-action-code' => 'This link is invalid or has already been used.',
-
-      // Network & Rate Limiting
       'too-many-requests' => 'Too many attempts. Please try again later.',
       'network-request-failed' => 'Network error. Check your connection.',
       'internal-error' => 'Internal server error. Please try again later.',
-
       _ => e.message ?? 'Authentication failed. Please try again.',
     };
     return Errors(errorMessage: message);
   }
 
   factory Errors.fromFirebase(FirebaseException e) {
-    // توحيد الكود في حال أرجع Firebase Storage بادئة 'storage/'
     final normalizedCode = e.code.replaceFirst('storage/', '');
 
     final message = switch (normalizedCode) {
-      // Firestore & General Firebase Codes
       'permission-denied' ||
       'unauthorized' => 'You do not have permission to perform this action.',
       'not-found' ||
@@ -157,13 +132,10 @@ class Errors {
       'unknown' => 'An internal server error occurred. Please try again.',
       'data-loss' => 'Unrecoverable data error occurred.',
       'network-request-failed' => 'Network error. Check your connection.',
-
-      // Extra Firebase Storage Codes
       'invalid-checksum' =>
         'File upload corrupted. Please try uploading again.',
       'project-not-found' || 'bucket-not-found' =>
         'Storage configuration error. Please contact support.',
-
       _ => e.message ?? 'A service error occurred. Please try again.',
     };
     return Errors(errorMessage: message);

@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:doctor_hunt/app/core/utils/errors.dart';
-import 'package:doctor_hunt/app/features/home/data/repo/home_repo.dart';
-import 'package:doctor_hunt/app/features/home/data/service/firebase_home_service.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/repo/home_repo.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/service/firebase_home_service.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 
 class HomeRepoImp extends HomeRepo {

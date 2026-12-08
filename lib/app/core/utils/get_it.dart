@@ -10,9 +10,9 @@ import 'package:doctor_hunt/app/features/auth/data/service/firebase_auth_service
 import 'package:doctor_hunt/app/features/favorite/data/repo/fav_repo.dart';
 import 'package:doctor_hunt/app/features/favorite/data/repo/fav_repo_imp.dart';
 import 'package:doctor_hunt/app/features/favorite/data/service/firebase_fav_service.dart';
-import 'package:doctor_hunt/app/features/home/data/repo/home_repo.dart';
-import 'package:doctor_hunt/app/features/home/data/repo/home_repo_imp.dart';
-import 'package:doctor_hunt/app/features/home/data/service/firebase_home_service.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/repo/home_repo.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/repo/home_repo_imp.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/service/firebase_home_service.dart';
 import 'package:doctor_hunt/app/features/review/data/repo/review_repo.dart';
 import 'package:doctor_hunt/app/features/review/data/repo/review_repo_imp.dart';
 import 'package:doctor_hunt/app/features/review/data/service/firebase_review_service.dart';

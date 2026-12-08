@@ -18,7 +18,7 @@ extension StringTimeParsing on String {
   }
 }
 
-extension StringDateTimeExtensions on String {
+extension StringDateTimeFormat on String {
   String toDisplayDate({String? locale}) {
     final parsed = DateTime.tryParse(this);
     if (parsed == null) return this;

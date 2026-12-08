@@ -17,9 +17,6 @@ class CustomScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final PreferredSizeWidget? appBar;
   final bool withPadding;
-
-  /// Makes the body scrollable while keeping it full height, so the keyboard
-  /// never covers form fields.
   final bool scrollable;
 
   @override

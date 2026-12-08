@@ -2,7 +2,7 @@ import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controllers/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/patient_home/presentation/controllers/popular_doctors_cubit/popular_doctors_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -10,19 +10,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:doctor_hunt/app/core/widgets/app_error.dart';
 import 'package:doctor_hunt/app/core/widgets/app_loading.dart';
 
-class SeeAllTopRatedDoctorsPage extends StatelessWidget {
-  const SeeAllTopRatedDoctorsPage({super.key});
+class SeeAllPopularDoctorsPage extends StatelessWidget {
+  const SeeAllPopularDoctorsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       body: Column(
         children: [
-          CustomAppBar(title: t.topRatedDoctors),
+          CustomAppBar(title: t.popularDoctors),
           Expanded(
-            child: BlocBuilder<TopRatedDoctorsCubit, TopRatedDoctorsState>(
+            child: BlocBuilder<PopularDoctorsCubit, PopularDoctorsState>(
               builder: (context, state) {
-                if (state is TopRatedDoctorsSuccess) {
+                if (state is PopularDoctorsSuccess) {
                   final doctorsList = state.doctorsList;
                   return doctorsList.isNotEmpty
                       ? ListView.separated(
@@ -38,10 +38,10 @@ class SeeAllTopRatedDoctorsPage extends StatelessWidget {
                           ),
                         )
                       : EmptyStateWidget(
-                          icon: Icons.star_border,
-                          title: t.noTopRatedDoctors,
+                          icon: Icons.local_fire_department_outlined,
+                          title: t.noPopularDoctors,
                         );
-                } else if (state is TopRatedDoctorsFailure) {
+                } else if (state is PopularDoctorsFailure) {
                   return AppError(message: state.message);
                 }
                 return const AppLoading();

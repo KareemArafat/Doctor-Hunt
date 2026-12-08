@@ -1,5 +1,4 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
-import 'package:doctor_hunt/app/core/utils/app_consts.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -15,6 +14,16 @@ class SpecialtyDropMenu extends StatelessWidget {
   final Widget? prefixIcon;
   final ValueNotifier<String?> valueListenable;
 
+  static const specialties = [
+    'Cardiology',
+    'Dermatology',
+    'Pediatrics',
+    'Orthopedics',
+    'Neurology',
+    'Dentistry',
+    'Ophthalmology',
+  ];
+
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(12),
     borderSide: BorderSide(color: color),
@@ -29,7 +38,7 @@ class SpecialtyDropMenu extends StatelessWidget {
       validator: (value) => value == null ? t.pleaseSelectSpecialty : null,
       onChanged: (value) => valueListenable.value = value!,
       hint: Text(t.selectSpecialty, style: context.light16Secondary),
-      items: AppConsts.specialties
+      items: specialties
           .map(
             (item) => DropdownItem<String>(
               value: item,

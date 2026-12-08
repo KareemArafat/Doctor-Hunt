@@ -1,8 +1,8 @@
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controllers/search_cubit/search_cubit.dart';
-import 'package:doctor_hunt/app/features/home/presentation/widgets/search_result_list.dart';
+import 'package:doctor_hunt/app/features/patient_home/presentation/controllers/search_cubit/search_cubit.dart';
+import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/search_result_list.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_search_bar.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';

@@ -6,8 +6,8 @@ import 'package:doctor_hunt/app/features/appointments/data/models/appointment_mo
 import 'package:doctor_hunt/app/features/appointments/presentation/controllers/patient_appointments_cubit/patient_appointments_cubit.dart';
 import 'package:doctor_hunt/app/features/appointments/presentation/widgets/appointmens_status_tabs.dart';
 import 'package:doctor_hunt/app/features/appointments/presentation/widgets/appointments_card.dart';
-import 'package:doctor_hunt/app/features/home/data/repo/home_repo.dart';
-import 'package:doctor_hunt/app/features/home/presentation/screens/select_date_page.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/repo/home_repo.dart';
+import 'package:doctor_hunt/app/features/patient_home/presentation/screens/select_date_page.dart';
 import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';

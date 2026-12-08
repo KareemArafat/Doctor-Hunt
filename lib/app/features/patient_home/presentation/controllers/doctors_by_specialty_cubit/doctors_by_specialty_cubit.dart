@@ -1,5 +1,5 @@
 import 'package:doctor_hunt/app/core/utils/get_it.dart';
-import 'package:doctor_hunt/app/features/home/data/repo/home_repo.dart';
+import 'package:doctor_hunt/app/features/patient_home/data/repo/home_repo.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 part 'doctors_by_specialty_state.dart';

@@ -3,7 +3,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/features/appointments/presentation/screens/appointments_page.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
 import 'package:doctor_hunt/app/features/favorite/presentation/screens/fav_doctors_page.dart';
-import 'package:doctor_hunt/app/features/home/presentation/screens/home_page.dart';
+import 'package:doctor_hunt/app/features/patient_home/presentation/screens/home_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/settings_page.dart';
 import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
