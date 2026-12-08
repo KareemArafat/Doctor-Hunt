@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';

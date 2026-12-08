@@ -7,6 +7,9 @@ import 'package:doctor_hunt/app/features/auth/data/service/firebase_auth_service
 
 class AuthRepoImp extends AuthRepo {
   AuthRepoImp({required this.firebaseAuthService});
+
+  static const String _roleMismatch =
+      'This account is registered with a different role. Pick the other type and try again.';
   final FirebaseAuthService firebaseAuthService;
 
   @override
@@ -39,7 +42,8 @@ class AuthRepoImp extends AuthRepo {
       );
       final type = await SharedPref.getIsAdmin();
       if (type != result.isAdmin) {
-        return left(const Errors(errorMessage: 'Error type'));
+        await firebaseAuthService.signOut();
+        return left(const Errors(errorMessage: _roleMismatch));
       }
       return right(result);
     } catch (e) {
@@ -51,6 +55,11 @@ class AuthRepoImp extends AuthRepo {
   Future<Either<Errors, UserModel>> signWithGoogle() async {
     try {
       final result = await firebaseAuthService.signWithGoogle();
+      final type = await SharedPref.getIsAdmin();
+      if (type != result.isAdmin) {
+        await firebaseAuthService.signOut();
+        return left(const Errors(errorMessage: _roleMismatch));
+      }
       return right(result);
     } catch (e) {
       return left(Errors.fromException(e));

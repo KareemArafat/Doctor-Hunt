@@ -2,6 +2,7 @@ import 'package:doctor_hunt/app/core/extensions/custom_snack_bar.dart';
 import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/utils/validators.dart';
+import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
@@ -38,11 +39,13 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
+      scrollable: true,
       body: Form(
         key: formKey,
         child: Column(
           children: [
-            SizedBox(height: 100),
+            CustomAppBar(),
+            SizedBox(height: 60),
             Text(
               widget.isAdmin ? t.adminLogin : t.loginTittle,
               style: context.medium24,
@@ -122,6 +125,7 @@ class _LoginPageState extends State<LoginPage> {
     return showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.white,
+      isScrollControlled: true,
       scrollControlDisabledMaxHeightRatio: 50,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),

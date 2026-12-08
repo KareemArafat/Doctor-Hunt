@@ -1,14 +1,13 @@
-import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:doctor_hunt/app/core/widgets/app_error.dart';
+import 'package:doctor_hunt/app/core/widgets/app_loading.dart';
 
 class SpecialtyDoctorsPage extends StatelessWidget {
   const SpecialtyDoctorsPage({super.key, required this.specialty});
@@ -41,16 +40,9 @@ class SpecialtyDoctorsPage extends StatelessWidget {
                               title: t.noDoctorsAvailableForThisSpecialty,
                             );
                     } else if (state is DoctorsBySpecialtyFailure) {
-                      return Center(
-                        child: CustomErrorWidget(message: state.message),
-                      );
+                      return AppError(message: state.message);
                     }
-                    return Center(
-                      child: CustomLoadingWidget(
-                        size: 0,
-                        color: AppColors.primary,
-                      ),
-                    );
+                    return const AppLoading();
                   },
                 ),
           ),

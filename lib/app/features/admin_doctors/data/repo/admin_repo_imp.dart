@@ -3,7 +3,7 @@ import 'package:doctor_hunt/app/core/utils/errors.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_availability_model.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/data/repo/admin_repo.dart';
-import 'package:doctor_hunt/app/features/admin_doctors/data/services/firebase_admin_service.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/data/service/firebase_admin_service.dart';
 
 class AdminRepoImp extends AdminRepo {
   final FirebaseAdminService firebaseAdminService;

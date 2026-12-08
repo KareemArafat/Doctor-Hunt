@@ -35,8 +35,13 @@ class _ForgotPasswordBottomSheetState extends State<ForgotPasswordBottomSheet> {
       create: (context) => ForgotPasswordCubit(),
       child: Form(
         key: formKey,
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            20,
+            20,
+            20 + MediaQuery.viewInsetsOf(context).bottom,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

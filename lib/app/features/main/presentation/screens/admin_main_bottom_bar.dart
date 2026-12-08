@@ -2,7 +2,7 @@ import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/admin_doctors_page.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/screens/settings_page.dart';
 import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';

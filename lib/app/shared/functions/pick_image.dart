@@ -1,8 +1,8 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
-import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:doctor_hunt/generated/app_styles.dart';
 
 Future<String?> pickImage({required BuildContext context}) async {
   final source = await showModalBottomSheet<ImageSource>(

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key, required this.title, this.trailing});
-  final String title;
+  const CustomAppBar({super.key, this.title, this.trailing});
+  final String? title;
   final Widget? trailing;
 
   @override
@@ -25,7 +25,7 @@ class CustomAppBar extends StatelessWidget {
           ),
         ),
         SizedBox(width: 20),
-        Text(title, style: context.bold18),
+        if (title != null) Text(title!, style: context.bold18),
         if (trailing != null) ...[const Spacer(), trailing!],
       ],
     );

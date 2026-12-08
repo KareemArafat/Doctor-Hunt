@@ -1,4 +1,5 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
+import 'package:doctor_hunt/app/core/widgets/keyboard_scroll_view.dart';
 import 'package:flutter/material.dart';
 
 class CustomScaffold extends StatelessWidget {
@@ -9,6 +10,7 @@ class CustomScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.appBar,
     this.withPadding = true,
+    this.scrollable = false,
   });
   final Widget body;
   final Widget? bottomNavigationBar;
@@ -16,10 +18,14 @@ class CustomScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final bool withPadding;
 
+  /// Makes the body scrollable while keeping it full height, so the keyboard
+  /// never covers form fields.
+  final bool scrollable;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       extendBody: true,
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
@@ -67,7 +73,7 @@ class CustomScaffold extends StatelessWidget {
               padding: withPadding
                   ? const EdgeInsets.symmetric(horizontal: 20)
                   : EdgeInsets.zero,
-              child: body,
+              child: scrollable ? KeyboardScrollView(child: body) : body,
             ),
           ),
         ],

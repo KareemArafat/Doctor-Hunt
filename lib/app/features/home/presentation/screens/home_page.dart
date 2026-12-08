@@ -1,10 +1,8 @@
 import 'package:doctor_hunt/app/core/router/app_router.dart';
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/popular_doctors_cubit/popular_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/home_upper_section.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/popular_doctors_card.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/see_all_button.dart';
@@ -15,6 +13,8 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:doctor_hunt/app/core/widgets/app_error.dart';
+import 'package:doctor_hunt/app/core/widgets/app_loading.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -113,13 +113,9 @@ class HomePage extends StatelessWidget {
                           title: t.noPopularDoctors,
                         );
                 } else if (state is PopularDoctorsFailure) {
-                  return Center(
-                    child: CustomErrorWidget(message: state.message),
-                  );
+                  return AppError(message: state.message);
                 }
-                return Center(
-                  child: CustomLoadingWidget(size: 0, color: AppColors.primary),
-                );
+                return const AppLoading();
               },
             ),
           ),
@@ -162,13 +158,9 @@ class HomePage extends StatelessWidget {
                           title: t.noTopRatedDoctors,
                         );
                 } else if (state is TopRatedDoctorsFailure) {
-                  return Center(
-                    child: CustomErrorWidget(message: state.message),
-                  );
+                  return AppError(message: state.message);
                 }
-                return Center(
-                  child: CustomLoadingWidget(size: 0, color: AppColors.primary),
-                );
+                return const AppLoading();
               },
             ),
           ),

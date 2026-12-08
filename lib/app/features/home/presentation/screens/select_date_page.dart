@@ -9,7 +9,7 @@ import 'package:doctor_hunt/app/features/appointments/data/models/appointment_mo
 import 'package:doctor_hunt/app/features/appointments/presentation/controllers/book_appointment_cubit/book_appointment_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/date_selector_section.dart';
 import 'package:doctor_hunt/app/features/home/presentation/widgets/time_slots_card.dart';
-import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:doctor_hunt/app/core/widgets/app_loading.dart';
 
 class SelectDateArgs {
   const SelectDateArgs({required this.doctorModel, this.existingAppointment});
@@ -175,12 +176,7 @@ class _SelectDatePageState extends State<SelectDatePage> {
               const SizedBox(height: 20),
               Expanded(
                 child: isLoadingSlots
-                    ? const Center(
-                        child: CustomLoadingWidget(
-                          size: 0,
-                          color: AppColors.primary,
-                        ),
-                      )
+                    ? const AppLoading()
                     : SingleChildScrollView(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

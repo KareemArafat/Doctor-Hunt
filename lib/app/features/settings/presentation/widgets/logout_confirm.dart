@@ -4,7 +4,8 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_button.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/signout_cubit/signout_cubit.dart';
-import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/features/favorite/presentation/controllers/fav_cubit/fav_cubit.dart';
+import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class LogoutConfirm extends StatelessWidget {
             context.showCustomSnackBar(message: state.message);
           } else if (state is SignoutSuccess) {
             context.read<UserModelCubit>().clearUserModel();
+            context.read<FavCubit>().reset();
             ChooseRuleRoute().go(context);
           }
         },

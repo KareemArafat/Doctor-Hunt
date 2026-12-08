@@ -1,5 +1,4 @@
 import 'package:doctor_hunt/app/core/themes/app_colors.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_error_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
@@ -13,6 +12,7 @@ import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:doctor_hunt/app/core/widgets/app_error.dart';
 
 class AdminDoctorsPage extends StatefulWidget {
   const AdminDoctorsPage({super.key});
@@ -129,7 +129,7 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
                             ),
                           )
                   : state is AllDoctorsFailure
-                  ? CustomErrorWidget(message: state.errorMessage)
+                  ? AppError(message: state.errorMessage)
                   : Center(
                       child: CustomLoadingWidget(
                         size: -2,

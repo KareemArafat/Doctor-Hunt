@@ -44,7 +44,24 @@ class FirebaseAuthService {
     final userCredential = await FirebaseAuth.instance.signInWithCredential(
       credential,
     );
-    return UserModel.fromFirebase(userCredential: userCredential);
+
+    final userDoc = FirebaseFirestore.instance
+        .collection('users')
+        .doc(userCredential.user!.uid);
+    final snapshot = await userDoc.get();
+    var firestoreData = snapshot.data();
+
+    // First time this Google account is used: create the profile document so
+    // the role check and the profile page have something to read.
+    if (firestoreData == null) {
+      firestoreData = {'isAdmin': false};
+      await userDoc.set(firestoreData);
+    }
+
+    return UserModel.fromFirebase(
+      userCredential: userCredential,
+      firestoreData: firestoreData,
+    );
   }
 
   Future<void> resetPassword({required String email}) async {

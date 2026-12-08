@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:doctor_hunt/app/core/utils/errors.dart';
 import 'package:doctor_hunt/app/features/favorite/data/repo/fav_repo.dart';
-import 'package:doctor_hunt/app/features/favorite/data/services/firebase_fav_service.dart';
+import 'package:doctor_hunt/app/features/favorite/data/service/firebase_fav_service.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 
 class FavRepoImp extends FavRepo {

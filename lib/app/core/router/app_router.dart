@@ -5,10 +5,10 @@ import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_availability_page.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/controllers/login_cubit/login_cubit.dart';
 import 'package:doctor_hunt/app/features/auth/presentation/screens/choose_role_page.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/popular_doctors_cubit/popular_doctors_cubit.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/search_cubit/search_cubit.dart';
-import 'package:doctor_hunt/app/features/home/presentation/controller/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/doctors_by_specialty_cubit/doctors_by_specialty_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/popular_doctors_cubit/popular_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/search_cubit/search_cubit.dart';
+import 'package:doctor_hunt/app/features/home/presentation/controllers/top_rated_doctors_cubit/top_rated_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/patient_doctor_details_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/see_all_top_rated_doctors_page.dart';
 import 'package:doctor_hunt/app/features/home/presentation/screens/search_page.dart';

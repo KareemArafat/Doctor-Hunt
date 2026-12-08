@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:doctor_hunt/app/core/utils/errors.dart';
 import 'package:doctor_hunt/app/features/appointments/data/models/appointment_model.dart';
 import 'package:doctor_hunt/app/features/appointments/data/repo/appointments_repo.dart';
-import 'package:doctor_hunt/app/features/appointments/data/services/firebase_appointments_service.dart';
+import 'package:doctor_hunt/app/features/appointments/data/service/firebase_appointments_service.dart';
 
 class AppointmentsRepoImp extends AppointmentsRepo {
   AppointmentsRepoImp({required this.firebaseAppointmentsService});

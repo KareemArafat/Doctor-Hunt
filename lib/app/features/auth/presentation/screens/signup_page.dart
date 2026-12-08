@@ -28,7 +28,7 @@ class _SignupPageState extends State<SignupPage> {
   final TextEditingController passwordController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey();
   bool iAgree = false;
-  late bool isAdmin;
+  bool? isAdmin;
 
   @override
   void initState() {
@@ -36,7 +36,11 @@ class _SignupPageState extends State<SignupPage> {
     loadUserRole();
   }
 
-  Future<void> loadUserRole() async => isAdmin = await SharedPref.getIsAdmin();
+  Future<void> loadUserRole() async {
+    final value = await SharedPref.getIsAdmin();
+    if (!mounted) return;
+    setState(() => isAdmin = value);
+  }
 
   @override
   void dispose() {
@@ -53,6 +57,7 @@ class _SignupPageState extends State<SignupPage> {
       child: Builder(
         builder: (context) {
           return CustomScaffold(
+            scrollable: true,
             body: Form(
               key: formKey,
               child: Column(
@@ -66,9 +71,13 @@ class _SignupPageState extends State<SignupPage> {
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 65),
-                  GoogleAuthButton(
-                    onTap: () => context.read<SignupCubit>().loginWithGoogle(),
-                  ),
+                  // Google is for patients only, admins sign in with email.
+                  isAdmin == false
+                      ? GoogleAuthButton(
+                          onTap: () =>
+                              context.read<SignupCubit>().loginWithGoogle(),
+                        )
+                      : SizedBox(height: 55),
                   SizedBox(height: 34),
                   CustomTextField(
                     controller: nameController,
@@ -130,7 +139,13 @@ class _SignupPageState extends State<SignupPage> {
                     child: BlocConsumer<SignupCubit, SignupState>(
                       listener: (context, state) {
                         if (state is SignupSuccess) {
-                          LoginRoute(isAdmin: isAdmin).pushReplacement(context);
+                          if (state.fromGoogle) {
+                            UserMainRoute().go(context);
+                          } else {
+                            LoginRoute(
+                              isAdmin: isAdmin ?? false,
+                            ).pushReplacement(context);
+                          }
                         } else if (state is SignupFailure) {
                           context.showCustomSnackBar(
                             message: state.errorMessage,
@@ -148,7 +163,7 @@ class _SignupPageState extends State<SignupPage> {
                   SizedBox(height: 10),
                   CustomTextButton(
                     onPressed: () =>
-                        LoginRoute(isAdmin: isAdmin).pushReplacement(context),
+                        LoginRoute(isAdmin: isAdmin ?? false).pushReplacement(context),
                     child: Text(
                       t.DoNotHaveAccount,
                       style: context.regular14Primary,

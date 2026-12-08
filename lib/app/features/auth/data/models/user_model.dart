@@ -1,4 +1,3 @@
-import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class UserModel {
@@ -22,8 +21,10 @@ class UserModel {
   }) {
     return UserModel(
       id: userCredential.user!.uid,
-      name: userCredential.user!.displayName ?? t.admin,
-      email: userCredential.user!.email!,
+      name: userCredential.user!.displayName ??
+          userCredential.user!.email?.split('@').first ??
+          '',
+      email: userCredential.user!.email ?? '',
       photo: userCredential.user!.photoURL,
       isAdmin: firestoreData?['isAdmin'] ?? false,
     );

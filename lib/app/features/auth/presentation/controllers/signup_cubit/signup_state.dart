@@ -6,7 +6,10 @@ final class SignupInitial extends SignupState {}
 
 final class SignupLoading extends SignupState {}
 
-final class SignupSuccess extends SignupState {}
+final class SignupSuccess extends SignupState {
+  final bool fromGoogle;
+  SignupSuccess({this.fromGoogle = false});
+}
 
 final class SignupFailure extends SignupState {
   final String errorMessage;

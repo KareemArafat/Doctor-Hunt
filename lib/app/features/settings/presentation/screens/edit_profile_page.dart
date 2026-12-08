@@ -8,7 +8,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/controllers/edit_admin_profile_cubit/edit_admin_profile_cubit.dart';
-import 'package:doctor_hunt/app/shared/controller/user_model_cubit/user_model_cubit.dart';
+import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/change_password_bottom_sheet.dart';
 import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
@@ -57,6 +57,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
+      scrollable: true,
       body: Form(
         key: formKey,
         child: Column(

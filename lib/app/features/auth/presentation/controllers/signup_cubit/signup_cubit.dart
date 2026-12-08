@@ -1,4 +1,5 @@
 import 'package:doctor_hunt/app/core/utils/get_it.dart';
+import 'package:doctor_hunt/app/core/utils/shared_pref.dart';
 import 'package:doctor_hunt/app/features/auth/data/repo/auth_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 part 'signup_state.dart';
@@ -32,9 +33,12 @@ class SignupCubit extends Cubit<SignupState> {
     if (state is SignupLoading) return;
     emit(SignupLoading());
     final result = await authRepo.signWithGoogle();
-    result.fold(
-      (l) => emit(SignupFailure(errorMessage: l.errorMessage)),
-      (r) => emit(SignupSuccess()),
+    await result.fold(
+      (l) async => emit(SignupFailure(errorMessage: l.errorMessage)),
+      (r) async {
+        await SharedPref.setUserModel(r);
+        emit(SignupSuccess(fromGoogle: true));
+      },
     );
   }
 }

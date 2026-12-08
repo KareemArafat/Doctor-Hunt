@@ -5,6 +5,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_divider.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_list_tile.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/logout_confirm.dart';
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/user_info_card.dart';
+import 'package:doctor_hunt/app/shared/widgets/app_version_text.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
@@ -55,17 +56,7 @@ class SettingsPage extends StatelessWidget {
                   color: AppColors.primary,
                 ),
                 title: t.buildVersion,
-                trailing: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.itemsBackground,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  child: Text('V10.1.1', style: context.semiBold12Secondary),
-                ),
+                trailing: const AppVersionText(),
               ),
             ],
           ),

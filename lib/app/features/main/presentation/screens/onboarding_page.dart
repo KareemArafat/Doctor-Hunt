@@ -66,6 +66,8 @@ class OnboardingPage extends StatelessWidget {
                   SizedBox(height: 10),
                   if (!isEnd)
                     CustomTextButton(
+                      size: Size(295, 55),
+                      borderRadius: 10,
                       onPressed: () => ChooseRuleRoute().go(context),
                       child: Text(t.skip, style: context.regular14Secondary),
                     ),

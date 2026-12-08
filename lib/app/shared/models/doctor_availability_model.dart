@@ -12,11 +12,15 @@ class DoctorAvailabilityModel {
   });
 
   factory DoctorAvailabilityModel.fromJson(Map<String, dynamic> json) {
+    final workingDays = json['workingDays'];
+    final slotDuration = json['slotDuration'];
     return DoctorAvailabilityModel(
-      workingDays: List<String>.from(json['workingDays']),
-      startTime: json['startTime'],
-      endTime: json['endTime'],
-      slotDuration: json['slotDuration'],
+      workingDays: workingDays is List
+          ? workingDays.map((day) => day.toString()).toList()
+          : const [],
+      startTime: json['startTime'] is String ? json['startTime'] as String : '',
+      endTime: json['endTime'] is String ? json['endTime'] as String : '',
+      slotDuration: slotDuration is num ? slotDuration.toInt() : 30,
     );
   }
 
