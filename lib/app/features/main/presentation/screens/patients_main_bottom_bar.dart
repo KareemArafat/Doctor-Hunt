@@ -8,6 +8,7 @@ import 'package:doctor_hunt/app/features/settings/presentation/screens/settings_
 import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
 import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -34,13 +35,17 @@ class _PatientsMainBottomBarState extends State<PatientsMainBottomBar> {
     context.read<FavCubit>().getAllFav();
   }
 
-  void onTap(int value) => setState(() => currentIndex = value);
+  void onTap(int value) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+    setState(() => currentIndex = value);
+  }
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       withPadding: currentIndex != 0,
-      body: pages[currentIndex],
+      body: IndexedStack(index: currentIndex, children: pages),
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
           highlightColor: Colors.transparent,

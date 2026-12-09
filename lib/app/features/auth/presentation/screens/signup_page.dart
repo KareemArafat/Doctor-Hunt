@@ -71,7 +71,6 @@ class _SignupPageState extends State<SignupPage> {
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 65),
-                  // Google is for patients only, admins sign in with email.
                   isAdmin == false
                       ? GoogleAuthButton(
                           onTap: () =>

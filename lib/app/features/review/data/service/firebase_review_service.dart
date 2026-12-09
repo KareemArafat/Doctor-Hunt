@@ -45,8 +45,7 @@ class FirebaseReviewService {
           .collection('doctors')
           .doc(doctorId)
           .update({'rating': summary.average, 'reviews': summary.count});
-    } catch (_) {
-    }
+    } catch (_) {}
 
     return summary;
   }
@@ -60,7 +59,9 @@ class FirebaseReviewService {
     final sum = snapshot.docs.fold<int>(0, (value, doc) {
       return value + ((doc.data()['rating'] as num?)?.toInt() ?? 0);
     });
-    final average = double.parse((sum / snapshot.docs.length).toStringAsFixed(1));
+    final average = double.parse(
+      (sum / snapshot.docs.length).toStringAsFixed(1),
+    );
     return RatingSummary(average: average, count: snapshot.docs.length);
   }
 }

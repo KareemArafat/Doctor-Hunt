@@ -60,8 +60,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
 
         return BlocProvider(
           key: ValueKey(patientId),
-          create: (context) => PatientAppointmentsCubit()
-            ..getPatientAppointments(patientId: patientId),
+          create: (context) =>
+              PatientAppointmentsCubit()
+                ..getPatientAppointments(patientId: patientId),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -85,6 +86,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                 PatientAppointmentsCubit,
                                 PatientAppointmentsState
                               >(
+                                listenWhen: (previous, current) =>
+                                    current is PatientAppointmentsFailure &&
+                                    previous is PatientAppointmentsSuccess,
                                 listener: (context, state) {
                                   if (state is PatientAppointmentsFailure) {
                                     context.showCustomSnackBar(
@@ -97,7 +101,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                     return const AppLoading();
                                   }
                                   if (state is PatientAppointmentsFailure) {
-                                    return AppError(message: state.errorMessage);
+                                    return AppError(
+                                      message: state.errorMessage,
+                                    );
                                   }
                                   final appointments =
                                       state is PatientAppointmentsSuccess
@@ -140,14 +146,12 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                           }
                                           final cubit = context
                                               .read<PatientAppointmentsCubit>();
-                                          final updated =
-                                              await SelectDateRoute(
-                                                $extra: SelectDateArgs(
-                                                  doctorModel: doctor,
-                                                  existingAppointment:
-                                                      appointment,
-                                                ),
-                                              ).push<bool>(context);
+                                          final updated = await SelectDateRoute(
+                                            $extra: SelectDateArgs(
+                                              doctorModel: doctor,
+                                              existingAppointment: appointment,
+                                            ),
+                                          ).push<bool>(context);
                                           if (updated == true) {
                                             await cubit.getPatientAppointments(
                                               patientId: patientId,
@@ -157,7 +161,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                         onCancel: () {
                                           if (appointment.id != null) {
                                             context
-                                                .read<PatientAppointmentsCubit>()
+                                                .read<
+                                                  PatientAppointmentsCubit
+                                                >()
                                                 .cancelAppointment(
                                                   appointmentId:
                                                       appointment.id!,
@@ -167,7 +173,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                                         onDelete: () {
                                           if (appointment.id != null) {
                                             context
-                                                .read<PatientAppointmentsCubit>()
+                                                .read<
+                                                  PatientAppointmentsCubit
+                                                >()
                                                 .deleteAppointment(
                                                   appointmentId:
                                                       appointment.id!,

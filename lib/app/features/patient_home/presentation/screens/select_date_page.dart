@@ -7,6 +7,7 @@ import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/app/features/appointments/data/models/appointment_model.dart';
 import 'package:doctor_hunt/app/features/appointments/presentation/controllers/book_appointment_cubit/book_appointment_cubit.dart';
+import 'package:doctor_hunt/app/features/appointments/presentation/controllers/patient_appointments_cubit/patient_appointments_cubit.dart';
 import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/date_selector_section.dart';
 import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/time_slots_card.dart';
 import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_cubit.dart';
@@ -178,6 +179,9 @@ class _SelectDatePageState extends State<SelectDatePage> {
               message: t.appointmentBookedSuccessfully,
               status: SnackBarStatus.success,
             );
+            if (state is BookAppointmentSuccess) {
+              appointmentsRevision.value++;
+            }
             context.pop(true);
           } else if (state is BookAppointmentFailure) {
             context.showCustomSnackBar(message: state.errorMessage);

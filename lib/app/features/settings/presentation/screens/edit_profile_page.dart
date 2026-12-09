@@ -34,7 +34,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late TextEditingController nameController;
   late ValueNotifier<String?> photoNotifier;
   bool signedInWithGoogle = false;
-  bool photoMissing = false;
 
   @override
   void initState() {
@@ -117,6 +116,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onPressed: () async => showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
+                    backgroundColor: AppColors.white,
                     builder: (context) => const ChangePasswordBottomSheet(),
                   ),
                   child: Text(t.change, style: context.regular12Primary),
@@ -129,12 +129,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 if (state is EditProfileSuccess) {
                   context.read<UserModelCubit>().getUserModel();
                   context.showCustomSnackBar(
-                    message: photoMissing
-                        ? 'Profile saved, but the photo was not updated. Please pick it again.'
-                        : t.profileEditedSuccessfully,
-                    status: photoMissing
-                        ? SnackBarStatus.warning
-                        : SnackBarStatus.success,
+                    message: t.profileEditedSuccessfully,
+                    status: SnackBarStatus.success,
                   );
                 } else if (state is EditProfileFailure) {
                   context.showCustomSnackBar(message: state.message);
@@ -150,7 +146,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             final photo = photoNotifier.value;
                             final photoFound = await imageExists(photo);
                             if (!mounted) return;
-                            photoMissing = !photoFound;
                             if (!photoFound) {
                               photoNotifier.value = userModel.photo;
                             }

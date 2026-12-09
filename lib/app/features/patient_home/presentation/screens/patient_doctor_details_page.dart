@@ -100,7 +100,10 @@ class PatientDoctorDetailsPage extends StatelessWidget {
                                         color: AppColors.rateStar,
                                       ),
                                       const SizedBox(width: 4),
-                                      Text('$rating', style: context.semiBold14),
+                                      Text(
+                                        '$rating',
+                                        style: context.semiBold14,
+                                      ),
                                       const SizedBox(width: 6),
                                       Text(
                                         '($reviews ${t.reviews.toLowerCase()})',

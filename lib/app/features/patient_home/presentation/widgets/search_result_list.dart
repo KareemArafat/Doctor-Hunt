@@ -5,6 +5,7 @@ import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class SearchResultsList extends StatelessWidget {
   const SearchResultsList({super.key, required this.doctorsList});
@@ -29,8 +30,11 @@ class SearchResultsList extends StatelessWidget {
             ),
             title: doctor.name,
             description: doctor.specialty,
-            onTap: () =>
-                PatientDoctorDetailsRoute($extra: doctor).push(context),
+            onTap: () {
+              FocusManager.instance.primaryFocus?.unfocus();
+              SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+              PatientDoctorDetailsRoute($extra: doctor).push(context);
+            },
           );
         },
       ),

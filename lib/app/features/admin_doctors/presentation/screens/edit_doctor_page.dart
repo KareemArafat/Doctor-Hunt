@@ -6,12 +6,12 @@ import 'package:doctor_hunt/app/core/widgets/custom_app_bar.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/app/core/widgets/custom_text_button.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/change_status_field.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/delete_doctor_confirm.dart';
 import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
 import 'package:doctor_hunt/app/shared/functions/upload_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
@@ -39,7 +39,6 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   late ValueNotifier<bool> statusNotifier;
   late ValueNotifier<String> specialtyNotifier;
   late ValueNotifier<String?> photoNotifier;
-  bool photoMissing = false;
 
   @override
   void initState() {
@@ -73,26 +72,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   Future<void> _confirmDelete() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.white,
-        insetPadding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: Text(t.deleteDoctor, style: context.bold20),
-        content: Text(
-          t.deleteDoctorConfirmationMessage,
-          style: context.regular16Secondary,
-        ),
-        actions: [
-          CustomTextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(t.cancel, style: context.medium16Primary),
-          ),
-          CustomTextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(t.yes, style: context.medium16Primary),
-          ),
-        ],
-      ),
+      builder: (context) => DeleteDoctorConfirm(),
     );
     if (confirmed != true || !mounted) return;
     context.read<EditDoctorCubit>().deleteDoctor(id: widget.doctorModel.id!);
@@ -182,12 +162,8 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                   if (state is EditDoctorSuccess) {
                     final allDoctorsCubit = context.read<AllDoctorsCubit>();
                     context.showCustomSnackBar(
-                      message: photoMissing
-                          ? 'Doctor saved, but the photo was not updated. Please pick it again.'
-                          : t.doctorEditedSuccessfully,
-                      status: photoMissing
-                          ? SnackBarStatus.warning
-                          : SnackBarStatus.success,
+                      message: t.doctorEditedSuccessfully,
+                      status: SnackBarStatus.success,
                     );
                     await allDoctorsCubit.getAllDoctors();
                     if (!mounted) return;
@@ -215,12 +191,10 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                             ? () {}
                             : () async {
                                 if (formKey.currentState!.validate()) {
-                                  final cubit =
-                                      context.read<EditDoctorCubit>();
+                                  final cubit = context.read<EditDoctorCubit>();
                                   final photo = photoNotifier.value;
                                   final photoFound = await imageExists(photo);
                                   if (!mounted) return;
-                                  photoMissing = !photoFound;
                                   if (!photoFound) {
                                     photoNotifier.value =
                                         widget.doctorModel.photo;

@@ -142,9 +142,10 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
                                 itemCount: doctorsList.length,
                                 separatorBuilder: (context, index) =>
                                     SizedBox(height: 10),
-                                itemBuilder: (context, index) => DoctorsListCard(
-                                  doctorModel: doctorsList[index],
-                                ),
+                                itemBuilder: (context, index) =>
+                                    DoctorsListCard(
+                                      doctorModel: doctorsList[index],
+                                    ),
                               );
                       },
                     )

@@ -11,6 +11,7 @@ class CustomScaffold extends StatelessWidget {
     this.appBar,
     this.withPadding = true,
     this.scrollable = false,
+    this.resizeToAvoidBottomInset = true,
   });
   final Widget body;
   final Widget? bottomNavigationBar;
@@ -18,11 +19,12 @@ class CustomScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final bool withPadding;
   final bool scrollable;
+  final bool resizeToAvoidBottomInset;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       extendBody: true,
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,

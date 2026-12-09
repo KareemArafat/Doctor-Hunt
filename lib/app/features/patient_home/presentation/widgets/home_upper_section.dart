@@ -43,7 +43,10 @@ class HomeUpperSection extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              Text(t.findYourDoctor, style: context.bold26White),
+                              Text(
+                                t.findYourDoctor,
+                                style: context.bold26White,
+                              ),
                             ],
                           ),
                         ),

@@ -40,7 +40,6 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
   TimeOfDay _startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 17, minute: 0);
   int _slotDuration = 30;
-  bool photoMissing = false;
 
   @override
   Widget build(BuildContext context) {
@@ -67,12 +66,8 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                 if (state is CreateDoctorSuccess) {
                   final allDoctorsCubit = context.read<AllDoctorsCubit>();
                   context.showCustomSnackBar(
-                    message: photoMissing
-                        ? 'Doctor added, but the photo was not updated. Please pick it again.'
-                        : t.doctorAddedSuccessfully,
-                    status: photoMissing
-                        ? SnackBarStatus.warning
-                        : SnackBarStatus.success,
+                    message: t.doctorAddedSuccessfully,
+                    status: SnackBarStatus.success,
                   );
                   await allDoctorsCubit.getAllDoctors();
                   if (!mounted) return;
@@ -103,7 +98,6 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                           final cubit = context.read<CreateDoctorCubit>();
                           final photo = widget.photo;
                           final photoFound = await imageExists(photo);
-                          photoMissing = !photoFound;
                           cubit.createDoctor(
                             doctorModel: DoctorModel(
                               name: widget.name,

@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_single_quotes
 class AppImages {
   AppImages._();
-  
+
   static const String assetsIconsAddDoctors = "assets/icons/add_doctors.png";
 
   static const String assetsIconsAddPhoto = "assets/icons/add_photo.png";
@@ -26,7 +26,8 @@ class AppImages {
 
   static const String assetsIconsNeurology = "assets/icons/neurology.png";
 
-  static const String assetsIconsOphthalmology = "assets/icons/ophthalmology.png";
+  static const String assetsIconsOphthalmology =
+      "assets/icons/ophthalmology.png";
 
   static const String assetsIconsOrthopedics = "assets/icons/orthopedics.png";
 
@@ -42,4 +43,3 @@ class AppImages {
 
   static const String assetsLocalizationEn = "assets/localization/en.json";
 }
-

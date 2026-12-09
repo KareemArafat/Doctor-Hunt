@@ -9,6 +9,7 @@ import 'package:doctor_hunt/app/shared/functions/bottom_bar_item.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -29,12 +30,16 @@ class _AdminMainBottomBarState extends State<AdminMainBottomBar> {
     context.read<UserModelCubit>().getUserModel();
   }
 
-  void onTab(int index) => setState(() => currentIndex = index);
+  void onTab(int index) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+    setState(() => currentIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      body: pages[currentIndex],
+      body: IndexedStack(index: currentIndex, children: pages),
       floatingActionButton: currentIndex == 0
           ? CustomButton(
               onPressed: () => CreateDoctorRoute().push(context),
@@ -65,7 +70,6 @@ class _AdminMainBottomBarState extends State<AdminMainBottomBar> {
             selectedFontSize: 0,
             items: [
               bottomBarItem(icon: FontAwesomeIcons.stethoscope.data),
-              //   bottomBarItem(icon: FontAwesomeIcons.bookOpen.data),
               bottomBarItem(icon: FontAwesomeIcons.gear.data),
             ],
           ),

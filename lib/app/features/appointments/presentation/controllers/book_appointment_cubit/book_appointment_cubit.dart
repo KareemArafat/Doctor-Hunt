@@ -17,13 +17,12 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
     final result = await _appointmentsRepo.getBookedSlotsByDoctor(
       doctorId: doctorId,
     );
-    result.fold(
-      (l) => emit(BookedSlotsFailure(errorMessage: l.errorMessage)),
-      (r) {
-        bookedSlotsByDate = r;
-        emit(BookedSlotsLoaded(bookedSlotsByDate: r));
-      },
-    );
+    result.fold((l) => emit(BookedSlotsFailure(errorMessage: l.errorMessage)), (
+      r,
+    ) {
+      bookedSlotsByDate = r;
+      emit(BookedSlotsLoaded(bookedSlotsByDate: r));
+    });
   }
 
   Future<void> bookAppointment({required AppointmentModel appointment}) async {

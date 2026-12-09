@@ -17,11 +17,12 @@ class UserModel {
 
   factory UserModel.fromFirebase({
     required UserCredential userCredential,
-     Map<String, dynamic>? firestoreData,
+    Map<String, dynamic>? firestoreData,
   }) {
     return UserModel(
       id: userCredential.user!.uid,
-      name: userCredential.user!.displayName ??
+      name:
+          userCredential.user!.displayName ??
           userCredential.user!.email?.split('@').first ??
           '',
       email: userCredential.user!.email ?? '',

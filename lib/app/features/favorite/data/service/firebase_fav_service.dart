@@ -39,27 +39,33 @@ class FirebaseFavService {
         .collection('favorites')
         .snapshots()
         .asyncMap((snapshot) async {
-      final doctorIds = snapshot.docs.map((doc) => doc.id).toList();
+          final doctorIds = snapshot.docs.map((doc) => doc.id).toList();
 
-      if (doctorIds.isEmpty) return <DoctorModel>[];
+          if (doctorIds.isEmpty) return <DoctorModel>[];
 
-      // Firestore allows at most 30 values in whereIn, so read in chunks.
-      final doctors = <DoctorModel>[];
-      for (var index = 0; index < doctorIds.length; index += _whereInLimit) {
-        final end = index + _whereInLimit < doctorIds.length
-            ? index + _whereInLimit
-            : doctorIds.length;
-        final doctorsSnapshot = await FirebaseFirestore.instance
-            .collection('doctors')
-            .where(FieldPath.documentId, whereIn: doctorIds.sublist(index, end))
-            .get();
-        doctors.addAll(
-          doctorsSnapshot.docs.map(
-            (doc) => DoctorModel.fromFirebase(data: doc.data(), id: doc.id),
-          ),
-        );
-      }
-      return doctors;
-    });
+          final doctors = <DoctorModel>[];
+          for (
+            var index = 0;
+            index < doctorIds.length;
+            index += _whereInLimit
+          ) {
+            final end = index + _whereInLimit < doctorIds.length
+                ? index + _whereInLimit
+                : doctorIds.length;
+            final doctorsSnapshot = await FirebaseFirestore.instance
+                .collection('doctors')
+                .where(
+                  FieldPath.documentId,
+                  whereIn: doctorIds.sublist(index, end),
+                )
+                .get();
+            doctors.addAll(
+              doctorsSnapshot.docs.map(
+                (doc) => DoctorModel.fromFirebase(data: doc.data(), id: doc.id),
+              ),
+            );
+          }
+          return doctors;
+        });
   }
 }

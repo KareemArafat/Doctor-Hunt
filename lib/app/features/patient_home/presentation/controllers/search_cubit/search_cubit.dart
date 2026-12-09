@@ -36,23 +36,17 @@ class SearchCubit extends Cubit<SearchState> {
         final result = await homeRepo.getAllActiveDoctors();
         if (isClosed) return;
 
-        final doctors = result.fold<List<DoctorModel>?>(
-          (error) {
-            emit(SearchFailure(message: error.errorMessage));
-            return null;
-          },
-          (doctorsList) => doctorsList,
-        );
+        final doctors = result.fold<List<DoctorModel>?>((error) {
+          emit(SearchFailure(message: error.errorMessage));
+          return null;
+        }, (doctorsList) => doctorsList);
         if (doctors == null) return;
         _allDoctors = doctors;
       }
 
       if (isClosed) return;
       emit(
-        SearchSuccess(
-          doctorsList: _filter(trimmedQuery),
-          query: trimmedQuery,
-        ),
+        SearchSuccess(doctorsList: _filter(trimmedQuery), query: trimmedQuery),
       );
     });
   }

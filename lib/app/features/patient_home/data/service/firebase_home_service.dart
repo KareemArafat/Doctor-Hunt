@@ -42,6 +42,7 @@ class FirebaseHomeService {
 
   Future<List<DoctorModel>> getTopRatedDoctors() async {
     final result = await doctorsCollection
+        .where('rating', isGreaterThan: 3)
         .orderBy('rating', descending: true)
         .limit(20)
         .get();

@@ -3,21 +3,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 enum AppointmentStatus { upcoming, completed, cancelled }
 
 class AppointmentModel {
-  // Booking Details
   final String? id;
   final String date;
   final String time;
   final AppointmentStatus status;
   final DateTime createdAt;
 
-  //  Doctor Details
   final String doctorId;
   final String doctorName;
   final String doctorSpecialty;
   final String? doctorPhoto;
   final int consultationFee;
 
-  //  Patient Details
   final String patientId;
 
   AppointmentModel({

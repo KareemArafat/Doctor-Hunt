@@ -16,7 +16,6 @@ class FavoriteButton extends StatelessWidget {
         return (isFavorite, isLoading);
       },
       builder: (context, values) {
-        // final (isFavorite, isLoading) = values;
         final isFavorite = values.$1;
         final isLoading = values.$2;
         return GestureDetector(

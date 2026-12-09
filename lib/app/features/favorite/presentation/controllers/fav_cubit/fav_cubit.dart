@@ -20,7 +20,6 @@ class FavCubit extends Cubit<FavState> {
     return super.close();
   }
 
-  /// Drops the current stream and state, used when the signed in user changes.
   Future<void> reset() async {
     await _streamData?.cancel();
     _streamData = null;
@@ -62,8 +61,6 @@ class FavCubit extends Cubit<FavState> {
   void getAllFav() {
     final userId = FirebaseAuth.instance.currentUser?.uid;
 
-    // Resubscribe whenever the signed in user differs from the one this stream
-    // belongs to, so a new account never inherits the previous user's list.
     if (_streamData != null && _streamUserId == userId) return;
 
     _streamData?.cancel();

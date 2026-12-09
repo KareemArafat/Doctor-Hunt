@@ -6,6 +6,7 @@ import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/shared/widgets/shadow_card.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class DoctorsListCard extends StatelessWidget {
   const DoctorsListCard({super.key, required this.doctorModel, this.onTap});
@@ -17,7 +18,12 @@ class DoctorsListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ShadowCard(
       onTap:
-          onTap ?? () => DoctorDetailsRoute($extra: doctorModel).push(context),
+          onTap ??
+          () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+            DoctorDetailsRoute($extra: doctorModel).push(context);
+          },
       horizontalPadding: 12,
       verticalPadding: 12,
       child: Row(

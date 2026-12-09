@@ -51,96 +51,108 @@ class _ChangePasswordBottomSheetState extends State<ChangePasswordBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-              Text(t.changePassword, style: context.medium24),
-              SizedBox(height: 24),
-              Text(t.currentPassword, style: context.medium12),
-              SizedBox(height: 4),
-              CustomTextField(
-                controller: currentPasswordController,
-                isPassword: true,
-                prefixIcon: Icon(Icons.lock_outline, color: AppColors.primary),
-                validator: (value) => Validators.validatePassword(value),
-              ),
-              SizedBox(height: 18),
-              Text(t.newPassword, style: context.medium12),
-              SizedBox(height: 4),
-              CustomTextField(
-                controller: newPasswordController,
-                isPassword: true,
-                prefixIcon: Icon(Icons.lock_outline, color: AppColors.primary),
-                validator: (value) => Validators.validatePassword(value),
-              ),
-              SizedBox(height: 18),
-              Text(t.confirmPassword, style: context.medium12),
-              SizedBox(height: 4),
-              CustomTextField(
-                controller: confirmPasswordController,
-                isPassword: true,
-                prefixIcon: Icon(Icons.lock_outline, color: AppColors.primary),
-                validator: (value) {
-                  if (value != newPasswordController.text) {
-                    return t.passwordsDoNotMatch;
-                  }
-                  return Validators.validatePassword(value);
-                },
-              ),
-              SizedBox(height: 30),
-              BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
-                listener: (context, state) {
-                  if (state is ChangePasswordSuccess) {
-                    context.showCustomSnackBar(
-                      message: t.passwordChangedSuccessfully,
-                      status: SnackBarStatus.success,
+                Text(t.changePassword, style: context.medium24),
+                SizedBox(height: 24),
+                Text(t.currentPassword, style: context.medium12),
+                SizedBox(height: 4),
+                CustomTextField(
+                  controller: currentPasswordController,
+                  isPassword: true,
+                  prefixIcon: Icon(
+                    Icons.lock_outline,
+                    color: AppColors.primary,
+                  ),
+                  validator: (value) => Validators.validatePassword(value),
+                ),
+                SizedBox(height: 18),
+                Text(t.newPassword, style: context.medium12),
+                SizedBox(height: 4),
+                CustomTextField(
+                  controller: newPasswordController,
+                  isPassword: true,
+                  prefixIcon: Icon(
+                    Icons.lock_outline,
+                    color: AppColors.primary,
+                  ),
+                  validator: (value) => Validators.validatePassword(value),
+                ),
+                SizedBox(height: 18),
+                Text(t.confirmPassword, style: context.medium12),
+                SizedBox(height: 4),
+                CustomTextField(
+                  controller: confirmPasswordController,
+                  isPassword: true,
+                  prefixIcon: Icon(
+                    Icons.lock_outline,
+                    color: AppColors.primary,
+                  ),
+                  validator: (value) {
+                    if (value != newPasswordController.text) {
+                      return t.passwordsDoNotMatch;
+                    }
+                    return Validators.validatePassword(value);
+                  },
+                ),
+                SizedBox(height: 30),
+                BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
+                  listener: (context, state) {
+                    if (state is ChangePasswordSuccess) {
+                      context.showCustomSnackBar(
+                        message: t.passwordChangedSuccessfully,
+                        status: SnackBarStatus.success,
+                      );
+                      Navigator.of(context).pop(true);
+                    } else if (state is ChangePasswordFailure) {
+                      context.showCustomSnackBar(message: state.message);
+                    }
+                  },
+                  builder: (context, state) {
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: CustomTextButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            size: Size(0, 50),
+                            borderRadius: 8,
+                            child: Text(
+                              t.cancel,
+                              style: context.medium16Primary,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: CustomButton(
+                            onPressed: () {
+                              if (state is ChangePasswordLoading) return;
+                              if (formKey.currentState!.validate()) {
+                                context
+                                    .read<ChangePasswordCubit>()
+                                    .changePassword(
+                                      currentPassword:
+                                          currentPasswordController.text,
+                                      newPassword: newPasswordController.text,
+                                    );
+                              }
+                            },
+                            size: Size(0, 50),
+                            child: state is ChangePasswordLoading
+                                ? CustomLoadingWidget(size: -2)
+                                : Text(
+                                    t.updatePassword,
+                                    style: context.semiBold14White,
+                                  ),
+                          ),
+                        ),
+                      ],
                     );
-                    Navigator.of(context).pop(true);
-                  } else if (state is ChangePasswordFailure) {
-                    context.showCustomSnackBar(message: state.message);
-                  }
-                },
-                builder: (context, state) {
-                  return Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          size: Size(0, 50),
-                          borderRadius: 8,
-                          child: Text(t.cancel, style: context.medium16Primary),
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: CustomButton(
-                          onPressed: () {
-                            if (state is ChangePasswordLoading) return;
-                            if (formKey.currentState!.validate()) {
-                              context
-                                  .read<ChangePasswordCubit>()
-                                  .changePassword(
-                                    currentPassword:
-                                        currentPasswordController.text,
-                                    newPassword: newPasswordController.text,
-                                  );
-                            }
-                          },
-                          size: Size(0, 50),
-                          child: state is ChangePasswordLoading
-                              ? CustomLoadingWidget(size: -2)
-                              : Text(
-                                  t.updatePassword,
-                                  style: context.semiBold14White,
-                                ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ],
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
   }
 }

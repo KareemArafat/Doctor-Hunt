@@ -58,8 +58,7 @@ class FirebaseAuthService {
       } else {
         firestoreData = data;
       }
-    } catch (_) {
-    }
+    } catch (_) {}
 
     return UserModel.fromFirebase(
       userCredential: userCredential,
