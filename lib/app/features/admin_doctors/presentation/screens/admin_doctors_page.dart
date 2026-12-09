@@ -2,6 +2,7 @@ import 'package:doctor_hunt/app/core/themes/app_colors.dart';
 import 'package:doctor_hunt/app/core/widgets/custom_loading_widget.dart';
 import 'package:doctor_hunt/app/core/widgets/empty_state_widget.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/all_doctors_cubit/all_doctors_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/search_cubit/search_cubit.dart';
 import 'package:doctor_hunt/app/features/main/presentation/widgets/admin_app_bar.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/app/shared/widgets/doctors_list_card.dart';
@@ -22,7 +23,6 @@ class AdminDoctorsPage extends StatefulWidget {
 }
 
 class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
-  String _query = '';
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -30,17 +30,16 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
   void initState() {
     super.initState();
     _searchFocusNode.addListener(_onSearchFocusChanged);
-    final allDoctorsCubit = context.read<AllDoctorsCubit>();
-    if (allDoctorsCubit.state is! AllDoctorsSuccess) {
-      allDoctorsCubit.getAllDoctors();
-    }
+    context.read<AdminSearchCubit>().clear();
+    context.read<AllDoctorsCubit>().getAllDoctors();
   }
 
   void _onSearchFocusChanged() {
     if (_searchFocusNode.hasFocus) return;
-    if (_searchController.text.isEmpty && _query.isEmpty) return;
+    final searchCubit = context.read<AdminSearchCubit>();
+    if (_searchController.text.isEmpty && !searchCubit.isSearching) return;
     _searchController.clear();
-    setState(() => _query = '');
+    searchCubit.clear();
   }
 
   @override
@@ -49,22 +48,6 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
     _searchFocusNode.dispose();
     _searchController.dispose();
     super.dispose();
-  }
-
-  List<DoctorModel> _visibleDoctors(List<DoctorModel> doctorsList) {
-    final normalizedQuery = _query.trim().toLowerCase();
-    final visibleDoctors = normalizedQuery.isEmpty
-        ? List<DoctorModel>.from(doctorsList)
-        : doctorsList
-              .where(
-                (doctor) =>
-                    doctor.name.toLowerCase().contains(normalizedQuery) ||
-                    doctor.specialty.toLowerCase().contains(normalizedQuery),
-              )
-              .toList();
-
-    visibleDoctors.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return visibleDoctors;
   }
 
   @override
@@ -81,10 +64,9 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
           activeDoctors = '$activeCount';
         }
 
-        final doctorsList = state is AllDoctorsSuccess
-            ? _visibleDoctors(state.doctorsList)
+        final allDoctorsList = state is AllDoctorsSuccess
+            ? state.doctorsList
             : <DoctorModel>[];
-        final isSearching = _query.trim().isNotEmpty;
 
         return Column(
           children: [
@@ -132,31 +114,40 @@ class _AdminDoctorsPageState extends State<AdminDoctorsPage> {
             DoctorsSearchBar(
               controller: _searchController,
               focusNode: _searchFocusNode,
-              onChanged: (value) => setState(() => _query = value),
+              onChanged: (value) =>
+                  context.read<AdminSearchCubit>().searchDoctors(value),
             ),
             SizedBox(height: 8),
             Expanded(
               child: state is AllDoctorsSuccess
-                  ? doctorsList.isEmpty
-                        ? EmptyStateWidget(
-                            image: isSearching
-                                ? null
-                                : AppImages.assetsIconsAddDoctors,
-                            icon: isSearching ? Icons.search_off : null,
-                            title: t.noDoctorsFound,
-                            description: isSearching
-                                ? null
-                                : t.noDoctorsFoundDescription,
-                          )
-                        : ListView.separated(
-                            padding: EdgeInsets.symmetric(vertical: 20),
-                            itemCount: doctorsList.length,
-                            separatorBuilder: (context, index) =>
-                                SizedBox(height: 10),
-                            itemBuilder: (context, index) => DoctorsListCard(
-                              doctorModel: doctorsList[index],
-                            ),
-                          )
+                  ? BlocBuilder<AdminSearchCubit, AdminSearchState>(
+                      builder: (context, searchState) {
+                        final doctorsList = context
+                            .read<AdminSearchCubit>()
+                            .visibleDoctors(allDoctorsList);
+                        final isSearching = searchState is AdminSearchActive;
+                        return doctorsList.isEmpty
+                            ? EmptyStateWidget(
+                                image: isSearching
+                                    ? null
+                                    : AppImages.assetsIconsAddDoctors,
+                                icon: isSearching ? Icons.search_off : null,
+                                title: t.noDoctorsFound,
+                                description: isSearching
+                                    ? null
+                                    : t.noDoctorsFoundDescription,
+                              )
+                            : ListView.separated(
+                                padding: EdgeInsets.symmetric(vertical: 20),
+                                itemCount: doctorsList.length,
+                                separatorBuilder: (context, index) =>
+                                    SizedBox(height: 10),
+                                itemBuilder: (context, index) => DoctorsListCard(
+                                  doctorModel: doctorsList[index],
+                                ),
+                              );
+                      },
+                    )
                   : state is AllDoctorsFailure
                   ? AppError(message: state.errorMessage)
                   : Center(

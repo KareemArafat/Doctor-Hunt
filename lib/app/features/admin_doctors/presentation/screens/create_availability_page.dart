@@ -8,6 +8,7 @@ import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/create_doctor_cubit/create_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/working_days_section.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/working_hours_section.dart';
+import 'package:doctor_hunt/app/shared/functions/upload_image.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_availability_model.dart';
 import 'package:doctor_hunt/app/shared/models/doctor_model.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
@@ -39,6 +40,7 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
   TimeOfDay _startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 17, minute: 0);
   int _slotDuration = 30;
+  bool photoMissing = false;
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +67,12 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                 if (state is CreateDoctorSuccess) {
                   final allDoctorsCubit = context.read<AllDoctorsCubit>();
                   context.showCustomSnackBar(
-                    message: t.doctorAddedSuccessfully,
-                    status: SnackBarStatus.success,
+                    message: photoMissing
+                        ? 'Doctor added, but the photo was not updated. Please pick it again.'
+                        : t.doctorAddedSuccessfully,
+                    status: photoMissing
+                        ? SnackBarStatus.warning
+                        : SnackBarStatus.success,
                   );
                   await allDoctorsCubit.getAllDoctors();
                   if (!mounted) return;
@@ -80,7 +86,7 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                 return CustomButton(
                   onPressed: state is CreateDoctorLoading
                       ? () {}
-                      : () {
+                      : () async {
                           if (_workingDays.isEmpty) {
                             context.showCustomSnackBar(
                               message: t.pleaseSelectWorkingDay,
@@ -94,11 +100,15 @@ class _CreateAvailabilityPageState extends State<CreateAvailabilityPage> {
                             );
                             return;
                           }
-                          context.read<CreateDoctorCubit>().createDoctor(
+                          final cubit = context.read<CreateDoctorCubit>();
+                          final photo = widget.photo;
+                          final photoFound = await imageExists(photo);
+                          photoMissing = !photoFound;
+                          cubit.createDoctor(
                             doctorModel: DoctorModel(
                               name: widget.name,
                               specialty: widget.specialty,
-                              photo: widget.photo,
+                              photo: photoFound ? photo : null,
                               consultationFee: widget.consultationFee,
                               availability: DoctorAvailabilityModel(
                                 workingDays: _workingDays,

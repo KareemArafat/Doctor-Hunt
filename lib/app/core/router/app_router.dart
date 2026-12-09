@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/availability_cubit/availability_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/create_doctor_cubit/create_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
+import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/search_cubit/search_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_availability_page.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/create_doctor_page.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/screens/doctor_details_page.dart';
@@ -134,13 +135,16 @@ class SignupRoute extends GoRouteData with $SignupRoute {
   }
 }
 
-@TypedGoRoute<AdminHomeRoute>(path: '/adminHome')
-class AdminHomeRoute extends GoRouteData with $AdminHomeRoute {
-  const AdminHomeRoute();
+@TypedGoRoute<AdminMainRoute>(path: '/adminMain')
+class AdminMainRoute extends GoRouteData with $AdminMainRoute {
+  const AdminMainRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const AdminMainBottomBar();
+    return BlocProvider(
+      create: (context) => AdminSearchCubit(),
+      child: const AdminMainBottomBar(),
+    );
   }
 }
 
@@ -223,9 +227,9 @@ class DoctorAvailabilityRoute extends GoRouteData
   }
 }
 
-@TypedGoRoute<UserMainRoute>(path: '/userMain')
-class UserMainRoute extends GoRouteData with $UserMainRoute {
-  const UserMainRoute();
+@TypedGoRoute<PatientMainRoute>(path: '/patientMain')
+class PatientMainRoute extends GoRouteData with $PatientMainRoute {
+  const PatientMainRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

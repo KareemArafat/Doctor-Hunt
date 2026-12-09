@@ -1,8 +1,11 @@
 import 'package:doctor_hunt/app/core/utils/get_it.dart';
 import 'package:doctor_hunt/app/features/review/data/models/rating_summary.dart';
 import 'package:doctor_hunt/app/features/review/data/repo/review_repo.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 part 'review_state.dart';
+
+final ValueNotifier<int> ratingRevision = ValueNotifier<int>(0);
 
 class ReviewCubit extends Cubit<ReviewState> {
   ReviewCubit() : super(const ReviewLoaded());
@@ -35,9 +38,7 @@ class ReviewCubit extends Cubit<ReviewState> {
           count: count,
         ),
       ),
-      (r) => emit(
-        ReviewLoaded(myRating: r, average: average, count: count),
-      ),
+      (r) => emit(ReviewLoaded(myRating: r, average: average, count: count)),
     );
   }
 

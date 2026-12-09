@@ -15,26 +15,32 @@ class FirebaseAdminService {
   }
 
   Future<DoctorModel> createDoctor({required DoctorModel doctorModel}) async {
-    final model = await _withUploadedPhoto(doctorModel);
-    final docRef = await _doctorsCollection.add(model.toFirebase());
-    return model.copyWith(id: docRef.id);
+    final data = await _doctorData(doctorModel);
+    final docRef = await _doctorsCollection.add(data);
+    return doctorModel.copyWith(id: docRef.id);
   }
 
   Future<void> editDoctor({required DoctorModel doctorModel}) async {
-    final model = await _withUploadedPhoto(doctorModel);
-    await _doctorsCollection.doc(model.id).update(model.toFirebase());
+    final data = await _doctorData(doctorModel);
+    await _doctorsCollection.doc(doctorModel.id).update(data);
   }
 
-  Future<DoctorModel> _withUploadedPhoto(DoctorModel doctorModel) async {
+  Future<Map<String, dynamic>> _doctorData(DoctorModel doctorModel) async {
+    final data = doctorModel.toFirebase();
     final photo = doctorModel.photo;
     if (photo == null ||
         photo.isEmpty ||
         photo.startsWith('http') ||
         photo.startsWith('data:')) {
-      return doctorModel;
+      return data;
     }
     final stored = await storeImage(path: photo);
-    return doctorModel.copyWith(photo: stored);
+    if (stored == null) {
+      data.remove('photo');
+    } else {
+      data['photo'] = stored;
+    }
+    return data;
   }
 
   Future<void> deleteDoctor({required String id}) async {

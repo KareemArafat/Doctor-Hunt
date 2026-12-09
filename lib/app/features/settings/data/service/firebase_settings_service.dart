@@ -6,14 +6,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 class FirebaseSettingsService {
   Future<UserModel> editProfile({required UserModel userModel}) async {
     final user = FirebaseAuth.instance.currentUser!;
-    var photo = userModel.photo;
-
-    if (photo != null &&
-        photo.isNotEmpty &&
-        !photo.startsWith('http') &&
-        !photo.startsWith('data:')) {
-      photo = await storeImage(path: photo);
-    }
+    final current = userModel.photo;
+    final photo = current == null ? null : await storeImage(path: current);
 
     final authPhoto = photo != null && photo.startsWith('http')
         ? photo
@@ -21,10 +15,14 @@ class FirebaseSettingsService {
     await user.updateProfile(displayName: userModel.name, photoURL: authPhoto);
 
     final updatedUser = userModel.copyWith(photo: photo);
-    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-      'name': updatedUser.name,
-      'photo': updatedUser.photo,
-    }, SetOptions(merge: true));
+    final data = <String, dynamic>{'name': updatedUser.name};
+    if (photo != null) {
+      data['photo'] = photo;
+    }
+    await FirebaseFirestore.instance
+        .collection('users')
+        .doc(user.uid)
+        .set(data, SetOptions(merge: true));
     return updatedUser;
   }
 

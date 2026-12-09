@@ -80,8 +80,8 @@ class _LoginPageState extends State<LoginPage> {
               listener: (context, state) {
                 if (state is LoginSuccess) {
                   widget.isAdmin
-                      ? AdminHomeRoute().go(context)
-                      : UserMainRoute().go(context);
+                      ? AdminMainRoute().go(context)
+                      : PatientMainRoute().go(context);
                 } else if (state is LoginFailure) {
                   context.showCustomSnackBar(message: state.errorMessage);
                 }

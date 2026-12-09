@@ -8,7 +8,7 @@ import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/popul
 import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/see_all_button.dart';
 import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/specialty_card.dart';
 import 'package:doctor_hunt/app/features/patient_home/presentation/widgets/top_rated_doctors_card.dart';
-import 'package:doctor_hunt/app/features/review/presentation/controllers/rating_revision.dart';
+import 'package:doctor_hunt/app/features/review/presentation/controllers/review_cubit/review_cubit.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
 import 'package:doctor_hunt/generated/app_styles.dart';
 import 'package:doctor_hunt/generated/strings.g.dart';

@@ -141,11 +141,10 @@ class _SignupPageState extends State<SignupPage> {
                       listener: (context, state) {
                         if (state is SignupSuccess) {
                           if (state.fromGoogle) {
-                            UserMainRoute().go(context);
+                            PatientMainRoute().go(context);
                           } else {
-                            LoginRoute(
-                              isAdmin: isAdmin ?? false,
-                            ).pushReplacement(context);
+                            LoginRoute(isAdmin: isAdmin ?? false)
+                                .pushReplacement(context);
                           }
                         } else if (state is SignupFailure) {
                           context.showCustomSnackBar(
@@ -164,7 +163,8 @@ class _SignupPageState extends State<SignupPage> {
                   SizedBox(height: 10),
                   CustomTextButton(
                     onPressed: () =>
-                        LoginRoute(isAdmin: isAdmin ?? false).pushReplacement(context),
+                        LoginRoute(isAdmin: isAdmin ?? false)
+                            .pushReplacement(context),
                     child: Text(
                       t.DoNotHaveAccount,
                       style: context.regular14Primary,

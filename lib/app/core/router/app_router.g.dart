@@ -14,13 +14,13 @@ List<RouteBase> get $appRoutes => [
   $chooseRuleRoute,
   $loginRoute,
   $signupRoute,
-  $adminHomeRoute,
+  $adminMainRoute,
   $createDoctorRoute,
   $createDoctorAvailabilityRoute,
   $editDoctorRoute,
   $doctorDetailsRoute,
   $doctorAvailabilityRoute,
-  $userMainRoute,
+  $patientMainRoute,
   $searchRoute,
   $specialtyDoctorsRoute,
   $seeAllPopularDoctorsRoute,
@@ -235,18 +235,18 @@ mixin $SignupRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $adminHomeRoute => GoRouteData.$route(
-  path: '/adminHome',
+RouteBase get $adminMainRoute => GoRouteData.$route(
+  path: '/adminMain',
   hasOverriddenOnExit: false,
-  factory: $AdminHomeRoute._fromState,
+  factory: $AdminMainRoute._fromState,
 );
 
-mixin $AdminHomeRoute on GoRouteData {
-  static AdminHomeRoute _fromState(GoRouterState state) =>
-      const AdminHomeRoute();
+mixin $AdminMainRoute on GoRouteData {
+  static AdminMainRoute _fromState(GoRouterState state) =>
+      const AdminMainRoute();
 
   @override
-  String get location => GoRouteData.$location('/adminHome');
+  String get location => GoRouteData.$location('/adminMain');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -427,17 +427,18 @@ mixin $DoctorAvailabilityRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-RouteBase get $userMainRoute => GoRouteData.$route(
-  path: '/userMain',
+RouteBase get $patientMainRoute => GoRouteData.$route(
+  path: '/patientMain',
   hasOverriddenOnExit: false,
-  factory: $UserMainRoute._fromState,
+  factory: $PatientMainRoute._fromState,
 );
 
-mixin $UserMainRoute on GoRouteData {
-  static UserMainRoute _fromState(GoRouterState state) => const UserMainRoute();
+mixin $PatientMainRoute on GoRouteData {
+  static PatientMainRoute _fromState(GoRouterState state) =>
+      const PatientMainRoute();
 
   @override
-  String get location => GoRouteData.$location('/userMain');
+  String get location => GoRouteData.$location('/patientMain');
 
   @override
   void go(BuildContext context) => context.go(location);

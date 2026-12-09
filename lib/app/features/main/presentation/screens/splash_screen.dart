@@ -36,8 +36,8 @@ class _SplashScreenState extends State<SplashScreen> {
         return;
       }
       isAdmin
-          ? const AdminHomeRoute().go(context)
-          : const UserMainRoute().go(context);
+          ? const AdminMainRoute().go(context)
+          : const PatientMainRoute().go(context);
     });
   }
 

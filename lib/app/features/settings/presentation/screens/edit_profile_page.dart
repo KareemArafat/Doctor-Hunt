@@ -12,6 +12,7 @@ import 'package:doctor_hunt/app/shared/controllers/user_model_cubit/user_model_c
 import 'package:doctor_hunt/app/features/settings/presentation/widgets/change_password_bottom_sheet.dart';
 import 'package:doctor_hunt/app/shared/functions/account_type.dart';
 import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
+import 'package:doctor_hunt/app/shared/functions/upload_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/auth/data/models/user_model.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
@@ -33,6 +34,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late TextEditingController nameController;
   late ValueNotifier<String?> photoNotifier;
   bool signedInWithGoogle = false;
+  bool photoMissing = false;
 
   @override
   void initState() {
@@ -127,8 +129,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 if (state is EditProfileSuccess) {
                   context.read<UserModelCubit>().getUserModel();
                   context.showCustomSnackBar(
-                    message: t.profileEditedSuccessfully,
-                    status: SnackBarStatus.success,
+                    message: photoMissing
+                        ? 'Profile saved, but the photo was not updated. Please pick it again.'
+                        : t.profileEditedSuccessfully,
+                    status: photoMissing
+                        ? SnackBarStatus.warning
+                        : SnackBarStatus.success,
                   );
                 } else if (state is EditProfileFailure) {
                   context.showCustomSnackBar(message: state.message);
@@ -140,13 +146,19 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       ? () {}
                       : () async {
                           if (formKey.currentState!.validate()) {
+                            final cubit = context.read<EditProfileCubit>();
+                            final photo = photoNotifier.value;
+                            final photoFound = await imageExists(photo);
+                            if (!mounted) return;
+                            photoMissing = !photoFound;
+                            if (!photoFound) {
+                              photoNotifier.value = userModel.photo;
+                            }
                             final updatedUser = userModel.copyWith(
                               name: nameController.text.trim(),
-                              photo: photoNotifier.value,
+                              photo: photoFound ? photo : userModel.photo,
                             );
-                            context.read<EditProfileCubit>().editProfile(
-                              userModel: updatedUser,
-                            );
+                            cubit.editProfile(userModel: updatedUser);
                           }
                         },
                   size: Size(350, 50),

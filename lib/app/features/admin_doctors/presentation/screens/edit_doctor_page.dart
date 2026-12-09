@@ -13,6 +13,7 @@ import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/controllers/edit_doctor_cubit/edit_doctor_cubit.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/change_status_field.dart';
 import 'package:doctor_hunt/app/shared/functions/pick_image.dart';
+import 'package:doctor_hunt/app/shared/functions/upload_image.dart';
 import 'package:doctor_hunt/app/shared/widgets/photo_view.dart';
 import 'package:doctor_hunt/app/features/admin_doctors/presentation/widgets/specialty_drop_menu.dart';
 import 'package:doctor_hunt/generated/app_images.dart';
@@ -38,6 +39,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
   late ValueNotifier<bool> statusNotifier;
   late ValueNotifier<String> specialtyNotifier;
   late ValueNotifier<String?> photoNotifier;
+  bool photoMissing = false;
 
   @override
   void initState() {
@@ -123,7 +125,10 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
               Center(
                 child: GestureDetector(
                   onTap: _selectPhoto,
-                  child: Text(t.tapPhotoToChange, style: context.medium12Primary),
+                  child: Text(
+                    t.tapPhotoToChange,
+                    style: context.medium12Primary,
+                  ),
                 ),
               ),
               SizedBox(height: 30),
@@ -177,12 +182,16 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                   if (state is EditDoctorSuccess) {
                     final allDoctorsCubit = context.read<AllDoctorsCubit>();
                     context.showCustomSnackBar(
-                      message: t.doctorEditedSuccessfully,
-                      status: SnackBarStatus.success,
+                      message: photoMissing
+                          ? 'Doctor saved, but the photo was not updated. Please pick it again.'
+                          : t.doctorEditedSuccessfully,
+                      status: photoMissing
+                          ? SnackBarStatus.warning
+                          : SnackBarStatus.success,
                     );
                     await allDoctorsCubit.getAllDoctors();
                     if (!mounted) return;
-                    const AdminHomeRoute().go(context);
+                    const AdminMainRoute().go(context);
                   } else if (state is DeleteDoctorSuccess) {
                     final allDoctorsCubit = context.read<AllDoctorsCubit>();
                     context.showCustomSnackBar(
@@ -191,7 +200,7 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                     );
                     await allDoctorsCubit.getAllDoctors();
                     if (!mounted) return;
-                    const AdminHomeRoute().go(context);
+                    const AdminMainRoute().go(context);
                   } else if (state is EditDoctorFailure) {
                     context.showCustomSnackBar(message: state.errorMessage);
                   } else if (state is DeleteDoctorFailure) {
@@ -204,12 +213,24 @@ class _EditDoctorPageState extends State<EditDoctorPage> {
                       CustomButton(
                         onPressed: state is EditDoctorLoading
                             ? () {}
-                            : () {
+                            : () async {
                                 if (formKey.currentState!.validate()) {
-                                  context.read<EditDoctorCubit>().editDoctor(
+                                  final cubit =
+                                      context.read<EditDoctorCubit>();
+                                  final photo = photoNotifier.value;
+                                  final photoFound = await imageExists(photo);
+                                  if (!mounted) return;
+                                  photoMissing = !photoFound;
+                                  if (!photoFound) {
+                                    photoNotifier.value =
+                                        widget.doctorModel.photo;
+                                  }
+                                  cubit.editDoctor(
                                     doctorModel: widget.doctorModel.copyWith(
                                       name: nameController.text.trim(),
-                                      photo: photoNotifier.value,
+                                      photo: photoFound
+                                          ? photo
+                                          : widget.doctorModel.photo,
                                       specialty: specialtyNotifier.value,
                                       consultationFee: int.parse(
                                         feeController.text.trim(),
